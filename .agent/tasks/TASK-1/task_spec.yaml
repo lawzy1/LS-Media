@@ -1,0 +1,67 @@
+# Task Spec: the contract between your human partner and the agent (phase 01 SPEC).
+# Field names match the GEM harness task_spec schema, so a GEM-onboarded project can validate it with
+# `harness validate-spec`. james-harness checks it with `james-time lint`.
+# Seven mandatory field groups: id + title, objective, scope.allowed_files, scope.forbidden_files, constraints,
+# acceptance_criteria (behaviour based, at least one), out_of_scope + definition_of_done.
+# Keep lists in block style (one "- item" per line): james-time reads block lists only.
+id: TASK-1
+title: "Next.js landing site (SEO, EN/NL/ES) on Vercel"
+type: feature                    # bugfix | feature | refactor | integration | hotfix (selects the pack recipe)
+# archetype: key in context/exemplars.yaml. REQUIRED for a feature; leave the key out for other types.
+# archetype: service-layer
+epic: null                        # parent epic id, e.g. EPIC-12. Mandatory for an epic of 3+ tasks.
+objective: >-
+  Rebuild the LS Media public site in Next.js (App Router) with URLs per language (en, nl, es), server rendered pages
+  and full SEO metadata so the landing page can win organic traffic in the Netherlands and Europe, keeping the Build
+  Your Order flow, the contact form and the virtual tour working, deployed on Vercel with media on Cloudflare R2.
+scope:
+  allowed_files:
+    - "next/**"
+    - .gitignore
+  forbidden_files:
+    - "src/**"
+    - server.ts
+    - firestore.rules
+  max_files_changed: 400
+constraints:
+  - "Deploy on Vercel (region fra1); no database in this task (orders and inquiries go by email via Resend); media on Cloudflare R2"
+  - "Languages: English, Nederlands, Espanol; locale in the URL"
+  - "The existing Vite app is not changed"
+acceptance_criteria:
+  - id: AC-1
+    text: "When a visitor opens any public page at /en, /nl or /es, then its content is already in the server HTML"
+  - id: AC-2
+    text: "When a crawler reads a page, then it finds its own title, description, canonical and hreflang for all three languages, sitemap.xml and robots.txt list the pages, and /order is noindex"
+  - id: AC-3
+    text: "When a visitor builds an order and submits it, then the studio receives it by email; when the input is invalid, then it is rejected with a message"
+  - id: AC-4
+    text: "When the contact form is submitted, then the email is sent; when email is not configured or fails, then the visitor sees an error and never a false success"
+  - id: AC-5
+    text: "When a visitor opens the virtual tour page, then the tour works; when they open any other page, then the three.js code is not loaded"
+  - id: AC-6
+    text: "When the home page is measured on mobile on a Vercel preview, then LCP, INP and CLS are in Google's good range"
+  - id: AC-7
+    text: "When a page loads, then images and video come from Cloudflare R2 and not from the Vercel deployment"
+out_of_scope:
+  - "The client, staff, partner and admin portals"
+  - "Online payment (Stripe, SEPA) and the Gemini AI config"
+  - "Switching the production domain to the new site (cutover)"
+  - "Editing or deleting the existing Vite app"
+definition_of_done:
+  - "Every AC has at least one test tagged with its id"
+  - "The gate commands in context/stack.yaml pass"
+  - "james-time verify passes on the approved plan"
+evidence: null                    # bugfix/hotfix: REQUIRED, e.g. { file: .agent/tasks/TASK-1/evidence/trace.log } or { issue: URL }
+protected_override: null          # Never filled in by the agent alone. When a named human approves, use block style:
+#   protected_override:
+#     paths:
+#       - src/auth/session.py
+#     approved_by: "Human Name"
+#     reason: "Why this read only file must change"
+#   (and list each path in scope.allowed_files too)
+breaking_change_approved_by: null
+max_runs: 5                       # how many plan runs before the task is blocked (max_runs_exceeded)
+created: "2026-12-09"
+author: "anhquan2004162@gmail.com"
+assignee: null
+reviewers: []
