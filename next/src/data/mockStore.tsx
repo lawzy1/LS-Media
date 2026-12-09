@@ -45,6 +45,7 @@ export interface InquiryInput {
   desiredTimeline: string;
   message: string;
   fileLink?: string;
+  website?: string;
 }
 
 // New paths back to the old route names some components still compare against (active nav, scroll rules).

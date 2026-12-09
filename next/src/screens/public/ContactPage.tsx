@@ -25,6 +25,7 @@ export const ContactPage: React.FC = () => {
     desiredTimeline: '24h turnaround (photos) / 2–3 days (3D)',
     fileLink: '',
     projectNotes: '',
+    website: '', // honeypot, hidden from people
   });
 
   const [serviceError, setServiceError] = useState(false);
@@ -120,6 +121,7 @@ export const ContactPage: React.FC = () => {
         desiredTimeline: formData.desiredTimeline,
         message: formData.projectNotes.trim(),
         fileLink: formData.fileLink.trim(),
+        website: formData.website,
       });
 
       if (!result.emailConfigured || !result.success) {
@@ -221,6 +223,7 @@ export const ContactPage: React.FC = () => {
                     onClick={() => {
                       setSubmitted(false);
                       setFormData({
+                        website: '',
                         recipient: 'thomas',
                         fullName: '',
                         company: '',
@@ -241,6 +244,16 @@ export const ContactPage: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                />
                 {/* Email Service Optional / Unconfigured Banner */}
                 {isEmailConfigured === false && (
                   <div className="p-3.5 rounded-[8px] bg-amber-50/90 border border-amber-200/80 text-[13px] text-amber-900 flex items-start gap-2.5">
