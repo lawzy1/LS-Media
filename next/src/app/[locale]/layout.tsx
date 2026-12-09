@@ -1,8 +1,13 @@
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import { MockStoreProvider } from '@/data/mockStore';
+import { LanguageProvider } from '@/context/LanguageContext';
+import { OrderCartProvider } from '@/context/OrderCartContext';
+import { PublicLayout } from '@/components/layout/PublicLayout';
+import { QuoteModalHost } from '@/components/pricing/QuoteModalHost';
 import './globals.css';
 
 export function generateStaticParams() {
@@ -19,27 +24,28 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations('nav');
 
   return (
     <html lang={locale}>
+      <head>
+        <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body>
         <NextIntlClientProvider>
-          <header className="flex gap-4 p-4">
-            <a href={`/${locale}`}>LS Media</a>
-            <nav className="flex gap-3">
-              <a href={`/${locale}/services`}>{t('services')}</a>
-              <a href={`/${locale}/projects`}>{t('projects')}</a>
-              <a href={`/${locale}/pricing`}>{t('pricing')}</a>
-              <a href={`/${locale}/contact`}>{t('contact')}</a>
-            </nav>
-            <span className="ml-auto flex gap-2">
-              {routing.locales.map((l) => (
-                <a key={l} href={`/${l}`} hrefLang={l}>{l.toUpperCase()}</a>
-              ))}
-            </span>
-          </header>
-          <main>{children}</main>
+          <MockStoreProvider>
+            <LanguageProvider>
+              <OrderCartProvider>
+                <PublicLayout>{children}</PublicLayout>
+                <QuoteModalHost />
+              </OrderCartProvider>
+            </LanguageProvider>
+          </MockStoreProvider>
         </NextIntlClientProvider>
       </body>
     </html>
