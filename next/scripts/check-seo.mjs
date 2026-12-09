@@ -14,7 +14,7 @@ const get = async (p) => {
 import { readFileSync } from 'node:fs';
 // Public page list: keep in step with src/data/pages.ts (project ids are read from the data file).
 const projectIds = [...readFileSync(new URL('../src/data/projectsData.ts', import.meta.url), 'utf8').matchAll(/^\s{4}id: '(proj-[^']+)'/gm)].map((m) => m[1]);
-const paths = ['', '/services', '/projects', '/pricing', '/about', '/contact', '/company-profile', '/brochure', ...projectIds.map((i) => `/projects/${i}`)];
+const paths = ['', '/services', '/projects', '/pricing', '/about', '/contact', '/company-profile', '/brochure', '/virtual-tour', ...projectIds.map((i) => `/projects/${i}`)];
 
 for (const l of locales) {
   for (const p of paths) {
@@ -51,6 +51,24 @@ for (const l of locales) {
   check('AC-3', `/${l}/order renders the builder tabs`, html.includes('Build Your Order') && html.includes('3D Interior Render') && html.includes('Furnished 3D Floor Plan'));
 }
 check('AC-2', 'sitemap.xml does not list /order', !sitemap.includes('/order'));
+
+// --- AC-5: three.js only ships with the virtual tour ---
+const srcFiles = (d) => readdirSync(d).flatMap((f) => (statSync(`${d}/${f}`).isDirectory() ? srcFiles(`${d}/${f}`) : [`${d}/${f}`]));
+const srcRoot = new URL('../src', import.meta.url).pathname;
+const code = srcFiles(srcRoot).filter((f) => /\.tsx?$/.test(f));
+const threeUsers = code.filter((f) => /from 'three'/.test(readFileSync(f, 'utf8')));
+check('AC-5', 'only VirtualTourViewer.tsx imports three', threeUsers.length === 1 && threeUsers[0].endsWith('components/tour/VirtualTourViewer.tsx'));
+const staticImports = code.filter((f) => /^import .*VirtualTourViewer/m.test(readFileSync(f, 'utf8')));
+check('AC-5', 'nothing imports VirtualTourViewer statically', staticImports.length === 0);
+const chunkDir = new URL('../.next/static/chunks', import.meta.url).pathname;
+const chunks = srcFiles(chunkDir).filter((f) => f.endsWith('.js') && readFileSync(f, 'utf8').includes('WebGLRenderer')).map((f) => f.slice(chunkDir.length + 1));
+check('AC-5', 'a separate chunk holds three.js', chunks.length >= 1);
+const loads = (html) => chunks.some((c) => html.includes(c));
+// next/dynamic(ssr:false) chunks are fetched after hydration, so they are not in the HTML: the loadable manifest is the proof.
+const loadable = readFileSync(new URL('../.next/react-loadable-manifest.json', import.meta.url), 'utf8');
+check('AC-5', 'the loadable manifest maps VirtualTourViewer to the three.js chunk', chunks.some((c) => loadable.includes(c)) && loadable.includes('VirtualTourViewer'));
+check('AC-5', '/en/virtual-tour serves the tour section', (await get('/en/virtual-tour')).html.includes('Look around. Move through. Explore.'));
+check('AC-5', 'home and services pages do not reference the three.js chunk', !loads((await get('/en')).html) && !loads((await get('/en/services')).html));
 
 // --- AC-7: media comes from R2, nothing heavy ships with the deployment ---
 import { readdirSync, statSync } from 'node:fs';

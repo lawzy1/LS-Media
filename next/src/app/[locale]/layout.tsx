@@ -7,6 +7,7 @@ import { MockStoreProvider } from '@/data/mockStore';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { OrderCartProvider } from '@/context/OrderCartContext';
 import { PublicLayout } from '@/components/layout/PublicLayout';
+import { CloudflareAnalytics } from '@/components/analytics/CloudflareAnalytics';
 import { QuoteModalHost } from '@/components/pricing/QuoteModalHost';
 import { SITE_URL } from '@/lib/seo';
 import './globals.css';
@@ -53,6 +54,7 @@ export default async function LocaleLayout({
               <OrderCartProvider>
                 <PublicLayout>{children}</PublicLayout>
                 <QuoteModalHost />
+                <CloudflareAnalytics />
               </OrderCartProvider>
             </LanguageProvider>
           </MockStoreProvider>

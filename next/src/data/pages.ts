@@ -10,6 +10,7 @@ export const PAGES: { path: string; titleKey: string }[] = [
   { path: '/contact', titleKey: 'contact' },
   { path: '/company-profile', titleKey: 'companyProfile' },
   { path: '/brochure', titleKey: 'brochure' },
+  { path: '/virtual-tour', titleKey: 'virtualTour' },
 ];
 
 export const allPaths = (): string[] => [

@@ -34,6 +34,14 @@
     "brochure": {
       "title": "Brochure | LS Media",
       "description": "Download de LS Media-brochure: diensten, werkwijze en geselecteerd werk."
+    },
+    "virtualTour": {
+      "title": "Virtuele tours | LS Media",
+      "description": "Ontdek 360°-renders en virtuele tours van architectuurprojecten."
     }
+  },
+  "tour": {
+    "title": "360°-renders & virtuele tours",
+    "subtitle": "Kijk rond, beweeg door en verken elke ruimte."
   }
 }

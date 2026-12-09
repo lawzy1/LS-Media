@@ -16,7 +16,7 @@ import {
   Eye,
   Info,
 } from 'lucide-react';
-import { VirtualTourViewer } from '../tour/VirtualTourViewer';
+import { TourLoader } from '../tour/TourLoader';
 
 interface ServiceCard {
   id: string;
@@ -879,7 +879,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                           <div className="lg:col-span-7 space-y-3">
                             {isTourActive ? (
                               <div className="rounded-[12px] overflow-hidden border-2 border-[#476565] shadow-md">
-                                <VirtualTourViewer />
+                                <TourLoader />
                               </div>
                             ) : (
                               <div

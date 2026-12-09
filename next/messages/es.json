@@ -34,6 +34,14 @@
     "brochure": {
       "title": "Catálogo | LS Media",
       "description": "Descarga el catálogo de LS Media: servicios, proceso y trabajos seleccionados."
+    },
+    "virtualTour": {
+      "title": "Tours virtuales | LS Media",
+      "description": "Explora renders 360° y tours virtuales de proyectos de arquitectura."
     }
+  },
+  "tour": {
+    "title": "Renders 360° y tours virtuales",
+    "subtitle": "Mira alrededor, recorre y explora cada espacio."
   }
 }

@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { useMockStore } from '../../data/mockStore';
-import { VirtualTourViewer } from './VirtualTourViewer';
+import { TourLoader } from './TourLoader';
 import { Compass, Sparkles, ArrowRight } from 'lucide-react';
 
 export const VirtualTourSection: React.FC = () => {
@@ -42,7 +42,7 @@ export const VirtualTourSection: React.FC = () => {
 
           {/* 3. Khung preview lớn, cho phép khởi động tour ngay tại chỗ */}
           <div className="w-full">
-            <VirtualTourViewer />
+            <TourLoader />
           </div>
 
           {/* 4. Dòng hướng dẫn sử dụng & 5. Nút Get a quote */}
