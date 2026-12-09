@@ -1,0 +1,5 @@
+{
+  "nav": { "home": "Home", "services": "Services", "projects": "Projects", "pricing": "Pricing", "about": "About", "contact": "Contact", "order": "Order" },
+  "home": { "title": "3D visualisation for architects and developers", "lead": "Interior and exterior renders, floor plans and virtual tours." },
+  "footer": { "rights": "All rights reserved." }
+}
