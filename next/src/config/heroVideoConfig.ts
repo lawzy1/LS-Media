@@ -1,9 +1,10 @@
+import { media } from '../lib/media';
 /**
  * LS Media - Hero Video & Poster Configuration
  * 
  * Instructions:
  * - When you have the LS Media project video file, place it in `/public/assets/` or provide a direct URL,
- *   then set `videoUrl` below (e.g., '/assets/ls-media-hero.mp4' or 'https://...').
+ *   then set `videoUrl` below (e.g., media('/assets/ls-media-hero.mp4') or 'https://...').
  * - Per studio guidelines: if no video URL is provided, the hero seamlessly displays the high-res
  *   architectural poster image with zero layout shift or performance penalty.
  * - Supports separate desktop and mobile video sources if desired.
@@ -30,7 +31,7 @@ export const HERO_VIDEO_CONFIG: HeroVideoConfig = {
   videoUrlMobile: undefined,
   
   // High-resolution architectural cover image
-  posterImage: '/assets/Cover.png',
+  posterImage: media('/assets/Cover.png'),
   
   // Optical focal point coordinates to keep the architectural living space and materials centered
   desktopFocalPoint: 'center 45%',

@@ -1,4 +1,5 @@
 'use client';
+import { media } from '../../lib/media';
 import React, { useState, useRef } from 'react';
 import { Play, Pause, Maximize2, MapPin, X, Volume2, VolumeX } from 'lucide-react';
 
@@ -98,8 +99,8 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
                   <div className="relative aspect-[16/9.2] rounded-[8px] sm:rounded-[10px] overflow-hidden bg-black group">
                     <video
                       ref={video16x9Ref}
-                      src="/assets/ls-media-hero.mp4"
-                      poster="/assets/Cover.png"
+                      src={media("/assets/ls-media-hero.mp4")}
+                      poster={media("/assets/Cover.png")}
                       loop
                       muted={isMuted16x9}
                       playsInline
@@ -176,8 +177,8 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
                 <div className="relative mx-auto w-full max-w-[270px] sm:max-w-[285px] aspect-[9/16] rounded-[24px] overflow-hidden bg-black border-4 border-[#253331] shadow-xl group">
                   <video
                     ref={videoReelRef}
-                    src="/assets/ls-media-hero.mp4"
-                    poster="/assets/Cover photo.png"
+                    src={media("/assets/ls-media-hero.mp4")}
+                    poster={media("/assets/Cover photo.png")}
                     loop
                     muted={isMutedReel}
                     playsInline
@@ -263,7 +264,7 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
               {/* Furnished 3D Floor Plan */}
               <div className="group relative aspect-[16/10] rounded-[10px] overflow-hidden border border-[#E4DED5] bg-white shadow-xs">
                 <img
-                  src="/assets/Floorplan.jpg"
+                  src={media("/assets/Floorplan.jpg")}
                   alt="Modern Coastal Luxury Villa Furnished 3D Floor Plan"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
@@ -291,7 +292,7 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
               <X className="w-5 h-5" />
             </button>
             <video
-              src="/assets/ls-media-hero.mp4"
+              src={media("/assets/ls-media-hero.mp4")}
               controls
               autoPlay
               className="w-full max-h-[80vh] object-contain"

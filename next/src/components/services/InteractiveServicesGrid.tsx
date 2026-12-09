@@ -1,4 +1,5 @@
 'use client';
+import { media } from '../../lib/media';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
@@ -31,10 +32,10 @@ const SERVICES_DATA: ServiceCard[] = [
     id: '3d-interior',
     number: '01',
     name: 'Interior Rendering',
-    image: '/assets/Interior Rendering.jpg',
+    image: media('/assets/Interior Rendering.jpg'),
     fallbackImages: [
-      '/assets/Interior-Rendering.jpg',
-      '/assets/interior-rendering.jpg',
+      media('/assets/Interior-Rendering.jpg'),
+      media('/assets/interior-rendering.jpg'),
       'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85',
     ],
     bullets: [
@@ -47,11 +48,11 @@ const SERVICES_DATA: ServiceCard[] = [
     id: '3d-exterior',
     number: '02',
     name: 'Exterior Rendering',
-    image: '/assets/Exterior Rendering.png',
+    image: media('/assets/Exterior Rendering.png'),
     fallbackImages: [
-      '/assets/Exterior-Rendering.png',
-      '/assets/exterior-rendering.png',
-      '/assets/Exterior Rendering.jpg',
+      media('/assets/Exterior-Rendering.png'),
+      media('/assets/exterior-rendering.png'),
+      media('/assets/Exterior Rendering.jpg'),
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
     ],
     bullets: [
@@ -64,11 +65,11 @@ const SERVICES_DATA: ServiceCard[] = [
     id: 'shoebox-render',
     number: '03',
     name: "3D Floor Plans & Bird’s-Eye Views",
-    image: '/assets/Shoebox Render (3D Floor Plan).jpg',
+    image: media('/assets/Shoebox Render (3D Floor Plan).jpg'),
     fallbackImages: [
-      '/assets/Shoebox-Render-(3D-Floor-Plan).jpg',
-      '/assets/shoebox-render.jpg',
-      '/assets/Floorplan.jpg',
+      media('/assets/Shoebox-Render-(3D-Floor-Plan).jpg'),
+      media('/assets/shoebox-render.jpg'),
+      media('/assets/Floorplan.jpg'),
       'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85',
     ],
     bullets: [
@@ -81,7 +82,7 @@ const SERVICES_DATA: ServiceCard[] = [
     id: '360-virtual-tour',
     number: '04',
     name: '360° Renders & Virtual Tours',
-    image: '/virtual-tour/preview.jpg',
+    image: media('/virtual-tour/preview.jpg'),
     fallbackImages: [
       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
     ],
@@ -183,7 +184,7 @@ export const InteractiveServicesGrid: React.FC = () => {
     {
       name: 'Modern',
       tagline: 'Clean lines, neutral palette & minimalist elegance',
-      image: '/assets/Interior Rendering.jpg',
+      image: media('/assets/Interior Rendering.jpg'),
       fallback: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85',
     },
     {
@@ -216,7 +217,7 @@ export const InteractiveServicesGrid: React.FC = () => {
       shortTitle: 'Houses & Villas',
       price: '€85 / image',
       desc: 'Exterior views of houses and villas, including the immediate surroundings.',
-      image: '/assets/Exterior Rendering.png',
+      image: media('/assets/Exterior Rendering.png'),
       fallback: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
       note: null,
     },
@@ -710,8 +711,8 @@ export const InteractiveServicesGrid: React.FC = () => {
                               {/* Large Image */}
                               <div className="rounded-[10px] overflow-hidden aspect-[16/10] bg-[#253331] border border-[#E4DED5]">
                                 <FallbackImage
-                                  src="/assets/Shoebox Render (3D Floor Plan).jpg"
-                                  fallbacks={['/assets/Floorplan.jpg']}
+                                  src={media("/assets/Shoebox Render (3D Floor Plan).jpg")}
+                                  fallbacks={[media('/assets/Floorplan.jpg')]}
                                   alt="Furnished 3D Floor Plan"
                                   className="w-full h-full object-cover"
                                 />
@@ -886,7 +887,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                                 className="group relative rounded-[12px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#253331] cursor-pointer"
                               >
                                 <img
-                                  src="/virtual-tour/preview.jpg"
+                                  src={media("/virtual-tour/preview.jpg")}
                                   alt="360 Tour Preview"
                                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 />

@@ -1,4 +1,5 @@
 'use client';
+import { media } from '../../lib/media';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useMockStore } from '../../data/mockStore';
 import { useLanguage } from '../../context/LanguageContext';
@@ -24,8 +25,8 @@ const REFERENCE_ITEMS: ReferencePortfolioItem[] = [
     category: '3D Exterior Visualisation',
     description: 'A contemporary coastal villa visualised for property marketing, balancing board-formed concrete, warm timber cladding, and reflective pool under Mediterranean sunlight.',
     deliverables: ['Daylight Renders', 'Dusk Atmosphere', '4K Ultra-HD Stills'],
-    src: '/assets/landing-hero-cover.jpg',
-    fallbackSrc: '/assets/cover-photo.jpg',
+    src: media('/assets/landing-hero-cover.jpg'),
+    fallbackSrc: media('/assets/cover-photo.jpg'),
   },
   {
     tileClass: 'tile-interior',
@@ -34,8 +35,8 @@ const REFERENCE_ITEMS: ReferencePortfolioItem[] = [
     category: '3D Interior Visualisation',
     description: 'Light-filled interior spaces and Mediterranean-inspired material details showcasing bespoke kitchen joinery, open-plan dining, and panoramic coastal evening lighting.',
     deliverables: ['Custom Joinery', 'Daylight Simulation', 'Ultra-HD View'],
-    src: '/assets/Interior design.png',
-    fallbackSrc: '/assets/slide-02-after.jpg',
+    src: media('/assets/Interior design.png'),
+    fallbackSrc: media('/assets/slide-02-after.jpg'),
   },
   {
     tileClass: 'tile-apartments',
@@ -45,7 +46,7 @@ const REFERENCE_ITEMS: ReferencePortfolioItem[] = [
     description: 'Residential architecture with layered green terraces, expansive glazing, and contextual urban integration along the riverfront.',
     deliverables: ['Street Context', 'Terrace Simulation', 'Masterplan Renders'],
     src: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=85',
-    fallbackSrc: '/assets/Photo video editing.jpg',
+    fallbackSrc: media('/assets/Photo video editing.jpg'),
   },
   {
     tileClass: 'tile-holiday',
@@ -55,7 +56,7 @@ const REFERENCE_ITEMS: ReferencePortfolioItem[] = [
     description: 'Holiday home lifestyle visualisation emphasizing relaxed indoor-outdoor living, natural stone masonry, and sun-soaked private pool terrace.',
     deliverables: ['Exterior Sunset', 'Pool Deck', 'Marketing Suite'],
     src: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
-    fallbackSrc: '/assets/landing-hero-cover.jpg',
+    fallbackSrc: media('/assets/landing-hero-cover.jpg'),
   },
   {
     tileClass: 'tile-coastal',
@@ -64,8 +65,8 @@ const REFERENCE_ITEMS: ReferencePortfolioItem[] = [
     category: 'Architectural Visuals & Film',
     description: 'Waterfront cliffside residence capturing panoramic horizon views, infinity pool reflection, and warm evening twilight ambiance.',
     deliverables: ['Cinematic Walkthrough', '4K 60fps Reel', 'Stills'],
-    src: '/assets/Architectural animation Video_.jpg',
-    fallbackSrc: '/assets/photo-03-after-web.jpg',
+    src: media('/assets/Architectural animation Video_.jpg'),
+    fallbackSrc: media('/assets/photo-03-after-web.jpg'),
   },
   {
     tileClass: 'tile-forest',
@@ -75,7 +76,7 @@ const REFERENCE_ITEMS: ReferencePortfolioItem[] = [
     description: 'Contemporary pavilion architecture nestled within private woodland, balancing dark stained timber, floor-to-ceiling glass, and natural mossy surroundings.',
     deliverables: ['Seasonal Lighting', 'Forest Simulation', '4K Stills'],
     src: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1400&q=85',
-    fallbackSrc: '/assets/3D Rendering.jpg',
+    fallbackSrc: media('/assets/3D Rendering.jpg'),
   },
   {
     tileClass: 'tile-development',
@@ -84,8 +85,8 @@ const REFERENCE_ITEMS: ReferencePortfolioItem[] = [
     category: 'Off-Plan Launch Suite',
     description: 'Exterior visualisation and complete off-plan marketing launch suite for a boutique urban development, including street elevations and entrance courtyard.',
     deliverables: ['Masterplan Render', 'Street Level', 'Brochure Visuals'],
-    src: '/assets/3D Rendering.jpg',
-    fallbackSrc: '/assets/landing-hero-cover.jpg',
+    src: media('/assets/3D Rendering.jpg'),
+    fallbackSrc: media('/assets/landing-hero-cover.jpg'),
   },
   {
     tileClass: 'tile-bedroom',
@@ -94,8 +95,8 @@ const REFERENCE_ITEMS: ReferencePortfolioItem[] = [
     category: 'Virtual Staging & CGI',
     description: 'Calm master bedroom and private suite visualisation, emphasizing tactile linens, warm oak finishes, and soft morning shadow patterns.',
     deliverables: ['Tactile Materials', 'Natural Sunlight', '4K Detail'],
-    src: '/assets/slide-02-after.jpg',
-    fallbackSrc: '/assets/photo-04-after-web.jpg',
+    src: media('/assets/slide-02-after.jpg'),
+    fallbackSrc: media('/assets/photo-04-after-web.jpg'),
   },
   {
     tileClass: 'tile-pool',
@@ -105,7 +106,7 @@ const REFERENCE_ITEMS: ReferencePortfolioItem[] = [
     description: 'A sculptural villa exterior with pool and generous outdoor living areas, designed for year-round entertaining under coastal skies.',
     deliverables: ['Night Lighting Study', 'Landscape Simulation', '4K Render'],
     src: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1400&q=85',
-    fallbackSrc: '/assets/Cover.png',
+    fallbackSrc: media('/assets/Cover.png'),
   },
 ];
 
@@ -238,7 +239,7 @@ export const ProjectsPage: React.FC = () => {
           width: 72%;
           height: 100%;
           background-image: linear-gradient(90deg, var(--paper) 0%, rgba(247,245,241,.98) 10%, rgba(247,245,241,.6) 29%, rgba(247,245,241,.05) 55%, rgba(247,245,241,0) 100%),
-                            url("/assets/cover-photo.jpg");
+                            url(media("/assets/cover-photo.jpg"));
           background-position: center, center;
           background-size: cover;
           z-index: 0;
@@ -445,7 +446,7 @@ export const ProjectsPage: React.FC = () => {
             opacity: .77;
             background-image: linear-gradient(90deg, var(--paper), rgba(247,245,241,.8) 47%, transparent 100%),
                               linear-gradient(0deg, var(--paper), transparent 60%),
-                              url("/assets/cover-photo.jpg");
+                              url(media("/assets/cover-photo.jpg"));
           }
           .portfolio-page .herocopy { padding-top: 24px; margin-left: 5%; max-width: 89%; }
           .portfolio-page .herocopy h1 { font-size: clamp(40px, 5.2vw, 66px); }
@@ -623,7 +624,7 @@ export const ProjectsPage: React.FC = () => {
         <PageHeader
           title={t('hero.portfolio', 'Portfolio')}
           subtitle={t('hero.sub', "Explore selected works we've brought to life over the years.")}
-          backgroundImage="/assets/cover-photo.jpg"
+          backgroundImage={media("/assets/cover-photo.jpg")}
           markets={t('hero.countries', 'SPAIN / BELGIUM / NETHERLANDS')}
         />
 

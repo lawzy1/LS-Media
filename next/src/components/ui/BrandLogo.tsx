@@ -1,4 +1,5 @@
 'use client';
+import { media } from '../../lib/media';
 import React from 'react';
 
 interface BrandLogoProps {
@@ -47,12 +48,12 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     <div className={`flex items-center ${sizeStyles.gapClass} select-none ${className}`}>
       {/* Official LS Media Logo Image Asset */}
       <img
-        src="/assets/logo-trimmed.png"
+        src={media("/assets/logo-trimmed.png")}
         onError={(e) => {
           // Fallback to official square canvas asset if needed
           const target = e.currentTarget;
           if (target.src.indexOf('logo-trimmed') !== -1) {
-            target.src = '/assets/LS media-logo-02.png';
+            target.src = media('/assets/LS media-logo-02.png');
           }
         }}
         alt="LS Media"

@@ -1,3 +1,4 @@
+import { media } from '../lib/media';
 export interface TourHotspot {
   id: string;
   targetSceneId: string;
@@ -27,8 +28,8 @@ export const VIRTUAL_TOUR_SCENES: TourScene[] = [
     idx: 7,
     title: 'Penthouse Living',
     category: 'Interior',
-    image: '/virtual-tour/6.jpg',
-    thumbnail: '/virtual-tour/6.jpg',
+    image: media('/virtual-tour/6.jpg'),
+    thumbnail: media('/virtual-tour/6.jpg'),
     initialYaw: 0,
     initialPitch: 0,
     hotspots: [
@@ -60,8 +61,8 @@ export const VIRTUAL_TOUR_SCENES: TourScene[] = [
     idx: 6,
     title: 'Kitchen & Dining',
     category: 'Interior',
-    image: '/virtual-tour/5.jpg',
-    thumbnail: '/virtual-tour/5.jpg',
+    image: media('/virtual-tour/5.jpg'),
+    thumbnail: media('/virtual-tour/5.jpg'),
     initialYaw: 0,
     initialPitch: 0,
     hotspots: [
@@ -86,8 +87,8 @@ export const VIRTUAL_TOUR_SCENES: TourScene[] = [
     idx: 3,
     title: 'Central Hallway',
     category: 'Interior',
-    image: '/virtual-tour/2.jpg',
-    thumbnail: '/virtual-tour/2.jpg',
+    image: media('/virtual-tour/2.jpg'),
+    thumbnail: media('/virtual-tour/2.jpg'),
     initialYaw: 0,
     initialPitch: 0,
     hotspots: [
@@ -126,8 +127,8 @@ export const VIRTUAL_TOUR_SCENES: TourScene[] = [
     idx: 4,
     title: 'Master Bedroom',
     category: 'Interior',
-    image: '/virtual-tour/3.jpg',
-    thumbnail: '/virtual-tour/3.jpg',
+    image: media('/virtual-tour/3.jpg'),
+    thumbnail: media('/virtual-tour/3.jpg'),
     initialYaw: 0,
     initialPitch: 0,
     hotspots: [
@@ -145,8 +146,8 @@ export const VIRTUAL_TOUR_SCENES: TourScene[] = [
     idx: 2,
     title: 'Bedroom 02',
     category: 'Interior',
-    image: '/virtual-tour/1.jpg',
-    thumbnail: '/virtual-tour/1.jpg',
+    image: media('/virtual-tour/1.jpg'),
+    thumbnail: media('/virtual-tour/1.jpg'),
     initialYaw: 0,
     initialPitch: 0,
     hotspots: [
@@ -164,8 +165,8 @@ export const VIRTUAL_TOUR_SCENES: TourScene[] = [
     idx: 9,
     title: 'Swimming Pool',
     category: 'Exterior',
-    image: '/virtual-tour/8.jpg',
-    thumbnail: '/virtual-tour/8.jpg',
+    image: media('/virtual-tour/8.jpg'),
+    thumbnail: media('/virtual-tour/8.jpg'),
     initialYaw: 0,
     initialPitch: 0,
     hotspots: [
@@ -197,8 +198,8 @@ export const VIRTUAL_TOUR_SCENES: TourScene[] = [
     idx: 5,
     title: 'Front Entrance',
     category: 'Exterior',
-    image: '/virtual-tour/4.jpg',
-    thumbnail: '/virtual-tour/4.jpg',
+    image: media('/virtual-tour/4.jpg'),
+    thumbnail: media('/virtual-tour/4.jpg'),
     initialYaw: 0,
     initialPitch: 0,
     hotspots: [
@@ -230,8 +231,8 @@ export const VIRTUAL_TOUR_SCENES: TourScene[] = [
     idx: 8,
     title: 'Rear Garden',
     category: 'Exterior',
-    image: '/virtual-tour/7.jpg',
-    thumbnail: '/virtual-tour/7.jpg',
+    image: media('/virtual-tour/7.jpg'),
+    thumbnail: media('/virtual-tour/7.jpg'),
     initialYaw: 0,
     initialPitch: 0,
     hotspots: [
@@ -263,8 +264,8 @@ export const VIRTUAL_TOUR_SCENES: TourScene[] = [
     idx: 10,
     title: 'Block A Facade',
     category: 'Exterior',
-    image: '/virtual-tour/9.jpg',
-    thumbnail: '/virtual-tour/9.jpg',
+    image: media('/virtual-tour/9.jpg'),
+    thumbnail: media('/virtual-tour/9.jpg'),
     initialYaw: 0,
     initialPitch: 0,
     hotspots: [
@@ -289,8 +290,8 @@ export const VIRTUAL_TOUR_SCENES: TourScene[] = [
     idx: 11,
     title: 'Block B Overview',
     category: 'Exterior',
-    image: '/virtual-tour/10.jpg',
-    thumbnail: '/virtual-tour/10.jpg',
+    image: media('/virtual-tour/10.jpg'),
+    thumbnail: media('/virtual-tour/10.jpg'),
     initialYaw: 0,
     initialPitch: 0,
     hotspots: [
@@ -315,8 +316,8 @@ export const VIRTUAL_TOUR_SCENES: TourScene[] = [
     idx: 12,
     title: 'Block C Vista',
     category: 'Exterior',
-    image: '/virtual-tour/11.jpg',
-    thumbnail: '/virtual-tour/11.jpg',
+    image: media('/virtual-tour/11.jpg'),
+    thumbnail: media('/virtual-tour/11.jpg'),
     initialYaw: 0,
     initialPitch: 0,
     hotspots: [

@@ -1,4 +1,5 @@
 'use client';
+import { media } from '../../lib/media';
 import React, { useState, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { BeforeAfterSlider } from '../ui/BeforeAfterSlider';
@@ -19,26 +20,26 @@ export const ApproachSlideshow: React.FC = () => {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const slide1Candidates = [
-    '/assets/Slide 01_03.jpg',
-    '/assets/Slide%2001_03.jpg',
-    '/assets/slide 01_03.jpg',
-    '/assets/Slide 01-03.jpg',
-    '/assets/Slide 01-03.jpeg',
-    '/assets/Slide 01-03.png',
-    '/assets/slide 01-03.jpg',
-    '/assets/slide 01-03.jpeg',
-    '/assets/slide 01-03.png',
-    '/assets/slide-01.jpg',
-    '/assets/slide-01.jpeg',
-    '/assets/slide-01.png',
-    '/assets/slide 01.jpg',
-    '/assets/slide 01.jpeg',
-    '/assets/slide 01.png',
-    '/assets/slide1.jpg',
-    '/assets/slide1.jpeg',
-    '/assets/slide1.png',
-    '/assets/Slide-01.jpg',
-    '/assets/Slide 01.jpg',
+    media('/assets/Slide 01_03.jpg'),
+    media('/assets/Slide%2001_03.jpg'),
+    media('/assets/slide 01_03.jpg'),
+    media('/assets/Slide 01-03.jpg'),
+    media('/assets/Slide 01-03.jpeg'),
+    media('/assets/Slide 01-03.png'),
+    media('/assets/slide 01-03.jpg'),
+    media('/assets/slide 01-03.jpeg'),
+    media('/assets/slide 01-03.png'),
+    media('/assets/slide-01.jpg'),
+    media('/assets/slide-01.jpeg'),
+    media('/assets/slide-01.png'),
+    media('/assets/slide 01.jpg'),
+    media('/assets/slide 01.jpeg'),
+    media('/assets/slide 01.png'),
+    media('/assets/slide1.jpg'),
+    media('/assets/slide1.jpeg'),
+    media('/assets/slide1.png'),
+    media('/assets/Slide-01.jpg'),
+    media('/assets/Slide 01.jpg'),
     'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85',
   ];
 
@@ -252,34 +253,34 @@ export const ApproachSlideshow: React.FC = () => {
                   <div className="w-full rounded-[10px] overflow-hidden border border-[#E4DED5] bg-white shadow-sm p-1">
                     <BeforeAfterSlider
                       beforeImage={[
-                        '/assets/Virtual Staging_before.jpg',
-                        '/assets/Virtual-Staging-before.jpg',
-                        '/assets/virtual-staging-before.jpg',
-                        '/assets/virtual-staging_before.jpg',
-                        '/assets/slide-02-before.jpg',
-                        '/assets/slide 02 before.jpg',
-                        '/assets/slide 02 before-1.jpg',
-                        '/assets/slide 02 before.png',
-                        '/assets/slide 02 before.jpeg',
-                        '/assets/slide 02_before.jpg',
-                        '/assets/Slide 02 before.jpg',
-                        '/assets/Slide 02-03 before.jpg',
-                        '/assets/slide 02-03 before.jpg',
-                        '/assets/slide02-before.jpg',
+                        media('/assets/Virtual Staging_before.jpg'),
+                        media('/assets/Virtual-Staging-before.jpg'),
+                        media('/assets/virtual-staging-before.jpg'),
+                        media('/assets/virtual-staging_before.jpg'),
+                        media('/assets/slide-02-before.jpg'),
+                        media('/assets/slide 02 before.jpg'),
+                        media('/assets/slide 02 before-1.jpg'),
+                        media('/assets/slide 02 before.png'),
+                        media('/assets/slide 02 before.jpeg'),
+                        media('/assets/slide 02_before.jpg'),
+                        media('/assets/Slide 02 before.jpg'),
+                        media('/assets/Slide 02-03 before.jpg'),
+                        media('/assets/slide 02-03 before.jpg'),
+                        media('/assets/slide02-before.jpg'),
                       ]}
                       beforeFallback="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80"
                       afterImage={[
-                        '/assets/Virtual Staging_after.jpg',
-                        '/assets/Virtual-Staging-after.jpg',
-                        '/assets/virtual-staging-after.jpg',
-                        '/assets/virtual-staging_after.jpg',
-                        '/assets/slide-02-after.jpg',
-                        '/assets/slide 02 after.jpg',
-                        '/assets/slide 02 after.png',
-                        '/assets/slide 02 after.jpeg',
-                        '/assets/slide 02_after.jpg',
-                        '/assets/slide-02-after.jpg',
-                        '/assets/Slide 02 after.jpg',
+                        media('/assets/Virtual Staging_after.jpg'),
+                        media('/assets/Virtual-Staging-after.jpg'),
+                        media('/assets/virtual-staging-after.jpg'),
+                        media('/assets/virtual-staging_after.jpg'),
+                        media('/assets/slide-02-after.jpg'),
+                        media('/assets/slide 02 after.jpg'),
+                        media('/assets/slide 02 after.png'),
+                        media('/assets/slide 02 after.jpeg'),
+                        media('/assets/slide 02_after.jpg'),
+                        media('/assets/slide-02-after.jpg'),
+                        media('/assets/Slide 02 after.jpg'),
                       ]}
                       afterFallback="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=85"
                       beforeLabel="Before (Vacant Room)"
@@ -301,9 +302,9 @@ export const ApproachSlideshow: React.FC = () => {
                 >
                   <div className="w-full rounded-[10px] overflow-hidden border border-[#E4DED5] bg-white shadow-sm p-1">
                     <BeforeAfterSlider
-                      beforeImage="/assets/slide 03 before.jpg"
+                      beforeImage={media("/assets/slide 03 before.jpg")}
                       beforeFallback="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=60&sat=-40&brightness=-25"
-                      afterImage="/assets/slide 03 after.jpg"
+                      afterImage={media("/assets/slide 03 after.jpg")}
                       afterFallback="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
                       beforeLabel="Before (Raw Bracket)"
                       afterLabel="After (LS Media Retouch)"

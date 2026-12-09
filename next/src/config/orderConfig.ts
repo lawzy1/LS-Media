@@ -1,3 +1,4 @@
+import { media } from '../lib/media';
 /**
  * LS MEDIA — ORDER CONFIGURATION & PRODUCT CATALOGUE
  * Master specifications, styling references, and delivery rules for the Build Your Order system.
@@ -21,7 +22,7 @@ export const APPROVED_INTERIOR_STYLES: InteriorStyleOption[] = [
     tagline: 'Sleek, minimalist elegance with warm neutral tones',
     desc: 'Clean geometric lines, uncluttered spaces, recessed architectural lighting, and a refined neutral palette of warm greys, off-whites, and muted timber accents.',
     turnaround: '2–3 working days',
-    image: '/assets/Interior Rendering.jpg',
+    image: media('/assets/Interior Rendering.jpg'),
     revisions: '2 revision rounds included',
     paletteNotes: 'Warm grey, graphite, oak timber, linen',
   },
@@ -113,7 +114,7 @@ export const ORDER_CATALOG_PRODUCTS: CatalogProduct[] = [
     description: 'Photorealistic interior renders tailored to your floor plan, room dimensions and selected interior style.',
     badge: 'Popular',
     turnaroundDisplay: '2–3 business days',
-    image: '/assets/Interior Rendering.jpg',
+    image: media('/assets/Interior Rendering.jpg'),
     isRenderEligibleForRush: true,
   },
   {
@@ -166,7 +167,7 @@ export const ORDER_CATALOG_PRODUCTS: CatalogProduct[] = [
     note: 'Covers standard residential properties under 120 m² (1–3 beds, up to 2 baths). Larger scales quoted on review.',
     badge: 'High Conversion',
     turnaroundDisplay: '2–3 business days',
-    image: '/assets/Floorplan.jpg',
+    image: media('/assets/Floorplan.jpg'),
     isRenderEligibleForRush: true,
   },
 
@@ -181,7 +182,7 @@ export const ORDER_CATALOG_PRODUCTS: CatalogProduct[] = [
     description: 'Exterior perspectives of single-family homes, luxury villas and townhouses including surrounding landscape context.',
     badge: 'Exterior Master',
     turnaroundDisplay: '3–5 business days',
-    image: '/assets/landing-hero-cover.jpg',
+    image: media('/assets/landing-hero-cover.jpg'),
     isRenderEligibleForRush: true,
   },
   {
@@ -240,7 +241,7 @@ export const ORDER_CATALOG_PRODUCTS: CatalogProduct[] = [
     formattedPrice: '€28 / room',
     description: 'Realistic digital furniture placement into empty property photos with accurate perspective and shadow casting.',
     turnaroundDisplay: '24–48 hours',
-    image: '/assets/slide-03-after.jpg',
+    image: media('/assets/slide-03-after.jpg'),
     isRenderEligibleForRush: false,
   },
   {
@@ -252,7 +253,7 @@ export const ORDER_CATALOG_PRODUCTS: CatalogProduct[] = [
     formattedPrice: '€1.60 / photo',
     description: 'Full HDR exposure blending, window balancing, lawn enhancement, sky replacement and vertical alignment.',
     turnaroundDisplay: '24 hours',
-    image: '/assets/photo-04-after.jpg',
+    image: media('/assets/photo-04-after.jpg'),
     isRenderEligibleForRush: false,
   },
   {
@@ -264,7 +265,7 @@ export const ORDER_CATALOG_PRODUCTS: CatalogProduct[] = [
     formattedPrice: '€65 / video',
     description: 'Color grading, stabilization, rhythmic pacing, animated titles, and licensed soundtrack for property video walkthroughs.',
     turnaroundDisplay: '48 hours',
-    image: '/assets/Photo video editing.jpg',
+    image: media('/assets/Photo video editing.jpg'),
     isRenderEligibleForRush: false,
   },
   {
@@ -277,7 +278,7 @@ export const ORDER_CATALOG_PRODUCTS: CatalogProduct[] = [
     description: 'Cinematic 3D walkthroughs and flythroughs with dynamic sunlight, interior lighting, and motion choreography.',
     note: 'Custom scoped based on sequence duration, camera count, and modeling complexity.',
     turnaroundDisplay: '5–10 business days',
-    image: '/assets/Architectural animation Video_.jpg',
+    image: media('/assets/Architectural animation Video_.jpg'),
     isRenderEligibleForRush: false,
   },
 ];

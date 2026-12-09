@@ -1,4 +1,5 @@
 'use client';
+import { media } from '../../lib/media';
 import React, { useState, useRef } from 'react';
 import { useMockStore } from '../../data/mockStore';
 import { Button } from '../../components/ui/Button';
@@ -94,7 +95,7 @@ export const HomePage: React.FC = () => {
                 View pricing
               </button>
               <a
-                href={BROCHURE_CONFIG.pdfUrl || '/assets/LS-Media-Company-Profile.pdf'}
+                href={BROCHURE_CONFIG.pdfUrl || media('/assets/LS-Media-Company-Profile.pdf')}
                 download="LS-Media-Company-Profile.pdf"
                 className="inline-flex items-center justify-center px-6 py-3.5 bg-[#FAF8F4] hover:bg-[#F2EDE5] text-[#253331] text-[15px] font-semibold rounded-[8px] border border-[#E4DED5] transition-all cursor-pointer min-h-[46px]"
               >

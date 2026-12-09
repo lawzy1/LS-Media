@@ -44,4 +44,27 @@ check('AC-2', 'sitemap.xml lists every page in every locale', locales.every((l) 
 check('AC-2', 'robots.txt references the sitemap', (await get('/robots.txt')).html.includes(`Sitemap: ${site}/sitemap.xml`));
 check('AC-2', 'home has Organization JSON-LD', /application\/ld\+json[^>]*>[^<]*"@type":"Organization"/.test((await get('/en')).html));
 
+// --- AC-7: media comes from R2, nothing heavy ships with the deployment ---
+import { readdirSync, statSync } from 'node:fs';
+const mediaUrl = process.env.NEXT_PUBLIC_MEDIA_URL;
+check('AC-7', 'NEXT_PUBLIC_MEDIA_URL is set for the check', Boolean(mediaUrl));
+const big = [];
+const walk = (d) => readdirSync(d).forEach((f) => { const p = `${d}/${f}`; statSync(p).isDirectory() ? walk(p) : statSync(p).size > 500 * 1024 && big.push(p); });
+walk(new URL('../public', import.meta.url).pathname);
+check('AC-7', `next/public has no file over 500KB${big.length ? ` (${big.join(', ')})` : ''}`, big.length === 0);
+const local = new Set();
+let fromR2 = 0;
+for (const l of locales) {
+  for (const p of paths) {
+    const { html } = await get(`/${l}${p}`);
+    for (const m of html.matchAll(/(?:src|poster|href)="([^"]+\.(?:jpe?g|png|webp|mp4|gif|svg))"|url\(['"]?([^)'"]+)/g)) {
+      const u = m[1] || m[2];
+      if (mediaUrl && u.startsWith(mediaUrl)) fromR2++;
+      else if (u.startsWith('/') && !u.startsWith('/_next/') && !/^\/(logo|favicon)/.test(u) && !u.startsWith('/fonts/')) local.add(u);
+    }
+  }
+}
+check('AC-7', `no page loads media from the deployment's own origin${local.size ? `: ${[...local].slice(0, 5).join(', ')}` : ''}`, local.size === 0);
+check('AC-7', 'pages reference media on R2', fromR2 > 0);
+
 process.exit(failed ? 1 : 0);

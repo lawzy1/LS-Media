@@ -1,4 +1,5 @@
 'use client';
+import { media } from '../../lib/media';
 import React from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import { useMockStore } from '../../data/mockStore';
@@ -15,34 +16,34 @@ interface ServiceCardData {
 
 const EXACT_SERVICE_ASSETS: Record<string, string[]> = {
   'photo-video-editing': [
-    '/assets/Photo video editing.jpg',
-    '/assets/Photo video editing.png',
-    '/assets/Photo & video editing.jpg',
+    media('/assets/Photo video editing.jpg'),
+    media('/assets/Photo video editing.png'),
+    media('/assets/Photo & video editing.jpg'),
   ],
   '3d-rendering': [
-    '/assets/3D Rendering.jpg',
-    '/assets/3D rendering.jpg',
-    '/assets/3d-rendering.jpg',
+    media('/assets/3D Rendering.jpg'),
+    media('/assets/3D rendering.jpg'),
+    media('/assets/3d-rendering.jpg'),
   ],
   'architectural-animation-video': [
-    '/assets/Architectural animation Video_.jpg',
-    '/assets/Architectural animation video.jpg',
-    '/assets/Architectural animation Video.jpg',
+    media('/assets/Architectural animation Video_.jpg'),
+    media('/assets/Architectural animation video.jpg'),
+    media('/assets/Architectural animation Video.jpg'),
   ],
   'floorplan': [
-    '/assets/Floorplan.jpg',
-    '/assets/Floor plan.jpg',
-    '/assets/floorplan.jpg',
+    media('/assets/Floorplan.jpg'),
+    media('/assets/Floor plan.jpg'),
+    media('/assets/floorplan.jpg'),
   ],
   'interior-design-styling': [
-    '/assets/Interior design.png',
-    '/assets/Interior design.jpg',
-    '/assets/Interior design- Home styling.jpg',
+    media('/assets/Interior design.png'),
+    media('/assets/Interior design.jpg'),
+    media('/assets/Interior design- Home styling.jpg'),
   ],
   'photo-videography': [
-    '/assets/Photo video graphy_.png',
-    '/assets/Photo video graphy_.jpg',
-    '/assets/Photo & videography.jpg',
+    media('/assets/Photo video graphy_.png'),
+    media('/assets/Photo video graphy_.jpg'),
+    media('/assets/Photo & videography.jpg'),
   ],
 };
 
@@ -55,21 +56,21 @@ const ServiceThumbnail: React.FC<{ service: ServiceCardData; className?: string 
   const encodedName = encodeURIComponent(service.name);
   const candidates = [
     ...(EXACT_SERVICE_ASSETS[service.id] || []),
-    `/assets/services/${service.id}.jpg`,
-    `/assets/services/${service.id}.png`,
-    `/assets/services/${service.id}.webp`,
-    `/assets/services/${safeName}.jpg`,
-    `/assets/services/${safeName}.png`,
-    `/assets/services/${encodedName}.jpg`,
-    `/assets/services/${encodedName}.png`,
-    `/assets/services/${service.name}.jpg`,
-    `/assets/services/${service.name}.png`,
-    `/assets/${service.id}.jpg`,
-    `/assets/${service.id}.png`,
-    `/assets/${safeName}.jpg`,
-    `/assets/${safeName}.png`,
-    `/assets/${encodedName}.jpg`,
-    `/assets/${service.name}.jpg`,
+    media(`/assets/services/${service.id}.jpg`),
+    media(`/assets/services/${service.id}.png`),
+    media(`/assets/services/${service.id}.webp`),
+    media(`/assets/services/${safeName}.jpg`),
+    media(`/assets/services/${safeName}.png`),
+    media(`/assets/services/${encodedName}.jpg`),
+    media(`/assets/services/${encodedName}.png`),
+    media(`/assets/services/${service.name}.jpg`),
+    media(`/assets/services/${service.name}.png`),
+    media(`/assets/${service.id}.jpg`),
+    media(`/assets/${service.id}.png`),
+    media(`/assets/${safeName}.jpg`),
+    media(`/assets/${safeName}.png`),
+    media(`/assets/${encodedName}.jpg`),
+    media(`/assets/${service.name}.jpg`),
     service.image,
   ];
 

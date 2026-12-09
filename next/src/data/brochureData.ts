@@ -1,3 +1,4 @@
+import { media } from '../lib/media';
 export interface BrochureProject {
   id: string;
   title: string;
@@ -42,7 +43,7 @@ export interface BrochureServiceGroup {
 }
 
 export const BROCHURE_CONFIG = {
-  pdfUrl: '/assets/LS-Media-Company-Profile.pdf' as string | null,
+  pdfUrl: media('/assets/LS-Media-Company-Profile.pdf') as string | null,
   contactEmail: 'hello@lsmedia.pro',
   locationSpain: 'Client Management Hub — Spain (CET)',
   locationVietnam: 'Production & CGI Studio — Vietnam',
@@ -50,8 +51,8 @@ export const BROCHURE_CONFIG = {
     title: 'Architectural Commercial Film & 3D Cinematic Reel',
     subtitle: 'Produced by LS Media for Off-Plan Launches & Real Estate Marketing Campaigns',
     description: 'An immersive cinematic walkthrough bringing unbuilt architectural spaces to life with photorealistic lighting, dynamic camera choreography, and bespoke sound design.',
-    poster: '/assets/Architectural animation Video_.jpg',
-    videoUrl: '/assets/ls-media-hero.mp4',
+    poster: media('/assets/Architectural animation Video_.jpg'),
+    videoUrl: media('/assets/ls-media-hero.mp4'),
     badge: 'Featured Commercial Reel',
     specs: [
       { label: 'Master Resolution', val: '4K UHD (3840×2160)' },
@@ -81,7 +82,7 @@ export const BROCHURE_SERVICES: BrochureServiceGroup[] = [
     category: 'Architectural Visualisation',
     headline: 'Photorealistic imagery for off-plan property sales and investor presentations.',
     description: 'Showcase architectural designs before ground is broken. We translate complex CAD/Revit/SketchUp schematics into evocative, daylight-accurate exterior, interior, and masterplan renders.',
-    image: '/assets/3D Rendering.jpg',
+    image: media('/assets/3D Rendering.jpg'),
     tag: 'Architectural CGI',
     priceFrom: '€44.95',
     priceUnit: 'per image',
@@ -104,7 +105,7 @@ export const BROCHURE_SERVICES: BrochureServiceGroup[] = [
     category: 'Listing Post-Production',
     headline: 'High-volume exposure blending, vertical alignment, and bespoke color grading.',
     description: 'Elevate real estate photography to editorial standard. Every bracketed exposure is hand-blended, windows glare-reduced, and skies naturally enhanced to match European regional lighting.',
-    image: '/assets/Photo video editing.jpg',
+    image: media('/assets/Photo video editing.jpg'),
     tag: 'Volume Retouching',
     priceFrom: '€1.80',
     priceUnit: 'per final image',
@@ -127,7 +128,7 @@ export const BROCHURE_SERVICES: BrochureServiceGroup[] = [
     category: 'Cinematic Media',
     headline: 'Cinematic camera choreographies and promotional films for landmark developments.',
     description: 'Turn blueprints into emotional narrative journeys. We choreograph sweeping drone simulations, interior walkthroughs, and social-first vertical reels with professional pacing and sound design.',
-    image: '/assets/Architectural animation Video_.jpg',
+    image: media('/assets/Architectural animation Video_.jpg'),
     tag: 'Cinematic Motion',
     priceFrom: '€350',
     priceUnit: 'per storyboard clip',
@@ -150,7 +151,7 @@ export const BROCHURE_SERVICES: BrochureServiceGroup[] = [
     category: 'Interior CGI',
     headline: 'Furnish empty spaces with curated European design styles at a fraction of physical staging cost.',
     description: 'Help buyers envision the full lifestyle potential of empty or uncompleted rooms. We digitally place 1:1 scale Scandinavian, Modern Luxury, or Minimalist furniture with physically accurate window cast shadows.',
-    image: '/assets/Interior design.png',
+    image: media('/assets/Interior design.png'),
     tag: 'Digital Curation',
     priceFrom: '€28',
     priceUnit: 'per room / space',
@@ -173,7 +174,7 @@ export const BROCHURE_SERVICES: BrochureServiceGroup[] = [
     category: 'Technical Marketing',
     headline: 'Clear, dimensioned layout schematics formatted for print brochures and listing portals.',
     description: 'Redraw hand sketches or dense technical CAD plans into elegant, buyer-friendly floor plans. Complete with precise gross living area measurements (m²), multi-language room labelling, and custom branding.',
-    image: '/assets/Floorplan.jpg',
+    image: media('/assets/Floorplan.jpg'),
     tag: 'Schematic Design',
     priceFrom: '€60',
     priceUnit: 'per floor plan',
@@ -196,7 +197,7 @@ export const BROCHURE_SERVICES: BrochureServiceGroup[] = [
     category: 'Transformative CGI',
     headline: 'Visualize potential transformations for redevelopment assets and fixer-upper listings.',
     description: 'Reveal what an older property could become. We digitally remodel facades, modernize tired kitchens, install new wood flooring, and landscape gardens while clearly marking the images as simulated visions.',
-    image: '/assets/photo-04-after-web.jpg',
+    image: media('/assets/photo-04-after-web.jpg'),
     tag: 'Property Potential',
     priceFrom: '€75',
     priceUnit: 'per concept space',
@@ -233,10 +234,10 @@ export const BROCHURE_PROJECTS: BrochureProject[] = [
       ourWork: 'High-detail 3D geometry modeling, stone masonry textures, reflecting pool water physics, and natural Mediterranean daylighting.',
       delivered: 'Suite of 8 high-resolution 4K exterior/interior visuals used across the developer billboard and sales gallery.',
     },
-    mainImage: '/assets/3D Rendering.jpg',
+    mainImage: media('/assets/3D Rendering.jpg'),
     galleryImages: [
       {
-        url: '/assets/3D Rendering.jpg',
+        url: media('/assets/3D Rendering.jpg'),
         caption: 'Main courtyard facade with travertine limestone finishes and reflective water basin.',
       },
       {
@@ -266,18 +267,18 @@ export const BROCHURE_PROJECTS: BrochureProject[] = [
       ourWork: 'Manual exposure blending, glare reduction on panoramic glazing, vertical geometry alignment, and digital twilight dusk conversion.',
       delivered: 'Complete print-ready and web-optimized asset delivery ready for JamesEdition and architectural press.',
     },
-    mainImage: '/assets/Photo video editing.jpg',
+    mainImage: media('/assets/Photo video editing.jpg'),
     galleryImages: [
       {
-        url: '/assets/Photo video editing.jpg',
+        url: media('/assets/Photo video editing.jpg'),
         caption: 'Retouched reception salon with balanced natural daylight and crisp mountain views.',
       },
       {
-        url: '/assets/photo-03-after-web.jpg',
+        url: media('/assets/photo-03-after-web.jpg'),
         caption: 'Day-to-Dusk twilight conversion capturing ambient pool terrace lighting.',
       },
       {
-        url: '/assets/slide-02-after.jpg',
+        url: media('/assets/slide-02-after.jpg'),
         caption: 'Master suite interior with calibrated neutral whites and soft morning sun.',
       },
     ],
@@ -299,18 +300,18 @@ export const BROCHURE_PROJECTS: BrochureProject[] = [
       ourWork: 'Curated 3D furniture styling, daylight calibration, and dynamic 60fps walkthrough sequence showcasing interior volume.',
       delivered: '12 virtually staged views and a 45-second social reel that achieved 100% reservation within 3 weeks of release.',
     },
-    mainImage: '/assets/Architectural animation Video_.jpg',
+    mainImage: media('/assets/Architectural animation Video_.jpg'),
     galleryImages: [
       {
-        url: '/assets/Architectural animation Video_.jpg',
+        url: media('/assets/Architectural animation Video_.jpg'),
         caption: 'Cinematic opening frame from the Canalside Loft 3D promotional animation.',
       },
       {
-        url: '/assets/Interior design.png',
+        url: media('/assets/Interior design.png'),
         caption: 'Virtually styled open kitchen and dining area featuring bespoke fluted oak cabinetry.',
       },
       {
-        url: '/assets/Floorplan.jpg',
+        url: media('/assets/Floorplan.jpg'),
         caption: 'Detailed 2D & 3D floor plan layout showing dual-aspect natural light zones.',
       },
     ],
@@ -319,8 +320,8 @@ export const BROCHURE_PROJECTS: BrochureProject[] = [
 
 export const BROCHURE_QUALITY = {
   beforeAfter: {
-    beforeImage: '/assets/photo-03-before-web.jpg',
-    afterImage: '/assets/photo-03-after-web.jpg',
+    beforeImage: media('/assets/photo-03-before-web.jpg'),
+    afterImage: media('/assets/photo-03-after-web.jpg'),
     beforeLabel: 'Original Camera Exposure',
     afterLabel: 'LS Media Master Retouch',
     title: 'Precision in Post-Production',
@@ -330,8 +331,8 @@ export const BROCHURE_QUALITY = {
   planToRender: {
     title: 'From Technical Plan to Evocative CGI',
     description: 'We preserve every architectural millimetre while infusing atmospheric mood and realistic material physics.',
-    planImage: '/assets/Floorplan.jpg',
-    renderImage: '/assets/3D Rendering.jpg',
+    planImage: media('/assets/Floorplan.jpg'),
+    renderImage: media('/assets/3D Rendering.jpg'),
     planLabel: 'CAD Floor Plan & Section',
     renderLabel: '4K CGI Master Render',
   },
@@ -340,7 +341,7 @@ export const BROCHURE_QUALITY = {
     description: 'A consistent design, with materials and styling carried through each view.',
     images: [
       {
-        url: '/assets/3D Rendering.jpg',
+        url: media('/assets/3D Rendering.jpg'),
         title: 'Exterior Facade',
       },
       {

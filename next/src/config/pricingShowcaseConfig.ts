@@ -1,3 +1,4 @@
+import { media } from '../lib/media';
 export interface PricingRenderShowcaseItem {
   id: string;
   label: string;
@@ -53,7 +54,7 @@ export const PRICING_RENDER_SHOWCASE: PricingRenderShowcaseItem[] = [
   {
     id: 'furnished-floor-plan',
     label: 'Furnished 3D Floor Plan',
-    imageUrl: '/assets/Floorplan.jpg',
+    imageUrl: media('/assets/Floorplan.jpg'),
     alt: 'Furnished 3D Floor Plan sample',
   },
 ];
@@ -69,7 +70,7 @@ export const PRICING_EXTERIOR_SHOWCASE: PricingRenderShowcaseItem[] = [
   {
     id: 'houses-villas',
     label: 'Houses & Villas',
-    imageUrl: '/assets/Architectural animation Video_.jpg',
+    imageUrl: media('/assets/Architectural animation Video_.jpg'),
     alt: '3D Exterior Render — Houses & Villas',
   },
   {
@@ -81,7 +82,7 @@ export const PRICING_EXTERIOR_SHOWCASE: PricingRenderShowcaseItem[] = [
   {
     id: 'garden-terrace',
     label: 'Garden & Terrace Render',
-    imageUrl: '/assets/landing-hero-cover.jpg',
+    imageUrl: media('/assets/landing-hero-cover.jpg'),
     alt: 'Garden & Terrace Render',
   },
   {

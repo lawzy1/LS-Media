@@ -1,3 +1,4 @@
+import { media } from '../lib/media';
 // Embedded base64 assets from approved LS Media Brochure template
 export const BROCHURE_ASSETS: Record<string, string> = {
   // 1. Terrace / Film & Reel poster
@@ -47,16 +48,16 @@ export const BROCHURE_ASSETS: Record<string, string> = {
 
 // Fallback images from project assets when base64 is truncated or fails to load
 export const BROCHURE_FALLBACKS: Record<string, string> = {
-  logo: '/assets/LS media-logo-02.png',
-  terrace: '/assets/landing-hero-cover.jpg',
-  floorplan: '/assets/Floorplan.jpg',
-  scandinavian: '/assets/Interior design.png',
-  timeless: '/assets/photo-04-after-web.jpg',
-  rustic: '/assets/slide-03-after.jpg',
-  mediterranean: '/assets/Cover photo.png',
-  luxury: '/assets/3D Rendering.jpg',
-  'luxury-alt': '/assets/Photo video editing.jpg',
-  exterior: '/assets/Cover.png',
-  birdview: '/assets/Slide 01_03.jpg',
-  moodboard: '/assets/Interior design.png',
+  logo: media('/assets/LS media-logo-02.png'),
+  terrace: media('/assets/landing-hero-cover.jpg'),
+  floorplan: media('/assets/Floorplan.jpg'),
+  scandinavian: media('/assets/Interior design.png'),
+  timeless: media('/assets/photo-04-after-web.jpg'),
+  rustic: media('/assets/slide-03-after.jpg'),
+  mediterranean: media('/assets/Cover photo.png'),
+  luxury: media('/assets/3D Rendering.jpg'),
+  'luxury-alt': media('/assets/Photo video editing.jpg'),
+  exterior: media('/assets/Cover.png'),
+  birdview: media('/assets/Slide 01_03.jpg'),
+  moodboard: media('/assets/Interior design.png'),
 };

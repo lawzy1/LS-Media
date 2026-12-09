@@ -1,4 +1,5 @@
 'use client';
+import { media } from '../../lib/media';
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { HERO_VIDEO_CONFIG } from '../../config/heroVideoConfig';
@@ -9,12 +10,12 @@ interface HeroBackgroundVideoProps {
 }
 
 const COVER_PHOTO_CANDIDATES = [
-  '/assets/Cover.png',
-  '/assets/cover-photo.jpg',
-  '/assets/cover-photo.png',
-  '/assets/Cover%20photo.png',
+  media('/assets/Cover.png'),
+  media('/assets/cover-photo.jpg'),
+  media('/assets/cover-photo.png'),
+  media('/assets/Cover%20photo.png'),
   HERO_VIDEO_CONFIG.posterImage,
-  '/assets/landing-hero-cover.jpg',
+  media('/assets/landing-hero-cover.jpg'),
 ];
 
 export const HeroBackgroundVideo: React.FC<HeroBackgroundVideoProps> = ({

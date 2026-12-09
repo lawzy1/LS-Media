@@ -1,4 +1,5 @@
 'use client';
+import { media } from '../../lib/media';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import {
@@ -461,7 +462,7 @@ export const VirtualTourViewer: React.FC = () => {
           <div className="p-3">
             <div className="relative rounded-[6px] overflow-hidden border border-white/10 bg-black aspect-4/3">
               <img
-                src="/virtual-tour/preview.jpg"
+                src={media("/virtual-tour/preview.jpg")}
                 alt="Floor plan preview"
                 className="w-full h-full object-contain"
               />
