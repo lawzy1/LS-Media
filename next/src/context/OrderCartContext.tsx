@@ -320,6 +320,39 @@ export const OrderCartProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       status: 'submitted',
     };
 
+    // Send to the studio first; keep the cart if it fails so the visitor can retry.
+    const info = projectInfo;
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        reference: referenceCode,
+        customer: { name: info.fullName, email: info.email, address: info.billingAddress },
+        delivery: deliveryPreference === 'standard' ? 'standard' : `${deliveryPreference} ${preferredDate || ''} ${preferredTime || ''}`.trim(),
+        notes: [
+          `Project: ${info.projectName}`,
+          `Location: ${info.propertyLocation}`,
+          info.companyName && `Company: ${info.companyName}`,
+          info.phone && `Phone: ${info.phone}`,
+          info.vatNumber && `VAT: ${info.vatNumber}`,
+          `Description: ${info.projectDescription}`,
+          `Files: ${info.cloudStorageLink}`,
+          info.additionalNotes && `Additional: ${info.additionalNotes}`,
+          `Estimated total: €${estimatedTotal.toFixed(2)}${hasQuoteRequiredItems ? ' (some items need a quote)' : ''}`,
+          urgentNotice,
+        ].filter(Boolean).join('\n'),
+        items: items.map((i) => ({
+          id: i.productId,
+          qty: i.quantity,
+          label: i.productName,
+          subtotal: i.itemSubtotal,
+          details: JSON.stringify(i.specifications),
+        })),
+      }),
+    });
+    const result = await res.json().catch(() => ({ success: false, error: 'ORDER_FAILED' }));
+    if (!result.success) throw new Error(result.error || 'ORDER_FAILED');
+
     // Save to history in localStorage
     try {
       const existingHistory: PlacedOrder[] = JSON.parse(

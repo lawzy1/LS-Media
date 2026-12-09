@@ -25,11 +25,12 @@ export async function POST(req: Request) {
     if (!id || !Number.isInteger(it?.qty) || it.qty < 1 || it.qty > 1000) return invalid();
     const label = str(it?.label, 200);
     const price = typeof it?.subtotal === 'number' ? ` — €${it.subtotal.toFixed(2)}` : '';
-    lines.push(`- ${id}${label ? ` (${label})` : ''} × ${it.qty}${price}`);
+    const details = str(it?.details, 2000);
+    lines.push(`- ${id}${label ? ` (${label})` : ''} × ${it.qty}${price}${details ? `\n    ${details.replace(/\n/g, '\n    ')}` : ''}`);
   }
 
   const sent = await sendStudioMail({
-    subject: `New order: ${name} (${items.length} item${items.length === 1 ? '' : 's'})`,
+    subject: `New order${str(b?.reference, 50) ? ` ${str(b.reference, 50)}` : ''}: ${name} (${items.length} item${items.length === 1 ? '' : 's'})`,
     replyTo: email,
     text: `A new order was built on the LS Media website. Prices below come from the visitor's browser; confirm them before invoicing.
 
@@ -37,7 +38,8 @@ Customer: ${name}
 Email: ${email}
 Project address: ${address || 'None provided'}
 Delivery: ${str(b?.delivery, 100) || 'standard'}
-Notes: ${str(b?.notes, 2000) || 'None'}
+Notes:
+${str(b?.notes, 4000) || 'None'}
 
 Items:
 ${lines.join('\n')}`,

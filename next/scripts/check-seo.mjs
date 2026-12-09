@@ -44,6 +44,14 @@ check('AC-2', 'sitemap.xml lists every page in every locale', locales.every((l) 
 check('AC-2', 'robots.txt references the sitemap', (await get('/robots.txt')).html.includes(`Sitemap: ${site}/sitemap.xml`));
 check('AC-2', 'home has Organization JSON-LD', /application\/ld\+json[^>]*>[^<]*"@type":"Organization"/.test((await get('/en')).html));
 
+// --- AC-2/AC-3: order page is a noindex client island with the configurator tabs in the HTML ---
+for (const l of locales) {
+  const { status, html } = await get(`/${l}/order`);
+  check('AC-2', `/${l}/order is noindex`, status === 200 && /<meta name="robots" content="[^"]*noindex/.test(html));
+  check('AC-3', `/${l}/order renders the builder tabs`, html.includes('Build Your Order') && html.includes('3D Interior Render') && html.includes('Furnished 3D Floor Plan'));
+}
+check('AC-2', 'sitemap.xml does not list /order', !sitemap.includes('/order'));
+
 // --- AC-7: media comes from R2, nothing heavy ships with the deployment ---
 import { readdirSync, statSync } from 'node:fs';
 const mediaUrl = process.env.NEXT_PUBLIC_MEDIA_URL;

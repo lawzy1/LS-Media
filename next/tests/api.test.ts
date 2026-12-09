@@ -96,6 +96,20 @@ describe('orders', () => {
     expect(send.mock.calls[0][0].replyTo).toBe('anna@example.com');
   });
 
+  test('AC-3 order email carries the reference, project notes and each item\'s details', async () => {
+    const full = {
+      ...order,
+      reference: 'LSM-2026-1234',
+      notes: 'Project: Villa Sol\nVAT: NL123',
+      items: [{ id: 'p1', qty: 1, label: 'Interior render', details: 'Living room, Scandinavian, 2 views' }],
+    };
+    await postOrder(req(full));
+    const mail = send.mock.calls[0][0];
+    expect(mail.subject).toContain('LSM-2026-1234');
+    expect(mail.text).toContain('Villa Sol');
+    expect(mail.text).toContain('Living room, Scandinavian, 2 views');
+  });
+
   test('AC-3 empty items, qty <= 0 or bad email returns 400 INVALID_INPUT and sends nothing', async () => {
     const bad = [
       { ...order, items: [] },
