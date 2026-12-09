@@ -1,0 +1,37 @@
+verdict: PASS
+reviewer: "self-review by the implementer (no fresh reviewer: subagents not requested)"
+at: "2026-12-09"
+commit: "e2f6ebe"
+findings:
+  - file: next/src/components/pricing/PricingQuoteModal.tsx
+    line: 194
+    type: correctness
+    severity: important
+    status: fixed
+    detail: "Quote modal and QuoteRequestDialog showed 'submitted' without waiting for the send; the dialog dropped the email so the inquiry was rejected silently (false success, AC-4 spirit)"
+    question: "What does the visitor see when the inquiry fails?"
+    resolution: "Both now await addNewInquiry and show the error. Verified by tsc and check-seo only: no component test harness."
+  - file: next/src/lib/mail.ts
+    line: 18
+    type: security
+    severity: important
+    status: fixed
+    detail: "Line breaks in a visitor's name or company reached the mail subject"
+    question: "Can a visitor add mail headers through the name field?"
+    resolution: "Subject strips line breaks in sendStudioMail; two tests RED then GREEN, suite 15/15"
+  - file: next/src/app/api/inquiries/route.ts
+    line: 1
+    type: security
+    severity: minor
+    status: deferred
+    detail: "Only a honeypot protects the public mail endpoints, no rate limit"
+    question: "What stops a script from sending thousands of emails?"
+    resolution: "Deferred: add Turnstile or a Vercel firewall rate limit if spam appears"
+  - file: next/src/screens/public/ContactPage.tsx
+    line: 1
+    type: other
+    severity: minor
+    status: deferred
+    detail: "nl/es page bodies partly English; some copied error strings are Vietnamese"
+    question: "Is partial translation acceptable at launch?"
+    resolution: "Deferred: translate bodies per page; replace Vietnamese error strings"
