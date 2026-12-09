@@ -1,0 +1,8 @@
+{
+  "name": "Remix LS Media-update 2.0",
+  "description": "Professional real estate photo editing and 3D architectural rendering for photographers, real estate agents and property developers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

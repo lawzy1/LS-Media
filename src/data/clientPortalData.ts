@@ -1,0 +1,256 @@
+import {
+  ClientProject,
+  ClientQuote,
+  ClientStyleGuide,
+  ClientMember,
+  ClientInvoice,
+} from '../types';
+
+export const CLIENT_ORGANIZATIONS = [
+  {
+    id: 'org-1',
+    name: 'VanderBerg Real Estate B.V.',
+    branch: 'Headquarters • Amsterdam (NL)',
+    vatNumber: 'NL859421034B01',
+    billingAddress: 'Keizersgracht 421, 1016 EK Amsterdam, Netherlands',
+  },
+  {
+    id: 'org-2',
+    name: 'VanderBerg Living Southern Europe S.L.',
+    branch: 'Regional Office • Palma de Mallorca (ES)',
+    vatNumber: 'ESB57892341',
+    billingAddress: 'Passeig del Born 15, 07012 Palma, Illes Balears, Spain',
+  },
+];
+
+export const INITIAL_PROJECTS: ClientProject[] = [
+  {
+    id: 'prj-01',
+    code: 'PRJ-AMS-01',
+    name: 'Tổ hợp căn hộ Parkview Amsterdam',
+    address: 'Prinsengracht 142, 1016 EA Amsterdam',
+    targetMarket: 'NL',
+    clientCompany: 'VanderBerg Real Estate B.V.',
+    orderIds: ['ord-001', 'ord-004'],
+    status: 'active',
+    styleGuideId: 'sg-default',
+    createdAt: '2026-08-15',
+  },
+  {
+    id: 'prj-02',
+    code: 'PRJ-PMI-04',
+    name: 'Biệt thự đồi Son Vida Mallorca',
+    address: 'Carrer Son Vida 18, 07013 Palma',
+    targetMarket: 'ES',
+    clientCompany: 'VanderBerg Living Southern Europe S.L.',
+    orderIds: ['ord-002'],
+    status: 'active',
+    styleGuideId: 'sg-default',
+    createdAt: '2026-09-02',
+  },
+  {
+    id: 'prj-03',
+    code: 'PRJ-BRU-09',
+    name: 'Tổ hợp căn hộ Les Terrasses du Canal',
+    address: 'Quai des Charbonnages 34, 1080 Bruxelles',
+    targetMarket: 'BE',
+    clientCompany: 'VanderBerg Real Estate B.V.',
+    orderIds: ['ord-003'],
+    status: 'active',
+    styleGuideId: 'sg-default',
+    createdAt: '2026-09-10',
+  },
+];
+
+export const INITIAL_QUOTES: ClientQuote[] = [
+  {
+    id: 'quo-001',
+    quoteCode: 'QUO-2026-014',
+    orderId: 'ord-003',
+    projectId: 'prj-03',
+    projectName: 'Tổ hợp căn hộ Les Terrasses du Canal',
+    version: 'v1.2',
+    status: 'pending_approval',
+    validUntil: '2026-09-25',
+    scopeSummary: [
+      'Phối cảnh 3D ngoại thất (4 góc chính: Mặt tiền đường, Sân trong cảnh quan, Góc hoàng hôn, View trên cao)',
+      'Kiểm duyệt phổ màu sRGB D65 và chuẩn hóa theo quy cách mở bán dự án Immoweb',
+      'Bao gồm 02 vòng hiệu chỉnh chi tiết theo phản hồi kiến trúc sư',
+    ],
+    pendingClarifications: [
+      'Xác nhận thông số vật liệu ốp kim loại đục lỗ tầng 2 theo bảng mẫu vật liệu vật lý',
+      'Lựa chọn phương án bố trí cây xanh sân trong (Phương án A: Thảm thực vật ôn đới / Phương án B: Cây thường xanh)',
+    ],
+    subtotalEUR: 1650,
+    vatNote: 'B2B Reverse Charge (0% VAT theo quy định giao dịch liên lục địa EU)',
+    createdAt: '2026-09-14',
+  },
+  {
+    id: 'quo-002',
+    quoteCode: 'QUO-2026-009',
+    orderId: 'ord-002',
+    projectId: 'prj-02',
+    projectName: 'Biệt thự đồi Son Vida Mallorca',
+    version: 'v2.0',
+    status: 'approved',
+    validUntil: '2026-09-15',
+    scopeSummary: [
+      'Hậu kỳ 14 tệp ảnh RAW bracketed (Cân bằng sáng, khử méo góc đứng 2 điểm tụ)',
+      'Dàn dựng nội thất ảo (Virtual Staging) 2 phòng khách theo phong cách Mediterranean Warm Minimalist',
+      'Xuất bản tệp Master 300 DPI và tệp tối ưu web Idealista',
+    ],
+    pendingClarifications: [],
+    subtotalEUR: 890,
+    vatNote: 'B2B Reverse Charge (0% VAT)',
+    createdAt: '2026-09-12',
+  },
+  {
+    id: 'quo-003',
+    quoteCode: 'QUO-2026-003',
+    orderId: 'ord-005-old',
+    projectId: 'prj-01',
+    projectName: 'Căn hộ Keizersgracht (Hạng mục mở rộng)',
+    version: 'v1.0',
+    status: 'expired',
+    validUntil: '2026-08-30',
+    scopeSummary: [
+      'Phối cảnh 3D nội thất góc nhìn 360 độ phòng ngủ Master',
+      'Thời hạn báo giá đã quá 14 ngày cần làm mới',
+    ],
+    pendingClarifications: ['Báo giá đã hết hiệu lực do điều chỉnh kế hoạch kinh doanh'],
+    subtotalEUR: 750,
+    vatNote: 'B2B Reverse Charge (0% VAT)',
+    createdAt: '2026-08-16',
+  },
+];
+
+export const INITIAL_STYLE_GUIDE: ClientStyleGuide = {
+  id: 'sg-default',
+  version: 'v2.3',
+  title: 'Bộ quy chuẩn phong cách VanderBerg B.V. (Master Style Guide)',
+  updatedAt: '2026-02-15',
+  sampleImageUrls: [
+    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80',
+  ],
+  lightingAndColorPreference:
+    'Ánh sáng tự nhiên ban ngày (Daylight 5500K), độ tương phản trung bình (không cháy sáng chi tiết trắng), bảo tồn nguyên bản sắc ấm của sàn gỗ sồi châu Âu và bề mặt hoàn thiện đá cẩm thạch tự nhiên.',
+  windowPullStyle:
+    'Xử lý hòa trộn phơi sáng mềm mại (Natural Blend). Cảnh quan bên ngoài cửa sổ (sân vườn, kênh đào Amsterdam hoặc cây xanh) phải hiện diện rõ nét, có chiều sâu thị giác tự nhiên nhưng không bị thâm đen vùng biên khung nhôm kính.',
+  namingConvention:
+    '[Mã_Dự_Án]_[Khu_Vực]_[Số_Thứ_Tự]_[Chuẩn_Cổng].jpg — Ví dụ: AMS01_LivingRoom_01_Funda.jpg',
+  outputResolutions: [
+    '4000 x 2667 px (Tỷ lệ 3:2 Funda Master cho Hà Lan)',
+    '3840 x 2160 px (Tỷ lệ 16:9 Immoweb / Idealista)',
+    'Định dạng màu: sRGB D65, nhúng ICC profile tiêu chuẩn',
+  ],
+  forbiddenEdits: [
+    'Tuyệt đối không xóa bỏ cột chịu lực, dầm nhà và hộp kỹ thuật cố định của tòa nhà.',
+    'Không xóa bỏ cột đèn chiếu sáng công cộng hoặc tủ điện vỉa hè theo quy tắc trung thực bất động sản.',
+    'Không sử dụng ống kính siêu rộng bẻ cong góc tường làm biến dạng cảm giác diện tích căn hộ.',
+    'Không tự ý thay đổi màu sắc sơn mặt ngoài khác với bản vẽ cấp phép quy hoạch.',
+  ],
+  isDefault: true,
+};
+
+export const INITIAL_MEMBERS: ClientMember[] = [
+  {
+    id: 'mem-01',
+    name: 'Lars van der Berg',
+    email: 'lars@vanderberg-re.nl',
+    role: 'owner',
+    status: 'active',
+    projectScope: 'all',
+    permissions: {
+      canOrder: true,
+      canApprove: true,
+      canViewBilling: true,
+    },
+  },
+  {
+    id: 'mem-02',
+    name: 'Sophie de Vries',
+    email: 'sophie@vanderberg-re.nl',
+    role: 'manager',
+    status: 'active',
+    projectScope: ['prj-01', 'prj-03'],
+    permissions: {
+      canOrder: true,
+      canApprove: true,
+      canViewBilling: false,
+    },
+  },
+  {
+    id: 'mem-03',
+    name: 'Daan Jansen',
+    email: 'daan.finance@vanderberg-re.nl',
+    role: 'finance',
+    status: 'active',
+    projectScope: 'all',
+    permissions: {
+      canOrder: false,
+      canApprove: false,
+      canViewBilling: true,
+    },
+  },
+  {
+    id: 'mem-04',
+    name: 'Emma Bakker',
+    email: 'emma.bakker@vanderberg-re.nl',
+    role: 'contributor',
+    status: 'pending_invite',
+    projectScope: ['prj-01'],
+    permissions: {
+      canOrder: true,
+      canApprove: false,
+      canViewBilling: false,
+    },
+    invitedAt: '2026-09-10 09:30',
+    expiresAt: '2026-09-17 09:30',
+  },
+  {
+    id: 'mem-05',
+    name: 'Thomas Meijer',
+    email: 't.meijer@external-broker.nl',
+    role: 'contributor',
+    status: 'revoked',
+    projectScope: [],
+    permissions: {
+      canOrder: false,
+      canApprove: false,
+      canViewBilling: false,
+    },
+    invitedAt: '2026-08-01 11:00',
+    expiresAt: '2026-08-08 11:00',
+  },
+];
+
+export const INITIAL_INVOICES: ClientInvoice[] = [
+  {
+    id: 'inv-001',
+    invoiceNumber: 'INV-2026-0089',
+    orderId: 'ord-004',
+    orderCode: 'LSM-2026-0078',
+    projectName: 'Căn hộ kênh Prinsengracht',
+    amountEUR: 480,
+    vatRule: 'B2B Reverse Charge (0% VAT - Article 196 EU Directive)',
+    status: 'paid',
+    issuedDate: '2026-09-10',
+    dueDate: '2026-09-24',
+    isSampleData: true,
+  },
+  {
+    id: 'inv-002',
+    invoiceNumber: 'INV-2026-0094',
+    orderId: 'ord-002',
+    orderCode: 'LSM-2026-0092',
+    projectName: 'Biệt thự đồi Son Vida Mallorca',
+    amountEUR: 890,
+    vatRule: 'B2B Reverse Charge (0% VAT)',
+    status: 'unpaid',
+    issuedDate: '2026-09-13',
+    dueDate: '2026-09-27',
+    isSampleData: true,
+  },
+];

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <!-- LS Media Official Logo Mark -->
+  <path
+    d="M 395 165 
+       L 250 110 
+       L 105 168 
+       L 105 285 
+       L 250 215 
+       L 395 270 
+       L 395 360"
+    fill="none"
+    stroke="#E9653B"
+    stroke-width="30"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "Client real estate project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "targetMarket": { "type": "string" },
+        "clientCompany": { "type": "string" },
+        "orderIds": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string" },
+        "styleGuideId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "code", "name", "clientCompany", "status"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Production or quote order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderCode": { "type": "string" },
+        "projectName": { "type": "string" },
+        "clientCompany": { "type": "string" },
+        "clientContact": { "type": "string" },
+        "clientSegment": { "type": "string" },
+        "targetMarket": { "type": "string" },
+        "serviceIds": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string" },
+        "estimatedDelivery": { "type": "string" },
+        "assignedStaff": { "type": "string" },
+        "assignedPartner": { "type": "string" },
+        "revisionRound": { "type": "number" },
+        "totalAssets": { "type": "number" },
+        "deliveredAssets": { "type": "number" },
+        "projectId": { "type": "string" },
+        "paymentStatus": { "type": "string" },
+        "actionRequired": { "type": "string" },
+        "styleGuideId": { "type": "string" },
+        "styleGuideVersionApplied": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "internalNote": { "type": "string" },
+        "isSampleData": { "type": "boolean" }
+      },
+      "required": ["id", "orderCode", "projectName", "clientCompany", "status"]
+    },
+    "Quote": {
+      "title": "Quote",
+      "description": "Client price quote",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "quoteCode": { "type": "string" },
+        "projectId": { "type": "string" },
+        "projectName": { "type": "string" },
+        "serviceNames": { "type": "array", "items": { "type": "string" } },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "validUntil": { "type": "string" },
+        "sla": { "type": "string" },
+        "scopeSummary": { "type": "string" }
+      },
+      "required": ["id", "quoteCode", "projectName", "totalAmount", "status"]
+    },
+    "StyleGuide": {
+      "title": "StyleGuide",
+      "description": "Client visual style guide and optical specifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orgId": { "type": "string" },
+        "version": { "type": "string" },
+        "colorSpace": { "type": "string" },
+        "skyReplacement": { "type": "string" },
+        "lawnEnhancement": { "type": "string" },
+        "verticalCorrection": { "type": "string" },
+        "windowPullPolicy": { "type": "string" },
+        "furnishingStyle": { "type": "string" },
+        "exportResolution": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "version", "colorSpace", "verticalCorrection"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "Client team member and permissions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "status": { "type": "string" },
+        "invitedAt": { "type": "string" },
+        "expiresAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role", "status"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Client billing invoice",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "orderId": { "type": "string" },
+        "orderCode": { "type": "string" },
+        "projectName": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "vatAmount": { "type": "number" },
+        "totalWithVat": { "type": "number" },
+        "status": { "type": "string" },
+        "issuedDate": { "type": "string" },
+        "dueDate": { "type": "string" }
+      },
+      "required": ["id", "invoiceNumber", "amount", "status"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Available media service catalog item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "category": { "type": "string" },
+        "shortDesc": { "type": "string" },
+        "fullDesc": { "type": "string" },
+        "isFeatured": { "type": "boolean" },
+        "isConfirmed": { "type": "boolean" },
+        "isEnabled": { "type": "boolean" },
+        "priceDisplay": { "type": "string" },
+        "turnaroundDisplay": { "type": "string" }
+      },
+      "required": ["id", "name", "slug", "category"]
+    },
+    "Package": {
+      "title": "Package",
+      "description": "Custom configured package or proposal",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "packageName": { "type": "string" },
+        "tierName": { "type": "string" },
+        "turnaround": { "type": "string" },
+        "estimatedTotal": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "packageName"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer inquiry received from the contact form or external inbound email",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "inquiryCode": { "type": "string" },
+        "customerName": { "type": "string" },
+        "company": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "recipient": { "type": "string" },
+        "services": { "type": "array", "items": { "type": "string" } },
+        "desiredTimeline": { "type": "string" },
+        "message": { "type": "string" },
+        "fileLink": { "type": "string" },
+        "status": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "lastActivityAt": { "type": "string" }
+      },
+      "required": ["id", "customerName", "email", "recipient", "services", "status"]
+    }
+  },
+  "firestore": {
+    "collections": {
+      "inquiries": {
+        "entity": "Inquiry",
+        "description": "Customer inquiries and conversation history synced across devices"
+      },
+      "projects": {
+        "entity": "Project",
+        "description": "Projects collection synced across devices"
+      },
+      "orders": {
+        "entity": "Order",
+        "description": "Orders collection synced across devices"
+      },
+      "quotes": {
+        "entity": "Quote",
+        "description": "Quotes collection synced across devices"
+      },
+      "styleGuides": {
+        "entity": "StyleGuide",
+        "description": "Style guides synced across devices"
+      },
+      "members": {
+        "entity": "Member",
+        "description": "Client team members synced across devices"
+      },
+      "invoices": {
+        "entity": "Invoice",
+        "description": "Invoices synced across devices"
+      },
+      "services": {
+        "entity": "Service",
+        "description": "Service definitions synced across devices"
+      },
+      "packages": {
+        "entity": "Package",
+        "description": "Configured packages saved across devices"
+      }
+    }
+  }
+}
