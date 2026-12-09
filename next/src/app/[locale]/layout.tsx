@@ -8,7 +8,16 @@ import { LanguageProvider } from '@/context/LanguageContext';
 import { OrderCartProvider } from '@/context/OrderCartContext';
 import { PublicLayout } from '@/components/layout/PublicLayout';
 import { QuoteModalHost } from '@/components/pricing/QuoteModalHost';
+import { SITE_URL } from '@/lib/seo';
 import './globals.css';
+
+const ORG_JSONLD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'LS Media',
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.png`,
+});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -37,6 +46,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ORG_JSONLD }} />
         <NextIntlClientProvider>
           <MockStoreProvider>
             <LanguageProvider>

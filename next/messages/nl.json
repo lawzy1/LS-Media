@@ -1,1 +1,39 @@
-{ "home": { "title": "3D-visualisatie voor architecten en ontwikkelaars" } }
+{
+  "home": {
+    "title": "3D-visualisatie voor architecten en ontwikkelaars"
+  },
+  "meta": {
+    "home": {
+      "title": "LS Media | Vastgoedfoto-bewerking & 3D-visualisatie",
+      "description": "Foto- en videobewerking, 3D-architectuurvisualisatie, plattegronden en animatie voor vastgoed en architectuur. Snelle levering voor Europese makelaars en ontwikkelaars."
+    },
+    "services": {
+      "title": "Diensten | LS Media",
+      "description": "3D-visualisatie, foto- en videobewerking, plattegronden, interieurstyling en architecturale animatie."
+    },
+    "projects": {
+      "title": "Projecten | LS Media",
+      "description": "Geselecteerde 3D-renders, retouches en films voor ontwikkelingen, villa's en interieurs."
+    },
+    "pricing": {
+      "title": "Prijzen | LS Media",
+      "description": "Heldere prijzen voor 3D-visualisatie, foto- en videobewerking, plattegronden en animatie."
+    },
+    "about": {
+      "title": "Over ons | LS Media",
+      "description": "De studio achter LS Media: wie we zijn en hoe we met vastgoedteams werken."
+    },
+    "contact": {
+      "title": "Contact | LS Media",
+      "description": "Vertel ons over uw project en ontvang een offerte van LS Media."
+    },
+    "companyProfile": {
+      "title": "Bedrijfsprofiel | LS Media",
+      "description": "Bedrijfsprofiel en mogelijkheden van LS Media."
+    },
+    "brochure": {
+      "title": "Brochure | LS Media",
+      "description": "Download de LS Media-brochure: diensten, werkwijze en geselecteerd werk."
+    }
+  }
+}

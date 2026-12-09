@@ -1,1 +1,39 @@
-{ "home": { "title": "Visualización 3D para arquitectos y promotores" } }
+{
+  "home": {
+    "title": "Visualización 3D para arquitectos y promotores"
+  },
+  "meta": {
+    "home": {
+      "title": "LS Media | Edición de fotos inmobiliarias y renders 3D",
+      "description": "Edición de foto y vídeo, renders 3D de arquitectura, planos y animación para inmobiliarias y arquitectura. Entrega rápida para agentes y promotores europeos."
+    },
+    "services": {
+      "title": "Servicios | LS Media",
+      "description": "Renders 3D, edición de foto y vídeo, planos, interiorismo y animación arquitectónica."
+    },
+    "projects": {
+      "title": "Proyectos | LS Media",
+      "description": "Renders 3D, retoques y películas seleccionados para promociones, villas e interiores."
+    },
+    "pricing": {
+      "title": "Tarifas | LS Media",
+      "description": "Precios claros para renders 3D, edición de foto y vídeo, planos y animación."
+    },
+    "about": {
+      "title": "Sobre nosotros | LS Media",
+      "description": "El estudio detrás de LS Media: quiénes somos y cómo trabajamos con equipos inmobiliarios."
+    },
+    "contact": {
+      "title": "Contacto | LS Media",
+      "description": "Cuéntanos tu proyecto y recibe un presupuesto de LS Media."
+    },
+    "companyProfile": {
+      "title": "Perfil de empresa | LS Media",
+      "description": "Perfil y capacidades de LS Media."
+    },
+    "brochure": {
+      "title": "Catálogo | LS Media",
+      "description": "Descarga el catálogo de LS Media: servicios, proceso y trabajos seleccionados."
+    }
+  }
+}

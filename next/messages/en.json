@@ -1,5 +1,52 @@
 {
-  "nav": { "home": "Home", "services": "Services", "projects": "Projects", "pricing": "Pricing", "about": "About", "contact": "Contact", "order": "Order" },
-  "home": { "title": "3D visualisation for architects and developers", "lead": "Interior and exterior renders, floor plans and virtual tours." },
-  "footer": { "rights": "All rights reserved." }
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "pricing": "Pricing",
+    "about": "About",
+    "contact": "Contact",
+    "order": "Order"
+  },
+  "home": {
+    "title": "3D visualisation for architects and developers",
+    "lead": "Interior and exterior renders, floor plans and virtual tours."
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "meta": {
+    "home": {
+      "title": "LS Media | Real Estate Photo Editing & 3D Rendering",
+      "description": "Photo and video editing, 3D architectural rendering, floor plans and animation for real estate and architecture. Fast turnaround for European agents and developers."
+    },
+    "services": {
+      "title": "Services | LS Media",
+      "description": "3D rendering, photo and video editing, floor plans, interior styling and architectural animation."
+    },
+    "projects": {
+      "title": "Projects | LS Media",
+      "description": "Selected 3D renders, retouching and films for developments, villas and interiors."
+    },
+    "pricing": {
+      "title": "Pricing | LS Media",
+      "description": "Clear prices for 3D rendering, photo and video editing, floor plans and animation."
+    },
+    "about": {
+      "title": "About | LS Media",
+      "description": "The studio behind LS Media: who we are and how we work with real estate teams."
+    },
+    "contact": {
+      "title": "Contact | LS Media",
+      "description": "Tell us about your project and get a quote from LS Media."
+    },
+    "companyProfile": {
+      "title": "Company profile | LS Media",
+      "description": "Company profile and capabilities of LS Media."
+    },
+    "brochure": {
+      "title": "Brochure | LS Media",
+      "description": "Download the LS Media brochure: services, process and selected work."
+    }
+  }
 }
