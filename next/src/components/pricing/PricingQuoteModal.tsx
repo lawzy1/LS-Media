@@ -59,7 +59,8 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
 }) => {
   const effectiveServiceName = serviceName || preselectedService;
   const effectiveInitialNote = initialNote || initialNotes;
-  const { addNewMockOrder } = useMockStore();
+  const { addNewInquiry } = useMockStore();
+  const [isSending, setIsSending] = useState(false);
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -190,7 +191,7 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const newErrors: { fullName?: string; email?: string } = {};
@@ -213,13 +214,24 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
       return;
     }
 
-    // Record order in system store
-    addNewMockOrder({
-      projectName: `Quote: ${service || 'Custom Pricing Request'}`,
-      clientCompany: company.trim() || 'Prospective Client',
-      clientContact: `${fullName.trim()} (${email.trim()}${phone ? ` · ${phone.trim()}` : ''})`,
-      serviceIds: ['srv-3d-artist'],
+    // Send a real inquiry; only show "submitted" when the studio's mail was accepted.
+    setSubmitWarning(null);
+    setIsSending(true);
+    const result = await addNewInquiry({
+      customerName: fullName.trim(),
+      company: company.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      recipient: 'thomas',
+      services: service ? [service] : [],
+      desiredTimeline: 'Standard',
+      message: `Quote request: ${service || 'Custom Pricing Request'}\n\n${notes.trim()}`,
     });
+    setIsSending(false);
+    if (!result.success) {
+      setSubmitWarning(result.error || 'Your request was NOT sent. Please try again or contact us directly.');
+      return;
+    }
 
     // Clear saved draft on successful submission
     try {
@@ -466,7 +478,8 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
 
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-[8px] bg-[#E9653B] hover:bg-[#D4542B] text-white text-[14px] font-semibold transition-colors shadow-none cursor-pointer"
+                    disabled={isSending}
+                    className="disabled:opacity-60 inline-flex items-center gap-2 px-6 py-2.5 rounded-[8px] bg-[#E9653B] hover:bg-[#D4542B] text-white text-[14px] font-semibold transition-colors shadow-none cursor-pointer"
                   >
                     <span>Request quote</span>
                     <Send className="w-4 h-4" />

@@ -23,6 +23,10 @@ for (const l of locales) {
     check('AC-1', `/${l}${p} is 200 with <h1> and body text in server HTML`, status === 200 && /<h1[\s>]/.test(html) && text.length > 400);
   }
 }
+{
+  const r = await fetch(base + '/', { redirect: 'manual' });
+  check('AC-1', '/ redirects to /en', [307, 308].includes(r.status) && (r.headers.get('location') || '').endsWith('/en'));
+}
 check('AC-1', 'unknown locale /fr returns 404', (await get('/fr')).status === 404);
 
 // --- AC-2: metadata, sitemap, robots ---

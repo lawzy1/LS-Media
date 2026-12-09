@@ -17,7 +17,9 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
   projectName = '',
   categoryLabel = '',
 }) => {
-  const { addNewMockOrder } = useMockStore();
+  const { addNewInquiry } = useMockStore();
+  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -37,17 +39,26 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName || !email) return;
 
-    addNewMockOrder({
-      projectName: projectName ? `Quote: ${projectName}` : 'New Custom Project',
-      clientCompany: company || 'Prospective Client',
-      clientContact: fullName,
-      serviceIds: ['srv-3d-artist'],
+    setError(null);
+    setIsSending(true);
+    const result = await addNewInquiry({
+      customerName: fullName.trim(),
+      company: company.trim(),
+      email: email.trim(),
+      recipient: 'thomas',
+      services: categoryLabel ? [categoryLabel] : [],
+      desiredTimeline: 'Standard',
+      message: `${projectName ? `Quote request for "${projectName}"\n\n` : ''}${notes.trim()}`,
     });
-
+    setIsSending(false);
+    if (!result.success) {
+      setError(result.error || 'Your request was NOT sent. Please try again.');
+      return;
+    }
     setIsSubmitted(true);
   };
 
@@ -176,8 +187,14 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
                 <Button type="button" variant="outline" size="sm" onClick={onClose}>
                   Cancel
                 </Button>
+                {error && (
+                  <p role="alert" className="mr-auto text-[13px] text-red-700">
+                    {error}
+                  </p>
+                )}
                 <Button
                   type="submit"
+                  disabled={isSending}
                   variant="primary"
                   size="sm"
                   rightIcon={<Send className="w-3.5 h-3.5" />}

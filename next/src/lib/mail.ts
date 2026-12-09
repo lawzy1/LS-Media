@@ -15,7 +15,7 @@ export async function sendStudioMail(m: {
     const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
       from: process.env.ADMIN_SENDER_EMAIL || 'LS Media <onboarding@resend.dev>',
       to: [process.env.ADMIN_NOTIFICATION_EMAIL as string],
-      subject: m.subject,
+      subject: m.subject.replace(/[\r\n]+/g, ' '), // visitor-supplied text must not add mail headers
       text: m.text,
       replyTo: m.replyTo,
     });

@@ -77,6 +77,18 @@ describe('inquiries', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  test('AC-4 line breaks in name or company never reach the mail subject', async () => {
+    await postInquiry(req({ ...inquiry, customerName: 'Anna\r\nBcc: evil@example.com', company: 'Acme\nX-Hdr: 1' }));
+    const subject: string = send.mock.calls[0][0].subject;
+    expect(subject).not.toMatch(/[\r\n]/);
+    expect(subject).toContain('Anna');
+  });
+
+  test('AC-3 line breaks in the customer name never reach the order subject', async () => {
+    await postOrder(req({ ...order, customer: { ...order.customer, name: 'Anna\r\nBcc: evil@example.com' } }));
+    expect(send.mock.calls[0][0].subject).not.toMatch(/[\r\n]/);
+  });
+
   test('AC-4 invalid JSON returns 400 INVALID_INPUT', async () => {
     const res = await postInquiry(new Request('http://test/api', { method: 'POST', body: '{nope' }));
     expect(res.status).toBe(400);

@@ -59,7 +59,6 @@ interface Store {
   services: ServiceItem[];
   configuredPackage: ConfiguredPackage | null;
   saveConfiguredPackage: (pkg: ConfiguredPackage) => void;
-  addNewMockOrder: (order: { projectName?: string; clientCompany?: string; clientContact?: string; serviceIds?: string[] }) => void;
   setCurrentRoute: (route: string) => void;
   navigateToContactWithContext: (prefill: ContactPrefill) => void;
   navigateToServiceSection: (sectionId: string) => void;
@@ -110,18 +109,6 @@ export const MockStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     saveConfiguredPackage: (pkg) => {
       setConfiguredPackage(pkg);
       localStorage.setItem('lsm_configured_package', JSON.stringify(pkg));
-    },
-    // Quote dialogs used to add a mock order; now they send the studio a real inquiry.
-    addNewMockOrder: (o) => {
-      void postInquiry({
-        customerName: o.clientContact || 'Prospective client',
-        company: o.clientCompany,
-        email: (o.clientContact?.match(/[^\s()]+@[^\s()·]+/) || [''])[0],
-        recipient: 'thomas',
-        services: [],
-        desiredTimeline: 'Standard',
-        message: o.projectName || 'Quote request',
-      }).catch(() => undefined);
     },
     setCurrentRoute,
     navigateToContactWithContext: (prefill) => {
