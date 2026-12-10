@@ -121,7 +121,7 @@ export const OrderCartSidebar: React.FC<OrderCartSidebarProps> = ({
               <div className="flex items-start justify-between gap-3">
                 {/* Thumbnail */}
                 <div className="w-14 h-14 rounded-xl overflow-hidden bg-stone-100 shrink-0 border border-stone-200">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={item.thumbnail}
                     alt={item.productName}
                     className="w-full h-full object-cover"

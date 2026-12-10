@@ -89,7 +89,7 @@ export const ProjectPreviewShowcase: React.FC<ProjectPreviewShowcaseProps> = ({
             >
               <div>
                 <div className="relative w-full aspect-[16/10] rounded-[8px] overflow-hidden bg-[#F2EDE5] mb-4">
-                  <img
+                  <img decoding="async"
                     src={project.mainImage}
                     alt={project.title}
                     loading="lazy"

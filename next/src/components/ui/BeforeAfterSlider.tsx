@@ -129,7 +129,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
       className={`relative w-full overflow-hidden select-none cursor-ew-resize bg-stone-900 group focus:outline-none focus:ring-2 focus:ring-[#E9653B] ${aspectRatioClass} ${className}`}
     >
       {/* 1. "After" Image (Full background) */}
-      <img
+      <img decoding="async"
         src={currentAfter}
         alt={afterLabel}
         onError={() => {
@@ -149,7 +149,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         className="absolute inset-0 overflow-hidden pointer-events-none"
         style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
       >
-        <img
+        <img decoding="async"
           src={currentBefore}
           alt={beforeLabel}
           onError={() => {

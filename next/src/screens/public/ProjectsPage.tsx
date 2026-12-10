@@ -643,10 +643,11 @@ export const ProjectsPage: React.FC = () => {
                 aria-label={`Open ${item.title}`}
                 onClick={() => openLightbox(index)}
               >
-                <img
+                <img decoding="async"
                   src={item.src}
                   alt={item.title}
-                  loading="lazy"
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : undefined}
                   onError={(e) => handleImageFallback(e, item.fallbackSrc)}
                 />
                 <span className="label">
@@ -682,7 +683,7 @@ export const ProjectsPage: React.FC = () => {
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={activeItem.src}
                 alt={activeItem.title}
                 onError={(e) => handleImageFallback(e, activeItem.fallbackSrc)}

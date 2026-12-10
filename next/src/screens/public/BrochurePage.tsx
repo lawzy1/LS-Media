@@ -228,7 +228,7 @@ export const BrochurePage: React.FC = () => {
               <div className="lg:col-span-5">
                 <figure className="space-y-2.5">
                   <div className="rounded-[12px] overflow-hidden border border-[#E4DED5] shadow-sm bg-[#F2EDE5] aspect-[16/10]">
-                    <img
+                    <img decoding="async"
                       src={media("/assets/Cover photo.png")}
                       onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
                       alt="Contemporary Mediterranean luxury residence and pool"
@@ -282,7 +282,7 @@ export const BrochurePage: React.FC = () => {
                 <div className="rounded-[10px] border border-[#E4DED5] bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
-                      <img
+                      <img decoding="async"
                         src={media("/assets/Interior design.png")}
                         onError={(e) => handleImgError(e, media('/assets/3D Rendering.jpg'))}
                         alt="Standard Interior Styles"
@@ -308,7 +308,7 @@ export const BrochurePage: React.FC = () => {
                 <div className="rounded-[10px] border border-[#E4DED5] bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
-                      <img
+                      <img decoding="async"
                         src={media("/assets/3D Rendering.jpg")}
                         onError={(e) => handleImgError(e, media('/assets/Slide 01_03.jpg'))}
                         alt="3D Interior Render — Custom Styling"
@@ -357,7 +357,7 @@ export const BrochurePage: React.FC = () => {
                 {/* Houses & Villas */}
                 <div className="rounded-[10px] border border-[#E4DED5] bg-white p-5 sm:p-6 shadow-xs space-y-3">
                   <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
-                    <img
+                    <img decoding="async"
                       src={media("/assets/Architectural animation Video_.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
                       alt="3D Exterior Render — Houses & Villas"
@@ -381,7 +381,7 @@ export const BrochurePage: React.FC = () => {
                 {/* Garden & Terrace Render */}
                 <div className="rounded-[10px] border border-[#E4DED5] bg-white p-5 sm:p-6 shadow-xs space-y-3">
                   <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
-                    <img
+                    <img decoding="async"
                       src={media("/assets/landing-hero-cover.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/Cover photo.png'))}
                       alt="Garden & Terrace Render"
@@ -408,7 +408,7 @@ export const BrochurePage: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                   <div className="md:col-span-5">
                     <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
-                      <img
+                      <img decoding="async"
                         src={media("/assets/Cover.png")}
                         onError={(e) => handleImgError(e, media('/assets/Cover photo.png'))}
                         alt="3D Exterior Render — Apartment & Commercial Buildings"
@@ -522,7 +522,7 @@ export const BrochurePage: React.FC = () => {
                 {/* Photo Editing */}
                 <div className="p-5 rounded-[10px] border border-[#E4DED5] bg-[#FAF8F4] space-y-3">
                   <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
-                    <img
+                    <img decoding="async"
                       src={media("/assets/Photo video editing.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/photo-03-after-web.jpg'))}
                       alt="Real estate photo editing"
@@ -542,7 +542,7 @@ export const BrochurePage: React.FC = () => {
                 {/* Video Editing */}
                 <div className="p-5 rounded-[10px] border border-[#E4DED5] bg-[#FAF8F4] space-y-3">
                   <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
-                    <img
+                    <img decoding="async"
                       src={media("/assets/Photo video graphy_.png")}
                       onError={(e) => handleImgError(e, media('/assets/Photo video editing.jpg'))}
                       alt="Property video editing"
@@ -562,7 +562,7 @@ export const BrochurePage: React.FC = () => {
                 {/* Virtual Staging */}
                 <div className="p-5 rounded-[10px] border border-[#E4DED5] bg-[#FAF8F4] space-y-3">
                   <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
-                    <img
+                    <img decoding="async"
                       src={media("/assets/slide 02 after.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/slide-02-after.jpg'))}
                       alt="Virtual staging and digital renovation"
@@ -611,7 +611,7 @@ export const BrochurePage: React.FC = () => {
                     Fast, flexible AI visuals verified by our 3D team for proportions, furniture scale and layout. Designed for early visual exploration.
                   </p>
                   <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
-                    <img
+                    <img decoding="async"
                       src={media("/assets/Slide 01_03.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/Interior design.png'))}
                       alt="AI Interior Visual sample"
@@ -635,7 +635,7 @@ export const BrochurePage: React.FC = () => {
                     Add movement and cinematic camera drift to an existing 3D still render. Perfect for social media stories and reels.
                   </p>
                   <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
-                    <img
+                    <img decoding="async"
                       src={media("/assets/Cover photo.png")}
                       onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
                       alt="AI Motion Clip sample"
@@ -670,7 +670,7 @@ export const BrochurePage: React.FC = () => {
                     onClick={() => setIsVideoModalOpen(true)}
                     title="Click to watch architectural animation video preview"
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={media("/assets/Architectural animation Video_.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/Cover.png'))}
                       alt="Architectural animation preview poster"
@@ -742,7 +742,7 @@ export const BrochurePage: React.FC = () => {
           <article className="ls-a4-page" aria-label="Page 1: Cover and Studio Story">
             <header className="flex items-center justify-between mb-[7.5mm]">
               <div className="flex items-center gap-[3.5mm]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={media("/assets/LS media-logo-02.png")}
                   onError={(e) => handleImgError(e, '/logo.svg')}
                   alt="LS Media"
@@ -768,7 +768,7 @@ export const BrochurePage: React.FC = () => {
               </p>
             </div>
 
-            <img
+            <img loading="lazy" decoding="async"
               className="w-full h-[105mm] object-cover rounded-[2.5mm] shadow-xs"
               src={media("/assets/Cover photo.png")}
               onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
@@ -826,7 +826,7 @@ export const BrochurePage: React.FC = () => {
           <article className="ls-a4-page" aria-label="Page 2: 3D Architectural Visualisation">
             <header className="flex items-center justify-between mb-[7.5mm]">
               <div className="flex items-center gap-[3.5mm]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={media("/assets/LS media-logo-02.png")}
                   onError={(e) => handleImgError(e, '/logo.svg')}
                   alt="LS Media"
@@ -864,7 +864,7 @@ export const BrochurePage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-[5mm]">
                 <div>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={media("/assets/Interior design.png")}
                     onError={(e) => handleImgError(e, media('/assets/3D Rendering.jpg'))}
                     alt="Standard Interior Styles"
@@ -880,7 +880,7 @@ export const BrochurePage: React.FC = () => {
                 </div>
 
                 <div>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={media("/assets/3D Rendering.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/Slide 01_03.jpg'))}
                     alt="3D Interior Render — Custom Styling"
@@ -915,7 +915,7 @@ export const BrochurePage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-[5mm]">
                 <div>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={media("/assets/Architectural animation Video_.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
                     alt="3D Exterior Render — Houses & Villas"
@@ -931,7 +931,7 @@ export const BrochurePage: React.FC = () => {
                 </div>
 
                 <div>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={media("/assets/landing-hero-cover.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/Cover photo.png'))}
                     alt="Garden & Terrace Render"
@@ -949,7 +949,7 @@ export const BrochurePage: React.FC = () => {
 
               {/* Apartment & Commercial Buildings */}
               <div className="mt-[3mm]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={media("/assets/Cover.png")}
                   onError={(e) => handleImgError(e, media('/assets/Cover photo.png'))}
                   alt="3D Exterior Render — Apartment & Commercial Buildings"
@@ -1000,7 +1000,7 @@ export const BrochurePage: React.FC = () => {
           <article className="ls-a4-page" aria-label="Page 3: Supporting Services">
             <header className="flex items-center justify-between mb-[7.5mm]">
               <div className="flex items-center gap-[3.5mm]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={media("/assets/LS media-logo-02.png")}
                   onError={(e) => handleImgError(e, '/logo.svg')}
                   alt="LS Media"
@@ -1034,7 +1034,7 @@ export const BrochurePage: React.FC = () => {
               </div>
               <div className="grid grid-cols-3 gap-[3.5mm]">
                 <div>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={media("/assets/Photo video editing.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/photo-03-after-web.jpg'))}
                     alt="Photo Editing"
@@ -1048,7 +1048,7 @@ export const BrochurePage: React.FC = () => {
                 </div>
 
                 <div>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={media("/assets/Photo video graphy_.png")}
                     onError={(e) => handleImgError(e, media('/assets/Photo video editing.jpg'))}
                     alt="Video Editing"
@@ -1062,7 +1062,7 @@ export const BrochurePage: React.FC = () => {
                 </div>
 
                 <div>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={media("/assets/slide 02 after.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/slide-02-after.jpg'))}
                     alt="Virtual Staging"
@@ -1094,7 +1094,7 @@ export const BrochurePage: React.FC = () => {
                   <p className="text-[7.6pt] text-[#697772] mt-[0.8mm] leading-tight">
                     Fast, flexible AI visuals verified by our 3D team for proportions, furniture scale and layout.
                   </p>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={media("/assets/Slide 01_03.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/Interior design.png'))}
                     alt="AI Interior Visual"
@@ -1110,7 +1110,7 @@ export const BrochurePage: React.FC = () => {
                   <p className="text-[7.6pt] text-[#697772] mt-[0.8mm] leading-tight">
                     Add movement and camera drift to an existing 3D still render. Perfect for social media &amp; reels.
                   </p>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={media("/assets/Cover photo.png")}
                     onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
                     alt="AI Motion Clip"
@@ -1131,7 +1131,7 @@ export const BrochurePage: React.FC = () => {
               <div className="grid grid-cols-12 gap-[3mm] items-center">
                 <div className="col-span-6">
                   <div className="relative">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={media("/assets/Architectural animation Video_.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/Cover.png'))}
                       alt="Architectural animation video"

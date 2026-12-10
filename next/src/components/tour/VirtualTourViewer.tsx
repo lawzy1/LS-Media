@@ -461,7 +461,7 @@ export const VirtualTourViewer: React.FC = () => {
           </div>
           <div className="p-3">
             <div className="relative rounded-[6px] overflow-hidden border border-white/10 bg-black aspect-4/3">
-              <img
+              <img loading="lazy" decoding="async"
                 src={media("/virtual-tour/preview.jpg")}
                 alt="Floor plan preview"
                 className="w-full h-full object-contain"
@@ -517,7 +517,7 @@ export const VirtualTourViewer: React.FC = () => {
                   }`}
                 >
                   <div className="aspect-16/10 w-full overflow-hidden bg-black/40">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={scene.thumbnail}
                       alt={scene.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

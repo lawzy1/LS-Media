@@ -348,7 +348,7 @@ export const CompanyProfilePage: React.FC = () => {
               </div>
 
               <div className="relative aspect-16/10 rounded-[8px] overflow-hidden bg-[#F2EDE5] border border-[#E4DED5] shadow-xs">
-                <img
+                <img loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85"
                   alt="LS Media Company Profile Architectural Render"
                   className="w-full h-full object-cover"
@@ -373,7 +373,7 @@ export const CompanyProfilePage: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 <div className="md:col-span-5 aspect-4/3 rounded-[8px] overflow-hidden bg-[#F2EDE5] border border-[#E4DED5]">
-                  <img
+                  <img decoding="async"
                     src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85"
                     alt="LS Media studio visual"
                     className="w-full h-full object-cover"
@@ -439,7 +439,7 @@ export const CompanyProfilePage: React.FC = () => {
                   >
                     <div>
                       <div className="relative aspect-16/10 bg-[#F2EDE5] overflow-hidden">
-                        <img
+                        <img decoding="async"
                           src={srv.image}
                           alt={srv.title}
                           loading="lazy"
@@ -521,7 +521,7 @@ export const CompanyProfilePage: React.FC = () => {
                         onClick={() => openFullPortfolioModal(proj)}
                         className="relative aspect-16/10 bg-[#F2EDE5] overflow-hidden cursor-pointer"
                       >
-                        <img
+                        <img decoding="async"
                           src={proj.mainImage}
                           alt={proj.title}
                           loading="lazy"
@@ -635,7 +635,7 @@ export const CompanyProfilePage: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <div className="relative aspect-4/3 rounded-[8px] overflow-hidden bg-[#F2EDE5] border border-[#E4DED5]">
-                      <img
+                      <img decoding="async"
                         src={BROCHURE_QUALITY.planToRender.planImage}
                         alt={BROCHURE_QUALITY.planToRender.planLabel}
                         className="w-full h-full object-cover"
@@ -649,7 +649,7 @@ export const CompanyProfilePage: React.FC = () => {
                   </div>
                   <div className="space-y-2">
                     <div className="relative aspect-4/3 rounded-[8px] overflow-hidden bg-[#F2EDE5] border border-[#E4DED5]">
-                      <img
+                      <img decoding="async"
                         src={BROCHURE_QUALITY.planToRender.renderImage}
                         alt={BROCHURE_QUALITY.planToRender.renderLabel}
                         className="w-full h-full object-cover"
@@ -680,7 +680,7 @@ export const CompanyProfilePage: React.FC = () => {
                       className="rounded-[8px] border border-[#E4DED5] overflow-hidden bg-white shadow-2xs"
                     >
                       <div className="aspect-4/3 bg-[#F2EDE5] overflow-hidden">
-                        <img
+                        <img decoding="async"
                           src={view.url}
                           alt={view.title}
                           className="w-full h-full object-cover"

@@ -178,7 +178,7 @@ export const VideoEditingShowcase: React.FC = () => {
                   isCurrent ? 'opacity-100 z-10' : 'opacity-0 z-0'
                 }`}
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={scene.image}
                   alt={scene.title}
                   className={`w-full h-full object-cover transition-transform duration-[4000ms] ease-out ${

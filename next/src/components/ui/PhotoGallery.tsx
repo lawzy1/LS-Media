@@ -33,7 +33,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({
           >
             {/* Vùng ảnh nguyên bản - Không phủ sắc vàng hoặc bộ lọc làm sai lệch cảm nhận kiến trúc */}
             <div className="aspect-4/3 sm:aspect-16/10 overflow-hidden bg-stone-200 relative">
-              <img
+              <img decoding="async"
                 src={img.url}
                 alt={img.title}
                 className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"

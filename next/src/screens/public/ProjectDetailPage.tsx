@@ -83,7 +83,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
         </div>
       ) : (
         <div className="rounded-xl overflow-hidden border border-[#E4DED5] shadow-xs">
-          <img
+          <img loading="lazy" decoding="async"
             src={project.mainImage}
             alt={project.title}
             className="w-full h-auto max-h-[640px] object-cover"
@@ -98,7 +98,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {project.galleryImages.map((img, idx) => (
               <div key={idx} className="rounded-[8px] overflow-hidden border border-[#E4DED5] bg-[#F2EDE5] aspect-16/10">
-                <img
+                <img decoding="async"
                   src={img}
                   alt={`${project.title} view ${idx + 1}`}
                   loading="lazy"

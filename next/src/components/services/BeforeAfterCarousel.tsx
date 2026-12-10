@@ -252,7 +252,7 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
           className="relative aspect-4/3 sm:aspect-16/10 lg:aspect-21/9 w-full overflow-hidden select-none cursor-ew-resize focus:outline-none focus:ring-2 focus:ring-[#3E6665]"
         >
           {/* After Image (Full background) */}
-          <img
+          <img decoding="async"
             src={currentAfterSrc}
             alt={`${currentSlide.title} After`}
             onError={handleAfterError}
@@ -266,7 +266,7 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
             className="absolute inset-0 overflow-hidden pointer-events-none"
             style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
           >
-            <img
+            <img decoding="async"
               src={currentBeforeSrc}
               alt={`${currentSlide.title} Before`}
               onError={handleBeforeError}

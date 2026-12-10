@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Self-hosted (latin subset: covers Spanish and Dutch accents). Replaces the render-blocking Google Fonts link. */
+@font-face { font-family: 'Josefin Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/JosefinSans.woff2') format('woff2'); }
+@font-face { font-family: 'Josefin Sans'; font-style: italic; font-weight: 400 700; font-display: swap; src: url('/fonts/JosefinSans-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/Manrope.woff2') format('woff2'); }
+
 @font-face {
   font-family: 'Citrica';
   src: url('/fonts/Citrica-Regular.woff') format('woff'),

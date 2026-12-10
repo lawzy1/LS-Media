@@ -273,7 +273,7 @@ export const ServicesPage: React.FC = () => {
 
             {/* Video / Visual Representative Showcase */}
             <div className="relative aspect-[16/9] max-w-5xl rounded-[8px] overflow-hidden bg-[#253331] border border-[#E4DED5] group">
-              <img
+              <img decoding="async"
                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85"
                 alt="Architectural Animation Video Preview"
                 className="w-full h-full object-cover brightness-95 group-hover:scale-[1.02] transition-transform duration-700"

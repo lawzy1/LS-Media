@@ -94,7 +94,7 @@ export const ThreeDCapabilityGroups: React.FC = () => {
               <div>
                 {/* Visual Image */}
                 <div className="relative aspect-16/10 overflow-hidden bg-[#253331]">
-                  <img
+                  <img decoding="async"
                     src={group.image}
                     alt={group.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"

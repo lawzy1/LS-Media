@@ -226,10 +226,10 @@ export const ApproachSlideshow: React.FC = () => {
                   className="relative w-full h-full flex items-center justify-center animate-in fade-in slide-in-from-right-4 duration-400"
                 >
                   <div className="relative w-full aspect-[16/10] rounded-[10px] overflow-hidden border border-[#E4DED5] bg-[#F2EDE5] shadow-sm">
-                    <img
+                    <img decoding="async"
                       src={slide1Candidates[slide1SrcIdx] || slide1Candidates[slide1Candidates.length - 1]}
                       alt="Photorealistic architectural exterior rendering"
-                      loading="eager"
+                      loading="lazy"
                       onError={() => {
                         if (slide1SrcIdx < slide1Candidates.length - 1) {
                           setSlide1SrcIdx((prev) => prev + 1);

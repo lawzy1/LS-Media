@@ -178,7 +178,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
             onMouseDown={handleMouseDown}
             onTouchMove={handleTouchMove}
           >
-            <img
+            <img loading="lazy" decoding="async"
               src={afterImage}
               alt={afterLabel}
               referrerPolicy="no-referrer"
@@ -192,7 +192,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
               className="absolute inset-0 overflow-hidden pointer-events-none"
               style={{ width: `${sliderPos}%` }}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={beforeImage}
                 alt={beforeLabel}
                 referrerPolicy="no-referrer"
@@ -220,7 +220,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
 
         {mode === 'before' && (
           <div className="relative w-full h-full">
-            <img
+            <img loading="lazy" decoding="async"
               src={beforeImage}
               alt={beforeLabel}
               referrerPolicy="no-referrer"
@@ -234,7 +234,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
 
         {mode === 'after' && (
           <div className="relative w-full h-full">
-            <img
+            <img loading="lazy" decoding="async"
               src={afterImage}
               alt={afterLabel}
               referrerPolicy="no-referrer"
@@ -249,7 +249,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
         {mode === 'side_by_side' && (
           <div className="w-full h-full grid grid-cols-1 sm:grid-cols-2 gap-1 bg-[#E4DED5]">
             <div className="relative w-full h-full">
-              <img
+              <img loading="lazy" decoding="async"
                 src={beforeImage}
                 alt={beforeLabel}
                 referrerPolicy="no-referrer"
@@ -260,7 +260,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
               </div>
             </div>
             <div className="relative w-full h-full">
-              <img
+              <img loading="lazy" decoding="async"
                 src={afterImage}
                 alt={afterLabel}
                 referrerPolicy="no-referrer"

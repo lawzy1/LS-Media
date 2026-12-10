@@ -1,5 +1,5 @@
 'use client';
-import { media } from '../../lib/media';
+import { media, mediaSrcSet } from '../../lib/media';
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { HERO_VIDEO_CONFIG } from '../../config/heroVideoConfig';
@@ -56,6 +56,10 @@ export const HeroBackgroundVideo: React.FC<HeroBackgroundVideoProps> = ({
         ) : (
           <img
             src={currentCover}
+            srcSet={candidateIdx === 0 ? mediaSrcSet('/assets/Cover.png') : undefined}
+            sizes="100vw"
+            fetchPriority="high"
+            decoding="async"
             alt="LS Media real estate presentation and architectural visual studio"
             referrerPolicy="no-referrer"
             onError={handleImageError}

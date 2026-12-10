@@ -99,7 +99,7 @@ export const AboutPage: React.FC = () => {
       <section className="pt-8 sm:pt-10 pb-10 sm:pb-14">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="rounded-[10px] overflow-hidden bg-[#F2EDE5] border border-[#E4DED5] aspect-16/9 sm:aspect-21/9 shadow-xs">
-            <img
+            <img loading="lazy" decoding="async"
               src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=85"
               alt="Hands-on interior design and spatial construction craftsmanship"
               className="w-full h-full object-cover"
@@ -179,7 +179,7 @@ export const AboutPage: React.FC = () => {
                       {milestone.image && (
                         <div className="pt-2">
                           <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] bg-[#F2EDE5] aspect-16/9 max-w-lg shadow-2xs">
-                            <img
+                            <img decoding="async"
                               src={milestone.image.url}
                               alt={milestone.image.caption}
                               className="w-full h-full object-cover"

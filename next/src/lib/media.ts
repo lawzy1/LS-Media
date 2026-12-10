@@ -15,3 +15,9 @@ export function media(path: string): string {
   }
   return BASE + encodeURI(p);
 }
+
+// srcset for a hero image: upload-media.mjs writes key-800.webp and key-1400.webp next to the 2000px original.
+export function mediaSrcSet(path: string): string {
+  const base = path.replace(/\.[^.]+$/, '');
+  return `${media(`${base}-800.webp`)} 800w, ${media(`${base}-1400.webp`)} 1400w, ${media(path)} 2000w`;
+}

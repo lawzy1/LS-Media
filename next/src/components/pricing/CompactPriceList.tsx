@@ -146,7 +146,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
                 key={item.id}
                 className="relative rounded-[10px] overflow-hidden border border-[#E4DED5] bg-[#F2EDE5] aspect-[16/10] group select-none shadow-2xs"
               >
-                <img
+                <img decoding="async"
                   src={item.imageUrl}
                   alt={item.alt}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
@@ -275,7 +275,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
                 key={item.id}
                 className="relative rounded-[10px] overflow-hidden border border-[#E4DED5] bg-[#F2EDE5] aspect-[16/10] group select-none shadow-2xs"
               >
-                <img
+                <img decoding="async"
                   src={item.imageUrl}
                   alt={item.alt}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"

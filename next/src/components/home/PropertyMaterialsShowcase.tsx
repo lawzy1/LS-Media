@@ -100,8 +100,9 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
                     <video
                       ref={video16x9Ref}
                       src={media("/assets/ls-media-hero.mp4")}
-                      poster={media("/assets/Cover.png")}
+                      poster={media("/assets/Cover-800.webp")}
                       loop
+                      preload="none"
                       muted={isMuted16x9}
                       playsInline
                       className="w-full h-full object-cover"
@@ -178,8 +179,9 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
                   <video
                     ref={videoReelRef}
                     src={media("/assets/ls-media-hero.mp4")}
-                    poster={media("/assets/Cover photo.png")}
+                    poster={media("/assets/Cover photo-800.webp")}
                     loop
+                    preload="none"
                     muted={isMutedReel}
                     playsInline
                     className="w-full h-full object-cover"
@@ -233,7 +235,7 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {/* Exterior Render */}
               <div className="group relative aspect-[16/10] rounded-[10px] overflow-hidden border border-[#E4DED5] bg-[#F2EDE5] shadow-xs">
-                <img
+                <img loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85"
                   alt="Modern Coastal Luxury Villa Exterior Architecture"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
@@ -248,7 +250,7 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
 
               {/* Interior Render */}
               <div className="group relative aspect-[16/10] rounded-[10px] overflow-hidden border border-[#E4DED5] bg-[#F2EDE5] shadow-xs">
-                <img
+                <img loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
                   alt="Modern Coastal Luxury Villa Interior Living Space"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
@@ -263,7 +265,7 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
 
               {/* Furnished 3D Floor Plan */}
               <div className="group relative aspect-[16/10] rounded-[10px] overflow-hidden border border-[#E4DED5] bg-white shadow-xs">
-                <img
+                <img loading="lazy" decoding="async"
                   src={media("/assets/Floorplan.jpg")}
                   alt="Modern Coastal Luxury Villa Furnished 3D Floor Plan"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"

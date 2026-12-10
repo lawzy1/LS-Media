@@ -129,7 +129,7 @@ export const ImageViewer: React.FC<ImageViewerProps> = ({ isOpen, image, onClose
             /* Thanh so sánh Trước / Sau */
             <div className="relative overflow-hidden rounded shadow-2xl max-w-4xl max-h-[80vh]">
               {/* Ảnh sau (After) */}
-              <img
+              <img loading="lazy" decoding="async"
                 src={image.url}
                 alt={image.title}
                 className="max-h-[80vh] w-auto block object-contain"
@@ -144,7 +144,7 @@ export const ImageViewer: React.FC<ImageViewerProps> = ({ isOpen, image, onClose
                 className="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-white pointer-events-none"
                 style={{ width: `${comparePosition}%` }}
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={image.beforeUrl}
                   alt="Ảnh gốc trước khi xử lý"
                   className="max-h-[80vh] w-auto max-w-none block object-contain"
@@ -168,7 +168,7 @@ export const ImageViewer: React.FC<ImageViewerProps> = ({ isOpen, image, onClose
             </div>
           ) : (
             /* Chế độ xem đơn chuẩn */
-            <img
+            <img loading="lazy" decoding="async"
               src={image.url}
               alt={image.title}
               className="max-h-[82vh] max-w-full rounded object-contain shadow-2xl block"

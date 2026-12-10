@@ -241,7 +241,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
             {/* Media Layout */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
               <div className="lg:col-span-8 relative group rounded-[10px] overflow-hidden bg-[#F2EDE5] aspect-16/10 lg:aspect-[16/11] border border-[#E4DED5]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={images[activeIndex] || project.mainImage}
                   alt={`${project.title} - View ${activeIndex + 1}`}
                   className={`w-full h-full ${
@@ -307,7 +307,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                             : 'border-[#E4DED5] hover:border-[#3E6665]'
                         }`}
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={imgUrl}
                           alt={`${project.title} preview ${realIndex + 1}`}
                           className={`w-full h-full ${
@@ -339,7 +339,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                         : 'border-[#E4DED5] hover:border-[#3E6665] opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={imgUrl}
                       alt={`Thumb ${idx + 1}`}
                       className="w-full h-full object-cover"
@@ -448,7 +448,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                   }px)`,
                 }}
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={currentImage}
                   alt={`${project.title} - Full size ${activeIndex + 1}`}
                   draggable={false}
@@ -502,7 +502,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                         : 'border-white/20 hover:border-white/40 opacity-60 hover:opacity-100'
                     }`}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={imgUrl}
                       alt={`Thumbnail ${idx + 1}`}
                       className="w-full h-full object-cover"

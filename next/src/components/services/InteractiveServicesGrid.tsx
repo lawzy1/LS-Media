@@ -111,7 +111,7 @@ const FallbackImage: React.FC<{
   };
 
   return (
-    <img
+    <img decoding="async"
       src={currentSrc}
       alt={alt}
       className={className}
@@ -505,7 +505,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                           {/* Active Style Large Image Preview */}
                           <div className="rounded-[12px] overflow-hidden border border-[#E4DED5] bg-white shadow-xs">
                             <div className="relative aspect-[16/9] sm:aspect-[16/8.5] bg-[#253331] overflow-hidden">
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={INTERIOR_STYLES[selectedStyleIndex].image}
                                 alt={INTERIOR_STYLES[selectedStyleIndex].name}
                                 className="w-full h-full object-cover transition-all duration-500"
@@ -654,7 +654,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                                 className="bg-white rounded-[10px] border border-[#E4DED5] overflow-hidden shadow-2xs group"
                               >
                                 <div className="aspect-[16/10] bg-[#253331] overflow-hidden">
-                                  <img
+                                  <img decoding="async"
                                     src={vis.image}
                                     alt={vis.title}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -754,7 +754,7 @@ export const InteractiveServicesGrid: React.FC = () => {
 
                               {/* Large Image */}
                               <div className="rounded-[10px] overflow-hidden aspect-[16/10] bg-[#253331] border border-[#E4DED5]">
-                                <img
+                                <img decoding="async"
                                   src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85"
                                   alt="Bird's-Eye Render"
                                   className="w-full h-full object-cover"
@@ -886,7 +886,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                                 onClick={() => setIsTourActive(true)}
                                 className="group relative rounded-[12px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#253331] cursor-pointer"
                               >
-                                <img
+                                <img loading="lazy" decoding="async"
                                   src={media("/virtual-tour/preview.jpg")}
                                   alt="360 Tour Preview"
                                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

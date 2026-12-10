@@ -149,7 +149,7 @@ export const BrochureLightbox: React.FC<BrochureLightboxProps> = ({
           }`}
           onClick={() => setIsZoomed(!isZoomed)}
         >
-          <img
+          <img loading="lazy" decoding="async"
             src={currentImage.url}
             alt={currentImage.caption || project.title}
             className="max-h-[70vh] max-w-full object-contain rounded-[6px] shadow-2xl"
@@ -188,7 +188,7 @@ export const BrochureLightbox: React.FC<BrochureLightboxProps> = ({
                 }`}
                 aria-label={`Go to image ${idx + 1}`}
               >
-                <img src={img.url} alt="" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src={img.url} alt="" className="w-full h-full object-cover" />
               </button>
             ))}
           </div>

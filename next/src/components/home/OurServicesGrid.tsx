@@ -75,7 +75,7 @@ const ServiceThumbnail: React.FC<{ service: ServiceCardData; className?: string 
   ];
 
   return (
-    <img
+    <img decoding="async"
       src={candidates[srcIndex] || service.image}
       alt={service.name}
       loading="lazy"

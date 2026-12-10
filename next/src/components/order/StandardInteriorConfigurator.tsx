@@ -274,7 +274,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                 >
                   {/* Thumbnail Image */}
                   <div className="relative aspect-4/3 w-full bg-stone-100 overflow-hidden">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={style.image}
                       alt={style.name}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -455,7 +455,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                               : 'border-stone-200 text-stone-600 hover:border-stone-300'
                           }`}
                         >
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={st.image}
                             alt={st.name}
                             className="w-4 h-4 rounded-sm object-cover"

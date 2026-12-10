@@ -241,7 +241,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
               >
                 <div>
                   <div className="aspect-16/10 rounded-lg overflow-hidden mb-2.5 bg-stone-100">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={prod.image}
                       alt={prod.name}
                       className="w-full h-full object-cover"

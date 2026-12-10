@@ -129,7 +129,7 @@ export const VisualProofSection: React.FC = () => {
             {/* Khung so sánh Trước / Sau dạng Slider trượt */}
             <div className="relative aspect-16/9 md:aspect-21/9 w-full rounded-[8px] overflow-hidden border border-stone-300 shadow-md select-none bg-[#202226]">
               {/* Ảnh Sau (After) */}
-              <img
+              <img loading="lazy" decoding="async"
                 src={retouchData.afterImg}
                 alt="Sau hậu kỳ"
                 className="w-full h-full object-cover object-center pointer-events-none"
@@ -144,7 +144,7 @@ export const VisualProofSection: React.FC = () => {
                 className="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-white pointer-events-none"
                 style={{ width: `${sliderPos}%` }}
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={retouchData.beforeImg}
                   alt="Ảnh gốc trước xử lý"
                   className="w-full h-full object-cover object-center max-w-none pointer-events-none"
@@ -213,7 +213,7 @@ export const VisualProofSection: React.FC = () => {
             {/* Slider Dàn dựng ảo */}
             <div className="relative aspect-16/9 md:aspect-21/9 w-full rounded-[8px] overflow-hidden border border-stone-300 shadow-md select-none bg-[#202226]">
               {/* Ảnh Sau (After) */}
-              <img
+              <img loading="lazy" decoding="async"
                 src={stagingData.afterImg}
                 alt="Phòng đã dàn dựng nội thất"
                 className="w-full h-full object-cover object-center pointer-events-none"
@@ -228,7 +228,7 @@ export const VisualProofSection: React.FC = () => {
                 className="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-white pointer-events-none"
                 style={{ width: `${sliderPos}%` }}
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={stagingData.beforeImg}
                   alt="Hiện trạng phòng trống"
                   className="w-full h-full object-cover object-center max-w-none pointer-events-none"
@@ -296,7 +296,7 @@ export const VisualProofSection: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Bên trái: Bản vẽ CAD 2D */}
               <div className="group relative rounded-[8px] overflow-hidden border border-stone-300 bg-stone-100 aspect-16/10">
-                <img
+                <img loading="lazy" decoding="async"
                   src={render3dData.cadImg}
                   alt="Bản vẽ CAD"
                   className="w-full h-full object-cover object-center group-hover:scale-[1.01] transition-transform duration-200"
@@ -312,7 +312,7 @@ export const VisualProofSection: React.FC = () => {
 
               {/* Bên phải: Phối cảnh 3D kết xuất hoàn thiện */}
               <div className="group relative rounded-[8px] overflow-hidden border border-[#C6A66A]/40 bg-[#0B0D0F] aspect-16/10">
-                <img
+                <img loading="lazy" decoding="async"
                   src={render3dData.renderImg}
                   alt="Phối cảnh 3D Artist Impression"
                   className="w-full h-full object-cover object-center group-hover:scale-[1.01] transition-transform duration-200"

@@ -69,7 +69,7 @@ export const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
         className="relative aspect-16/10 w-full overflow-hidden rounded-[8px] border border-[#E4DED5] bg-[#F2EDE5] cursor-ew-resize touch-none shadow-xs"
       >
         {/* Before Image (Base layer) */}
-        <img
+        <img loading="lazy" decoding="async"
           src={beforeImage}
           alt={beforeLabel}
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -83,7 +83,7 @@ export const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
           className="absolute inset-0 overflow-hidden pointer-events-none"
           style={{ clipPath: `inset(0 0 0 ${sliderPosition}%)` }}
         >
-          <img
+          <img loading="lazy" decoding="async"
             src={afterImage}
             alt={afterLabel}
             className="absolute inset-0 w-full h-full object-cover"

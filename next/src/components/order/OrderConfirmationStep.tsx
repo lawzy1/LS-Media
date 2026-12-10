@@ -125,7 +125,7 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
               <div key={item.id} className="py-2.5 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg overflow-hidden bg-stone-100 shrink-0">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={item.thumbnail}
                       alt={item.productName}
                       className="w-full h-full object-cover"

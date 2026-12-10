@@ -40,7 +40,7 @@ export const StylePreviewModal: React.FC<StylePreviewModalProps> = ({
 
         {/* Style Hero Image */}
         <div className="relative w-full h-64 sm:h-80 bg-stone-100 overflow-hidden shrink-0">
-          <img
+          <img loading="lazy" decoding="async"
             src={style.image}
             alt={style.name}
             className="w-full h-full object-cover"

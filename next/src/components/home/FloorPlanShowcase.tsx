@@ -167,7 +167,7 @@ export const FloorPlanShowcase: React.FC = () => {
         ) : (
           /* High-clarity 3D Isometric View */
           <div className="w-full h-full max-h-[460px] relative rounded-lg overflow-hidden border border-[#D5DFDE] shadow-sm animate-in fade-in duration-300">
-            <img
+            <img loading="lazy" decoding="async"
               src="https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&fit=crop&w=1600&q=85"
               alt="3D Architectural Floor Plan Layout"
               className="w-full h-full object-cover"
