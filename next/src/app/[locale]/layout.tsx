@@ -39,7 +39,6 @@ export default async function LocaleLayout({
     <html lang={locale}>
       <head>
         {process.env.NEXT_PUBLIC_MEDIA_URL && <link rel="preconnect" href={process.env.NEXT_PUBLIC_MEDIA_URL} />}
-        <link rel="icon" type="image/svg+xml" href="/logo.svg" />
         <link rel="preload" href="/fonts/Manrope.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/JosefinSans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>

@@ -57,6 +57,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           }
         }}
         alt="LS Media"
+        width={641}
+        height={561}
         className={`shrink-0 object-contain ${sizeStyles.imgClass}`}
       />
 
