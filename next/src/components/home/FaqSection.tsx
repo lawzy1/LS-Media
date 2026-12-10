@@ -1,4 +1,5 @@
 'use client';
+import { Tr } from '../ui/Tr';
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 
@@ -67,13 +68,13 @@ export const FaqSection: React.FC = () => {
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
           <span className="text-[12px] font-semibold uppercase tracking-wider text-[#3E6665] block mb-2">
-            Got questions?
+            <Tr>Got questions?</Tr>
           </span>
           <h2 className="text-[32px] sm:text-[40px] lg:text-[44px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.15]">
-            Frequently asked questions
+            <Tr>Frequently asked questions</Tr>
           </h2>
           <p className="mt-3 text-[16px] sm:text-[17px] text-[#5E6461] max-w-xl mx-auto font-normal leading-[1.6]">
-            Everything you need to know about our visual production, turnarounds, pricing, and revision workflows.
+            <Tr>Everything you need to know about our visual production, turnarounds, pricing, and revision workflows.</Tr>
           </p>
         </div>
 
@@ -96,7 +97,7 @@ export const FaqSection: React.FC = () => {
                     className="w-full py-5 sm:py-6 px-6 sm:px-8 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3E6665] focus-visible:ring-inset"
                   >
                     <span className="text-[16px] sm:text-[17.5px] font-semibold text-[#253331] leading-[1.4] pr-2">
-                      {item.question}
+                      <Tr>{item.question}</Tr>
                     </span>
                     <span
                       className={`shrink-0 w-8 h-8 rounded-full border border-[#E4DED5] flex items-center justify-center transition-transform duration-200 ${
@@ -123,7 +124,7 @@ export const FaqSection: React.FC = () => {
                 >
                   <div className="overflow-hidden">
                     <div className="px-6 sm:px-8 pb-6 pt-1 text-[#5E6461] text-[15px] sm:text-[16px] leading-[1.7] border-t border-[#E4DED5]/40 mt-1">
-                      <p>{item.answer}</p>
+                      <p><Tr>{item.answer}</Tr></p>
                     </div>
                   </div>
                 </div>

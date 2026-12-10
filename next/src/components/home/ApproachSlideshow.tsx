@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
 import { media } from '../../lib/media';
 import React, { useState, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -14,6 +16,7 @@ interface SlideData {
 }
 
 export const ApproachSlideshow: React.FC = () => {
+  const { tr } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [slide1SrcIdx, setSlide1SrcIdx] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -113,7 +116,7 @@ export const ApproachSlideshow: React.FC = () => {
 
   return (
     <section
-      aria-label="Interactive Overview"
+      aria-label={tr("Interactive Overview")}
       className="py-16 sm:py-20 lg:py-24 bg-[#FAF8F4] border-b border-[#E4DED5]"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
@@ -137,11 +140,11 @@ export const ApproachSlideshow: React.FC = () => {
                   className="space-y-4 animate-in fade-in slide-in-from-right-3 duration-400 fill-mode-both"
                 >
                   <h2 className="text-[28px] sm:text-[34px] lg:text-[38px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.2]">
-                    {activeSlideData.title}
+                    <Tr>{activeSlideData.title}</Tr>
                   </h2>
 
                   <p className="text-[16px] sm:text-[17px] text-[#5E6461] font-normal leading-[1.65]">
-                    {activeSlideData.body}
+                    <Tr>{activeSlideData.body}</Tr>
                   </p>
 
                   {/* Optional Slide 02 Accent line */}
@@ -174,14 +177,14 @@ export const ApproachSlideshow: React.FC = () => {
                   </span>
 
                   {/* Clickable Progress Bars */}
-                  <div className="flex items-center gap-1.5" role="tablist" aria-label="Slideshow pagination">
+                  <div className="flex items-center gap-1.5" role="tablist" aria-label={tr("Slideshow pagination")}>
                     {slides.map((s, idx) => (
                       <button
                         key={s.id}
                         type="button"
                         role="tab"
                         aria-selected={currentSlide === idx}
-                        aria-label={`Go to slide ${idx + 1}`}
+                        aria-label={`${tr("Go to slide")} ${idx + 1}`}
                         onClick={() => setCurrentSlide(idx)}
                         className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                           currentSlide === idx
@@ -198,7 +201,7 @@ export const ApproachSlideshow: React.FC = () => {
                   <button
                     type="button"
                     onClick={handlePrev}
-                    aria-label="Previous slide"
+                    aria-label={tr("Previous slide")}
                     className="w-11 h-11 rounded-full border border-[#E4DED5] bg-white hover:bg-[#F2EDE5] text-[#253331] hover:text-[#3E6665] flex items-center justify-center transition-colors cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3E6665]"
                   >
                     <ChevronLeft className="w-5 h-5" />
@@ -206,7 +209,7 @@ export const ApproachSlideshow: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleNext}
-                    aria-label="Next slide"
+                    aria-label={tr("Next slide")}
                     className="w-11 h-11 rounded-full border border-[#E4DED5] bg-white hover:bg-[#F2EDE5] text-[#253331] hover:text-[#3E6665] flex items-center justify-center transition-colors cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3E6665]"
                   >
                     <ChevronRight className="w-5 h-5" />
@@ -228,7 +231,7 @@ export const ApproachSlideshow: React.FC = () => {
                   <div className="relative w-full aspect-[16/10] rounded-[10px] overflow-hidden border border-[#E4DED5] bg-[#F2EDE5] shadow-sm">
                     <img decoding="async"
                       src={slide1Candidates[slide1SrcIdx] || slide1Candidates[slide1Candidates.length - 1]}
-                      alt="Photorealistic architectural exterior rendering"
+                      alt={tr("Photorealistic architectural exterior rendering")}
                       loading="lazy"
                       onError={() => {
                         if (slide1SrcIdx < slide1Candidates.length - 1) {
@@ -238,7 +241,7 @@ export const ApproachSlideshow: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded text-[11px] font-sans font-medium tracking-wide">
-                      3D Exterior Visual
+                      <Tr>3D Exterior Visual</Tr>
                     </div>
                   </div>
                 </div>
@@ -289,7 +292,7 @@ export const ApproachSlideshow: React.FC = () => {
                     />
                   </div>
                   <p className="text-[12px] text-[#5E6461] mt-2 font-medium">
-                    Drag slider to compare vacant vs staged &amp; styled presentation
+                    <Tr>Drag slider to compare vacant vs staged &amp; styled presentation</Tr>
                   </p>
                 </div>
               )}
@@ -312,7 +315,7 @@ export const ApproachSlideshow: React.FC = () => {
                     />
                   </div>
                   <p className="text-[12px] text-[#5E6461] mt-2 font-medium">
-                    Drag slider to compare raw bracket vs retouched delivery
+                    <Tr>Drag slider to compare raw bracket vs retouched delivery</Tr>
                   </p>
                 </div>
               )}

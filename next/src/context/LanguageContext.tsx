@@ -2,6 +2,7 @@
 import React, { createContext, useContext } from 'react';
 import { useLocale } from 'next-intl';
 import { useRouter, usePathname } from '../i18n/navigation';
+import { DICT as PAGE_DICT } from '../i18n/dict';
 
 export type Language = 'EN' | 'NL' | 'ES';
 
@@ -182,6 +183,8 @@ interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   t: (key: string, defaultText?: string) => string;
+  /** Translate an English source string with the page dictionary; falls back to the English text. */
+  tr: (text: string) => string;
   languages: LanguageInfo[];
   currentLanguageInfo: LanguageInfo;
 }
@@ -207,12 +210,19 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return defaultText || key;
   };
 
+  const tr = (text: string): string => {
+    if (language === 'EN') return text;
+    const e = PAGE_DICT[text];
+    return (e && e[language === 'NL' ? 'nl' : 'es']) || text;
+  };
+
   return (
     <LanguageContext.Provider
       value={{
         language,
         setLanguage,
         t,
+        tr,
         languages: Object.values(LANGUAGES),
         currentLanguageInfo: LANGUAGES[language],
       }}

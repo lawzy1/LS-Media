@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
 import { media } from '../../lib/media';
 import React, { useState, useRef } from 'react';
 import { Play, Pause, Maximize2, MapPin, X, Volume2, VolumeX } from 'lucide-react';
@@ -8,6 +10,7 @@ interface PropertyMaterialsShowcaseProps {
 }
 
 export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps> = () => {
+  const { tr } = useLanguage();
   // Video playback states
   const [isPlaying16x9, setIsPlaying16x9] = useState(false);
   const [isPlayingReel, setIsPlayingReel] = useState(false);
@@ -52,16 +55,16 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
             <div className="space-y-1">
               <div className="flex items-center gap-2.5">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D96D47]">
-                  Sample Project Presentation
+                  <Tr>Sample Project Presentation</Tr>
                 </span>
                 <span className="text-[#A4AAA7]">•</span>
                 <span className="text-[13px] text-[#5E6461] flex items-center gap-1 font-medium">
                   <MapPin className="w-3.5 h-3.5 text-[#3E6665]" />
-                  Alicante, Spain
+                  <Tr>Alicante, Spain</Tr>
                 </span>
               </div>
               <h3 className="text-[26px] sm:text-[32px] font-semibold text-[#253331] font-['Josefin_Sans',sans-serif] tracking-tight">
-                Modern Coastal Luxury Villa home
+                <Tr>Modern Coastal Luxury Villa home</Tr>
               </h3>
             </div>
           </div>
@@ -71,13 +74,13 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
             <div className="lg:col-span-8">
               <h4 className="text-[17px] sm:text-[19px] font-bold text-[#253331] font-['Josefin_Sans',sans-serif] tracking-wide flex items-center gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#D96D47] inline-block shrink-0" aria-hidden="true" />
-                <span>Architectural Film</span>
+                <span><Tr>Architectural Film</Tr></span>
               </h4>
             </div>
             <div className="lg:col-span-4">
               <h4 className="text-[17px] sm:text-[19px] font-bold text-[#253331] font-['Josefin_Sans',sans-serif] tracking-wide flex items-center gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#D96D47] inline-block shrink-0" aria-hidden="true" />
-                <span>Social Reel</span>
+                <span><Tr>Social Reel</Tr></span>
               </h4>
             </div>
           </div>
@@ -149,7 +152,7 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/20 hover:bg-white/30 rounded text-[11.5px] transition-colors cursor-pointer"
                       >
                         <Maximize2 className="w-3 h-3" />
-                        <span>Fullscreen</span>
+                        <span><Tr>Fullscreen</Tr></span>
                       </button>
                     </div>
                   </div>
@@ -229,7 +232,7 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
           <div className="pt-8 sm:pt-10 border-t border-[#E4DED5] space-y-4">
             <h4 className="text-[17px] sm:text-[19px] font-bold text-[#253331] font-['Josefin_Sans',sans-serif] tracking-wide flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#D96D47] inline-block shrink-0" aria-hidden="true" />
-              <span>3D Visuals &amp; Floor Plans</span>
+              <span><Tr>3D Visuals &amp; Floor Plans</Tr></span>
             </h4>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -237,13 +240,13 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
               <div className="group relative aspect-[16/10] rounded-[10px] overflow-hidden border border-[#E4DED5] bg-[#F2EDE5] shadow-xs">
                 <img loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85"
-                  alt="Modern Coastal Luxury Villa Exterior Architecture"
+                  alt={tr("Modern Coastal Luxury Villa Exterior Architecture")}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
                   <span className="text-[13px] font-medium leading-snug">
-                    Exterior Architecture &amp; Infinity Pool
+                    <Tr>Exterior Architecture &amp; Infinity Pool</Tr>
                   </span>
                 </div>
               </div>
@@ -252,13 +255,13 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
               <div className="group relative aspect-[16/10] rounded-[10px] overflow-hidden border border-[#E4DED5] bg-[#F2EDE5] shadow-xs">
                 <img loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
-                  alt="Modern Coastal Luxury Villa Interior Living Space"
+                  alt={tr("Modern Coastal Luxury Villa Interior Living Space")}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
                   <span className="text-[13px] font-medium leading-snug">
-                    Interior Open Living &amp; Dining
+                    <Tr>Interior Open Living &amp; Dining</Tr>
                   </span>
                 </div>
               </div>
@@ -267,13 +270,13 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
               <div className="group relative aspect-[16/10] rounded-[10px] overflow-hidden border border-[#E4DED5] bg-white shadow-xs">
                 <img loading="lazy" decoding="async"
                   src={media("/assets/Floorplan.jpg")}
-                  alt="Modern Coastal Luxury Villa Furnished 3D Floor Plan"
+                  alt={tr("Modern Coastal Luxury Villa Furnished 3D Floor Plan")}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
                   <span className="text-[13px] font-medium leading-snug">
-                    Furnished 3D Floor Plan
+                    <Tr>Furnished 3D Floor Plan</Tr>
                   </span>
                 </div>
               </div>

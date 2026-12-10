@@ -1,4 +1,7 @@
 'use client';
+import { Link } from '../../i18n/navigation';
+import { toNextPath } from '../../data/mockStore';
+import { Tr } from '../ui/Tr';
 import React from 'react';
 import { useMockStore } from '../../data/mockStore';
 import { AppRoute } from '../../types';
@@ -53,16 +56,16 @@ export const PublicFooter: React.FC = () => {
           <div className="lg:col-span-4 space-y-4">
             <BrandLogo size="md" theme="light" showText={true} />
             <p className="text-[#5E6461] text-sm leading-relaxed max-w-sm">
-              Professional real estate photo editing, 3D architectural rendering, and floor plans for property professionals worldwide.
+              <Tr>Professional real estate photo editing, 3D architectural rendering, and floor plans for property professionals worldwide.</Tr>
             </p>
             <div className="space-y-2 text-xs text-[#5E6461] pt-1">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#E9653B]" />
-                <span>24h photo turnaround</span>
+                <span><Tr>24h photo turnaround</Tr></span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#E9653B]" />
-                <span>2–3 working days turnaround for 3D renderings</span>
+                <span><Tr>2–3 working days turnaround for 3D renderings</Tr></span>
               </div>
             </div>
           </div>
@@ -70,7 +73,7 @@ export const PublicFooter: React.FC = () => {
           {/* Column 2: Replaced Services List & FAQ */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-[18px] font-semibold text-[#253331] tracking-tight">
-              Services &amp; FAQ
+              <Tr>Services &amp; FAQ</Tr>
             </h4>
             <ul className="space-y-2.5 text-sm text-[#5E6461] font-normal">
               <li>
@@ -79,7 +82,7 @@ export const PublicFooter: React.FC = () => {
                   onClick={() => navigateToServicesGroup('photo-video-editing')}
                   className="hover:text-[#253331] hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
                 >
-                  Photo &amp; Video editing
+                  <Tr>Photo &amp; Video editing</Tr>
                 </button>
               </li>
               <li>
@@ -88,7 +91,7 @@ export const PublicFooter: React.FC = () => {
                   onClick={() => navigateToServicesGroup('3d-rendering')}
                   className="hover:text-[#253331] hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
                 >
-                  3D rendering
+                  <Tr>3D rendering</Tr>
                 </button>
               </li>
               <li>
@@ -97,7 +100,7 @@ export const PublicFooter: React.FC = () => {
                   onClick={() => navigateToServicesGroup('architectural-animation')}
                   className="hover:text-[#253331] hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
                 >
-                  Architectural animation video
+                  <Tr>Architectural animation video</Tr>
                 </button>
               </li>
               <li>
@@ -106,9 +109,9 @@ export const PublicFooter: React.FC = () => {
                   onClick={navigateToFaq}
                   className="hover:text-[#253331] hover:underline underline-offset-4 transition-colors cursor-pointer text-left flex items-center gap-1.5 font-medium text-[#3E6665]"
                 >
-                  <span>FAQ</span>
+                  <span><Tr>FAQ</Tr></span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#FAF8F4] border border-[#E4DED5] text-[#253331]">
-                    Help
+                    <Tr>Help</Tr>
                   </span>
                 </button>
               </li>
@@ -117,61 +120,56 @@ export const PublicFooter: React.FC = () => {
 
           {/* Column 3: Navigation */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-[18px] font-semibold text-[#253331] tracking-tight">Company</h4>
+            <h4 className="text-[18px] font-semibold text-[#253331] tracking-tight"><Tr>Company</Tr></h4>
             <ul className="space-y-2.5 text-sm text-[#5E6461] font-normal">
               <li>
-                <button onClick={() => navigateTo('/du-an')} className="hover:text-[#253331] transition-colors cursor-pointer">
-                  Portfolio
-                </button>
+                <Link href={toNextPath('/du-an')} className="hover:text-[#253331] transition-colors cursor-pointer">
+                  <Tr>Portfolio</Tr>
+                </Link>
               </li>
               <li>
-                <button onClick={() => navigateTo('/bang-gia')} className="hover:text-[#253331] transition-colors cursor-pointer">
-                  Pricing
-                </button>
+                <Link href={toNextPath('/bang-gia')} className="hover:text-[#253331] transition-colors cursor-pointer">
+                  <Tr>Pricing</Tr>
+                </Link>
               </li>
               <li>
-                <button onClick={() => navigateTo('/brochure')} className="hover:text-[#253331] transition-colors cursor-pointer">
-                  Brochure
-                </button>
+                <Link href={toNextPath('/brochure')} className="hover:text-[#253331] transition-colors cursor-pointer">
+                  <Tr>Brochure</Tr>
+                </Link>
               </li>
               <li>
-                <button onClick={() => navigateTo('/ve-chung-toi')} className="hover:text-[#253331] transition-colors cursor-pointer">
-                  About
-                </button>
+                <Link href={toNextPath('/ve-chung-toi')} className="hover:text-[#253331] transition-colors cursor-pointer">
+                  <Tr>About</Tr>
+                </Link>
               </li>
               <li>
-                <button onClick={() => navigateTo('/lien-he')} className="hover:text-[#253331] transition-colors cursor-pointer">
-                  Contact
-                </button>
-              </li>
-              <li>
-                <button onClick={() => navigateTo('/khach-hang')} className="hover:text-[#253331] transition-colors cursor-pointer">
-                  Client portal
-                </button>
+                <Link href={toNextPath('/lien-he')} className="hover:text-[#253331] transition-colors cursor-pointer">
+                  <Tr>Contact</Tr>
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Column 4: Contact & Operations (Light beige card) */}
           <div className="lg:col-span-3 space-y-3 bg-[#FAF8F4] p-4 sm:p-5 rounded-lg border border-[#E4DED5]">
-            <h4 className="text-[18px] font-semibold text-[#253331] tracking-tight">Get in touch</h4>
+            <h4 className="text-[18px] font-semibold text-[#253331] tracking-tight"><Tr>Get in touch</Tr></h4>
             <div className="space-y-2.5 text-xs text-[#5E6461] font-normal">
               <div className="flex items-start gap-2">
                 <Mail className="w-4 h-4 text-[#E9653B] shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-medium text-[#253331] block">Email:</span>
+                  <span className="font-medium text-[#253331] block"><Tr>Email:</Tr></span>
                   <a
                     href="mailto:thomas@ls-media.es"
                     className="text-[#5E6461] hover:text-[#253331] hover:underline transition-colors"
                   >
-                    thomas@ls-media.es
+                    <Tr>thomas@ls-media.es</Tr>
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-2">
                 <MessageSquare className="w-4 h-4 text-[#E9653B] shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-medium text-[#253331] block">WhatsApp:</span>
+                  <span className="font-medium text-[#253331] block"><Tr>WhatsApp:</Tr></span>
                   <a
                     href="https://wa.me/34610323713"
                     target="_blank"
@@ -185,8 +183,8 @@ export const PublicFooter: React.FC = () => {
               <div className="flex items-start gap-2 pt-1 border-t border-[#E4DED5]">
                 <Clock className="w-4 h-4 text-[#E9653B] shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-medium text-[#253331] block">Support hours:</span>
-                  <span>Mon &ndash; Sat &bull; CET / GMT+1 coverage</span>
+                  <span className="font-medium text-[#253331] block"><Tr>Support hours:</Tr></span>
+                  <span><Tr>Mon &ndash; Sat &bull; CET / GMT+1 coverage</Tr></span>
                 </div>
               </div>
             </div>
@@ -195,7 +193,7 @@ export const PublicFooter: React.FC = () => {
 
         {/* Row 2: Copyright */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5E6461]">
-          <p>&copy; {new Date().getFullYear()} LS Media. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} <Tr>LS Media. All rights reserved.</Tr></p>
         </div>
       </div>
     </footer>

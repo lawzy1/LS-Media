@@ -1,4 +1,7 @@
 'use client';
+import { Link } from '../../i18n/navigation';
+import { toNextPath } from '../../data/mockStore';
+import { Tr } from '../../components/ui/Tr';
 import { media } from '../../lib/media';
 import React, { useState, useRef } from 'react';
 import { useMockStore } from '../../data/mockStore';
@@ -80,26 +83,23 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
           <div className="rounded-[12px] border border-[#E4DED5] bg-white p-8 sm:p-12 lg:p-14 text-center max-w-3xl mx-auto shadow-2xs">
             <h2 className="font-['Josefin_Sans',sans-serif] text-[32px] sm:text-[40px] lg:text-[44px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.15]">
-              Let’s work on your next project
+              <Tr>Let’s work on your next project</Tr>
             </h2>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => {
-                  setCurrentRoute('/bang-gia');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
+              <Link
+                
+                href={toNextPath('/bang-gia')}
                 className="inline-flex items-center justify-center px-6 py-3.5 bg-[#E9653B] hover:bg-[#D4542B] text-white text-[15px] font-semibold rounded-[8px] transition-all cursor-pointer min-h-[46px] shadow-xs"
               >
-                View pricing
-              </button>
+                <Tr>View pricing</Tr>
+              </Link>
               <a
                 href={BROCHURE_CONFIG.pdfUrl || media('/assets/LS-Media-Company-Profile.pdf')}
                 download="LS-Media-Company-Profile.pdf"
                 className="inline-flex items-center justify-center px-6 py-3.5 bg-[#FAF8F4] hover:bg-[#F2EDE5] text-[#253331] text-[15px] font-semibold rounded-[8px] border border-[#E4DED5] transition-all cursor-pointer min-h-[46px]"
               >
-                Download brochure
+                <Tr>Download brochure</Tr>
               </a>
             </div>
           </div>

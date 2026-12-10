@@ -1,4 +1,5 @@
 'use client';
+import { Tr } from '../ui/Tr';
 import React from 'react';
 import {
   Mail,
@@ -40,16 +41,16 @@ export const HowItWorksIllustrated: React.FC<HowItWorksIllustratedProps> = () =>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 gap-4 border-b border-[#E4DED5] pb-6">
           <div className="space-y-1">
             <h2 className="font-['Josefin_Sans',sans-serif] text-[32px] sm:text-[40px] lg:text-[46px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.12]">
-              How it works
+              <Tr>How it works</Tr>
             </h2>
             <p className="text-base sm:text-[17px] text-[#5E6461] font-normal leading-[1.6]">
-              Choose the workflow that best fits your project pace.
+              <Tr>Choose the workflow that best fits your project pace.</Tr>
             </p>
           </div>
 
           <div className="text-xs sm:text-sm font-semibold text-[#D96D47] flex items-center gap-1.5 self-start sm:self-auto">
             <Clock className="w-4 h-4" />
-            <span>Turnaround from 24–48 hours</span>
+            <span><Tr>Turnaround from 24–48 hours</Tr></span>
           </div>
         </div>
 
@@ -63,13 +64,13 @@ export const HowItWorksIllustrated: React.FC<HowItWorksIllustratedProps> = () =>
               {/* Option Kicker & Heading */}
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D96D47] block mb-2 font-['Manrope',sans-serif]">
-                  OPTION 01
+                  <Tr>OPTION 01</Tr>
                 </span>
                 <h3 className="font-['Josefin_Sans',sans-serif] text-[26px] sm:text-[30px] lg:text-[32px] font-semibold text-[#253331] tracking-tight leading-[1.2]">
-                  Order by Email
+                  <Tr>Order by Email</Tr>
                 </h3>
                 <p className="mt-3 text-[15px] sm:text-[15.5px] text-[#5E6461] leading-[1.65]">
-                  Prefer personal assistance? Send us your project brief and files. Our team will review your request, prepare a quote and guide you through the process.
+                  <Tr>Prefer personal assistance? Send us your project brief and files. Our team will review your request, prepare a quote and guide you through the process.</Tr>
                 </p>
               </div>
 
@@ -78,21 +79,21 @@ export const HowItWorksIllustrated: React.FC<HowItWorksIllustratedProps> = () =>
                 <div className="flex items-center justify-between text-xs pb-2.5 border-b border-[#E4DED5]/80">
                   <div className="flex items-center gap-2 text-[#253331]">
                     <Mail className="w-4 h-4 text-[#D96D47]" />
-                    <span className="font-semibold text-[13px]">Direct Studio Inbox</span>
+                    <span className="font-semibold text-[13px]"><Tr>Direct Studio Inbox</Tr></span>
                   </div>
                   <span className="text-[11px] text-[#3E6665] font-medium bg-[#3E6665]/10 px-2 py-0.5 rounded-full">
-                    Response &lt; 2h
+                    <Tr>Response &lt; 2h</Tr>
                   </span>
                 </div>
 
                 <div className="space-y-2 text-xs">
                   <div className="flex items-center justify-between text-stone-500">
-                    <span>Recipient:</span>
-                    <span className="font-mono text-[#253331] font-medium">thomas@ls-media.es</span>
+                    <span><Tr>Recipient:</Tr></span>
+                    <span className="font-mono text-[#253331] font-medium"><Tr>thomas@ls-media.es</Tr></span>
                   </div>
                   <div className="flex items-center justify-between text-stone-500">
-                    <span>Subject:</span>
-                    <span className="text-[#253331] font-medium truncate max-w-[200px]">Project Brief &amp; Drawings</span>
+                    <span><Tr>Subject:</Tr></span>
+                    <span className="text-[#253331] font-medium truncate max-w-[200px]"><Tr>Project Brief &amp; Drawings</Tr></span>
                   </div>
                 </div>
 
@@ -100,15 +101,15 @@ export const HowItWorksIllustrated: React.FC<HowItWorksIllustratedProps> = () =>
                 <div className="pt-2 border-t border-[#E4DED5]/80 flex flex-wrap gap-2">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-white border border-[#E4DED5] text-[11px] text-[#253331]">
                     <FileText className="w-3.5 h-3.5 text-[#3E6665]" />
-                    <span>Floor_Plans.dwg</span>
+                    <span><Tr>Floor_Plans.dwg</Tr></span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-white border border-[#E4DED5] text-[11px] text-[#253331]">
                     <FileText className="w-3.5 h-3.5 text-[#D96D47]" />
-                    <span>Interior_Moodboard.pdf</span>
+                    <span><Tr>Interior_Moodboard.pdf</Tr></span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-white border border-[#E4DED5] text-[11px] text-[#253331]">
                     <UploadCloud className="w-3.5 h-3.5 text-[#5E6461]" />
-                    <span>WeTransfer / Drive link</span>
+                    <span><Tr>WeTransfer / Drive link</Tr></span>
                   </div>
                 </div>
               </div>
@@ -121,10 +122,10 @@ export const HowItWorksIllustrated: React.FC<HowItWorksIllustratedProps> = () =>
                 className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-[10px] bg-[#253331] hover:bg-[#1A2421] text-white text-[15px] font-semibold transition-all cursor-pointer shadow-xs group-hover:shadow-sm"
               >
                 <Send className="w-4 h-4 text-[#D96D47]" />
-                <span>Email Our Team</span>
+                <span><Tr>Email Our Team</Tr></span>
               </a>
               <p className="text-[11px] text-center text-stone-400 mt-2.5">
-                We review CAD, sketches, and reference photos with no obligation.
+                <Tr>We review CAD, sketches, and reference photos with no obligation.</Tr>
               </p>
             </div>
           </div>
@@ -141,17 +142,17 @@ export const HowItWorksIllustrated: React.FC<HowItWorksIllustratedProps> = () =>
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D96D47] font-['Manrope',sans-serif]">
-                    OPTION 02
+                    <Tr>OPTION 02</Tr>
                   </span>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#D96D47] bg-[#D96D47]/10 px-2 py-0.5 rounded-full">
-                    Instant Configurator
+                    <Tr>Instant Configurator</Tr>
                   </span>
                 </div>
                 <h3 className="font-['Josefin_Sans',sans-serif] text-[26px] sm:text-[30px] lg:text-[32px] font-semibold text-[#253331] tracking-tight leading-[1.2]">
-                  Build Your Order Online
+                  <Tr>Build Your Order Online</Tr>
                 </h3>
                 <p className="mt-3 text-[15px] sm:text-[15.5px] text-[#5E6461] leading-[1.65]">
-                  Select your services, add quantities and share your project files. Review your estimated costs and submit everything in one request.
+                  <Tr>Select your services, add quantities and share your project files. Review your estimated costs and submit everything in one request.</Tr>
                 </p>
               </div>
 
@@ -160,35 +161,35 @@ export const HowItWorksIllustrated: React.FC<HowItWorksIllustratedProps> = () =>
                 <div className="flex items-center justify-between text-xs pb-2 border-b border-[#E4DED5]/80">
                   <div className="flex items-center gap-2 text-[#253331]">
                     <SlidersHorizontal className="w-4 h-4 text-[#D96D47]" />
-                    <span className="font-semibold text-[13px]">Online Project Configurator</span>
+                    <span className="font-semibold text-[13px]"><Tr>Online Project Configurator</Tr></span>
                   </div>
                   <span className="text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full">
-                    Live Total
+                    <Tr>Live Total</Tr>
                   </span>
                 </div>
 
                 {/* Simulated service items */}
                 <div className="space-y-1.5 text-xs">
                   <div className="flex items-center justify-between p-2 rounded-[8px] bg-white border border-[#E4DED5]/70">
-                    <span className="font-medium text-[#253331]">3D Interior Render (Scandinavian)</span>
-                    <span className="font-bold text-[#D96D47]">€44.95 / image</span>
+                    <span className="font-medium text-[#253331]"><Tr>3D Interior Render (Scandinavian)</Tr></span>
+                    <span className="font-bold text-[#D96D47]"><Tr>€44.95 / image</Tr></span>
                   </div>
                   <div className="flex items-center justify-between p-2 rounded-[8px] bg-white border border-[#E4DED5]/70">
-                    <span className="font-medium text-[#253331]">3D Exterior Render (Houses &amp; Villas)</span>
-                    <span className="font-bold text-[#D96D47]">€85 / image</span>
+                    <span className="font-medium text-[#253331]"><Tr>3D Exterior Render (Houses &amp; Villas)</Tr></span>
+                    <span className="font-bold text-[#D96D47]"><Tr>€85 / image</Tr></span>
                   </div>
                   <div className="flex items-center justify-between p-2 rounded-[8px] bg-white border border-[#E4DED5]/70">
-                    <span className="font-medium text-[#253331]">Furnished 3D Floor Plan</span>
-                    <span className="font-bold text-[#D96D47]">€60 / plan</span>
+                    <span className="font-medium text-[#253331]"><Tr>Furnished 3D Floor Plan</Tr></span>
+                    <span className="font-bold text-[#D96D47]"><Tr>€60 / plan</Tr></span>
                   </div>
                 </div>
 
                 <div className="pt-1.5 flex items-center justify-between text-[11px] text-[#5E6461]">
                   <span className="flex items-center gap-1 text-emerald-700 font-medium">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    Standard &amp; 36h Urgent delivery options
+                    <Tr>Standard &amp; 36h Urgent delivery options</Tr>
                   </span>
-                  <span className="font-semibold text-[#253331]">Custom specifications</span>
+                  <span className="font-semibold text-[#253331]"><Tr>Custom specifications</Tr></span>
                 </div>
               </div>
             </div>
@@ -200,11 +201,11 @@ export const HowItWorksIllustrated: React.FC<HowItWorksIllustratedProps> = () =>
                 onClick={handleNavigateToOrder}
                 className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-[10px] bg-[#D96D47] hover:bg-[#C25E3A] text-white text-[15px] font-semibold transition-all cursor-pointer shadow-xs group-hover:shadow-md"
               >
-                <span>Build Your Order</span>
+                <span><Tr>Build Your Order</Tr></span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
               <p className="text-[11px] text-center text-stone-400 mt-2.5">
-                Calculate estimates before submitting &bull; No payment required upfront
+                <Tr>Calculate estimates before submitting &bull; No payment required upfront</Tr>
               </p>
             </div>
           </div>

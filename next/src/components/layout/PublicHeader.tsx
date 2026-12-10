@@ -1,4 +1,7 @@
 'use client';
+import { Link } from '../../i18n/navigation';
+import { toNextPath } from '../../data/mockStore';
+import { Tr } from '../ui/Tr';
 import React, { useState, useEffect, useRef } from 'react';
 import { useMockStore } from '../../data/mockStore';
 import { AppRoute } from '../../types';
@@ -21,7 +24,7 @@ import { useOrderCart } from '../../context/OrderCartContext';
 
 export const PublicHeader: React.FC = () => {
   const { currentRoute, setCurrentRoute, openQuoteModal } = useMockStore();
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage, t, tr } = useLanguage();
   const { totalItemCount } = useOrderCart();
 
   const [loginDropdownOpen, setLoginDropdownOpen] = useState(false);
@@ -40,6 +43,14 @@ export const PublicHeader: React.FC = () => {
     setPricingDropdownOpen(false);
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Links navigate on their own; this only closes whatever menu was open.
+  const closeMenus = () => {
+    setLoginDropdownOpen(false);
+    setLangDropdownOpen(false);
+    setPricingDropdownOpen(false);
+    setMobileMenuOpen(false);
   };
 
   const isPriceActive =
@@ -91,19 +102,19 @@ export const PublicHeader: React.FC = () => {
       {/* Floating Glass Pill Container */}
       <div className="w-full rounded-full bg-white/90 backdrop-blur-md border border-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.06)] px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between transition-all">
         {/* 1. Official Logo */}
-        <button
-          onClick={() => navigateTo('/')}
+        <Link
+          href={toNextPath('/')} onClick={closeMenus}
           className="flex items-center gap-2 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9653B] rounded-full"
-          aria-label="LS Media Home"
+          aria-label={tr("LS Media Home")}
         >
           <BrandLogo size="md" showText={true} />
-        </button>
+        </Link>
 
         {/* 2. Main Menu Desktop: Services | Our work | Who we help | Pricing | About */}
         <nav className="hidden md:flex items-center gap-1 lg:gap-1.5">
           {/* Services */}
-          <button
-            onClick={() => navigateTo('/dich-vu')}
+          <Link
+            href={toNextPath('/dich-vu')} onClick={closeMenus}
             className={`px-3.5 py-1.5 text-[14.5px] font-medium transition-colors rounded-full cursor-pointer ${
               currentRoute === '/dich-vu' || currentRoute === '/services'
                 ? 'text-[#253331] font-semibold bg-[#F2EDE5]'
@@ -111,11 +122,11 @@ export const PublicHeader: React.FC = () => {
             }`}
           >
             {t('nav.services')}
-          </button>
+          </Link>
 
           {/* Portfolio */}
-          <button
-            onClick={() => navigateTo('/du-an')}
+          <Link
+            href={toNextPath('/du-an')} onClick={closeMenus}
             className={`px-3.5 py-1.5 text-[14.5px] font-medium transition-colors rounded-full cursor-pointer ${
               currentRoute === '/du-an' || currentRoute === '/portfolio' || currentRoute === '/our-work'
                 ? 'text-[#253331] font-semibold bg-[#F2EDE5]'
@@ -123,7 +134,7 @@ export const PublicHeader: React.FC = () => {
             }`}
           >
             {t('nav.portfolio')}
-          </button>
+          </Link>
 
           {/* Pricing Dropdown */}
           <div className="relative" ref={pricingRef}>
@@ -146,20 +157,20 @@ export const PublicHeader: React.FC = () => {
 
             {pricingDropdownOpen && (
               <div className="absolute left-0 top-full mt-2 w-56 bg-white/95 backdrop-blur-md rounded-[14px] border border-[#E4DED5] shadow-xl p-1.5 z-50 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150 font-sans">
-                <button
-                  onClick={() => navigateTo('/bang-gia')}
+                <Link
+                  href={toNextPath('/bang-gia')} onClick={closeMenus}
                   className={`w-full text-left px-3 py-2 rounded-[10px] text-[13px] transition-colors flex flex-col cursor-pointer ${
                     currentRoute === '/bang-gia' || currentRoute === '/pricing'
                       ? 'bg-[#F2EDE5] text-[#253331] font-bold'
                       : 'text-[#253331] hover:bg-[#FAF8F4]'
                   }`}
                 >
-                  <span className="font-semibold text-xs">Pricing</span>
-                  <span className="text-[11px] text-[#5E6461]">Master rates &amp; overview</span>
-                </button>
+                  <span className="font-semibold text-xs"><Tr>Pricing</Tr></span>
+                  <span className="text-[11px] text-[#5E6461]"><Tr>Master rates &amp; overview</Tr></span>
+                </Link>
 
-                <button
-                  onClick={() => navigateTo('/order')}
+                <Link
+                  href={toNextPath('/order')} onClick={closeMenus}
                   className={`w-full text-left px-3 py-2 rounded-[10px] text-[13px] transition-colors flex flex-col cursor-pointer ${
                     isOrderActive
                       ? 'bg-[#F2EDE5] text-[#253331] font-bold'
@@ -167,18 +178,18 @@ export const PublicHeader: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-xs text-[#D96D47]">Build Your Order</span>
-                    <span className="text-[9.5px] font-bold uppercase tracking-wider bg-[#D96D47]/10 text-[#D96D47] px-1.5 py-0.5 rounded">New</span>
+                    <span className="font-semibold text-xs text-[#D96D47]"><Tr>Build Your Order</Tr></span>
+                    <span className="text-[9.5px] font-bold uppercase tracking-wider bg-[#D96D47]/10 text-[#D96D47] px-1.5 py-0.5 rounded"><Tr>New</Tr></span>
                   </div>
-                  <span className="text-[11px] text-[#5E6461]">Interactive configurator</span>
-                </button>
+                  <span className="text-[11px] text-[#5E6461]"><Tr>Interactive configurator</Tr></span>
+                </Link>
               </div>
             )}
           </div>
 
           {/* Brochure */}
-          <button
-            onClick={() => navigateTo('/brochure')}
+          <Link
+            href={toNextPath('/brochure')} onClick={closeMenus}
             className={`px-3.5 py-1.5 text-[14.5px] font-medium transition-colors rounded-full cursor-pointer ${
               isBrochureActive
                 ? 'text-[#253331] font-semibold bg-[#F2EDE5]'
@@ -186,11 +197,11 @@ export const PublicHeader: React.FC = () => {
             }`}
           >
             {t('nav.brochure')}
-          </button>
+          </Link>
 
           {/* About */}
-          <button
-            onClick={() => navigateTo('/ve-chung-toi')}
+          <Link
+            href={toNextPath('/ve-chung-toi')} onClick={closeMenus}
             className={`px-3.5 py-1.5 text-[14.5px] font-medium transition-colors rounded-full cursor-pointer ${
               currentRoute === '/ve-chung-toi'
                 ? 'text-[#253331] font-semibold bg-[#F2EDE5]'
@@ -198,11 +209,11 @@ export const PublicHeader: React.FC = () => {
             }`}
           >
             {t('nav.about')}
-          </button>
+          </Link>
 
           {/* Contact */}
-          <button
-            onClick={() => navigateTo('/lien-he')}
+          <Link
+            href={toNextPath('/lien-he')} onClick={closeMenus}
             className={`px-3.5 py-1.5 text-[14.5px] font-medium transition-colors rounded-full cursor-pointer ${
               currentRoute === '/lien-he'
                 ? 'text-[#253331] font-semibold bg-[#F2EDE5]'
@@ -210,7 +221,7 @@ export const PublicHeader: React.FC = () => {
             }`}
           >
             {t('nav.contact')}
-          </button>
+          </Link>
         </nav>
 
         {/* 3. Right: Language Selector (EN / NL / ES) | Log in | Get a quote */}
@@ -223,7 +234,7 @@ export const PublicHeader: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[12px] sm:text-[13px] font-semibold text-[#253331] bg-[#F2EDE5]/90 hover:bg-[#F2EDE5] border border-[#D96D47]/40 hover:border-[#D96D47] ring-1 ring-[#D96D47]/15 transition-all cursor-pointer shadow-2xs"
               aria-expanded={langDropdownOpen}
               aria-haspopup="listbox"
-              aria-label="Select language"
+              aria-label={tr("Select language")}
             >
               <Globe className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D96D47] shrink-0 stroke-[2.25]" aria-hidden="true" />
               <span className="font-bold tracking-wider">{language}</span>
@@ -237,7 +248,7 @@ export const PublicHeader: React.FC = () => {
             {langDropdownOpen && (
               <div
                 role="listbox"
-                aria-label="Language options"
+                aria-label={tr("Language options")}
                 className="absolute right-0 top-full mt-2 w-44 bg-white/95 backdrop-blur-md rounded-[12px] border border-[#E4DED5] shadow-xl p-1.5 z-50 space-y-0.5 animate-in fade-in slide-in-from-top-1 duration-150 font-sans"
               >
                 {(
@@ -264,7 +275,7 @@ export const PublicHeader: React.FC = () => {
                           : 'text-[#5E6461] hover:text-[#253331] hover:bg-[#FAF8F4]'
                       }`}
                     >
-                      <span>{opt.label}</span>
+                      <span><Tr>{opt.label}</Tr></span>
                       {isActive && (
                         <span className="w-1.5 h-1.5 rounded-full bg-[#E9653B]" aria-hidden="true" />
                       )}
@@ -275,72 +286,19 @@ export const PublicHeader: React.FC = () => {
             )}
           </div>
 
-          {/* Log in Dropdown */}
-          <div className="relative" ref={loginRef}>
-            <button
-              onClick={() => setLoginDropdownOpen(!loginDropdownOpen)}
-              className="px-2.5 sm:px-3 py-1.5 rounded-full text-[13.5px] sm:text-[14px] font-medium text-[#253331] hover:text-[#E9653B] hover:bg-[#F2EDE5]/70 flex items-center gap-1.5 transition-colors cursor-pointer"
-              aria-expanded={loginDropdownOpen}
-            >
-              <LogIn className="w-4 h-4 text-[#3E6665]" />
-              <span className="hidden sm:inline">{t('nav.login')}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#5E6461]" />
-            </button>
-
-            {loginDropdownOpen && (
-              <div className="absolute right-0 top-full mt-2 w-60 bg-white/95 backdrop-blur-md rounded-[12px] border border-[#E4DED5] shadow-xl p-2 z-50 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150 font-sans">
-                <div className="px-2.5 py-1 text-[11px] font-bold text-[#5E6461] uppercase tracking-wider">
-                  {t('nav.clientPortal')}
-                </div>
-                <button
-                  onClick={() => navigateTo('/khach-hang')}
-                  className="w-full text-left px-2.5 py-2 rounded-[8px] hover:bg-[#FAF8F4] text-xs font-semibold text-[#253331] transition-colors flex items-center gap-2 cursor-pointer"
-                >
-                  <ShieldCheck className="w-4 h-4 text-[#E9653B]" />
-                  <span>Client Portal</span>
-                </button>
-
-                <div className="pt-2 border-t border-[#E4DED5]">
-                  <div className="px-2.5 py-1 text-[11px] font-bold text-[#5E6461] uppercase tracking-wider">
-                    Operations
-                  </div>
-                  <button
-                    onClick={() => navigateTo('/nhan-vien')}
-                    className="w-full text-left px-2.5 py-1.5 rounded-[8px] hover:bg-[#FAF8F4] text-xs text-[#253331] flex items-center gap-2 cursor-pointer"
-                  >
-                    <UserCheck className="w-3.5 h-3.5 text-[#5E6461]" />
-                    <span>Staff &amp; QA</span>
-                  </button>
-                  <button
-                    onClick={() => navigateTo('/doi-tac')}
-                    className="w-full text-left px-2.5 py-1.5 rounded-[8px] hover:bg-[#FAF8F4] text-xs text-[#253331] flex items-center gap-2 cursor-pointer"
-                  >
-                    <Wrench className="w-3.5 h-3.5 text-[#5E6461]" />
-                    <span>Partner Portal</span>
-                  </button>
-                  <button
-                    onClick={() => navigateTo('/quan-tri')}
-                    className="w-full text-left px-2.5 py-1.5 rounded-[8px] hover:bg-[#FAF8F4] text-xs text-[#253331] flex items-center gap-2 cursor-pointer"
-                  >
-                    <Settings className="w-3.5 h-3.5 text-[#5E6461]" />
-                    <span>Admin Portal</span>
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
+          {/* Log in menu removed: the client, staff, partner and admin portals are not part of this site yet. */}
 
           {/* Subtle Shopping Bag Icon with Item Counter */}
-          <button
-            type="button"
-            onClick={() => navigateTo('/order')}
+          <Link
+            
+            href={toNextPath('/order')} onClick={closeMenus}
             className={`relative p-2 rounded-full transition-all cursor-pointer flex items-center justify-center ${
               isOrderActive
                 ? 'bg-[#F2EDE5] text-[#D96D47]'
                 : 'text-[#253331] hover:bg-[#F2EDE5] hover:text-[#D96D47]'
             }`}
-            title="My Project Order Cart"
-            aria-label="View My Project Order Cart"
+            title={tr("My Project Order Cart")}
+            aria-label={tr("View My Project Order Cart")}
           >
             <ShoppingBag className="w-4 h-4" />
             {totalItemCount > 0 && (
@@ -348,7 +306,7 @@ export const PublicHeader: React.FC = () => {
                 {totalItemCount}
               </span>
             )}
-          </button>
+          </Link>
 
           {/* Primary Action Button: "Get a quote" */}
           <button
@@ -362,7 +320,7 @@ export const PublicHeader: React.FC = () => {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 rounded-full text-[#253331] hover:bg-[#F2EDE5] cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center md:hidden"
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={tr(mobileMenuOpen ? 'Close menu' : 'Open menu')}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -377,7 +335,7 @@ export const PublicHeader: React.FC = () => {
             <div className="flex items-center justify-between mb-2 px-1">
               <span className="text-[11.5px] font-bold uppercase tracking-wider text-[#5E6461] flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-[#D96D47] shrink-0 stroke-[2.25]" aria-hidden="true" />
-                Language
+                <Tr>Language</Tr>
               </span>
               <span className="text-[11.5px] text-[#D96D47] font-semibold">{LANGUAGES[language].nativeName} ({language})</span>
             </div>
@@ -403,7 +361,7 @@ export const PublicHeader: React.FC = () => {
                         : 'bg-white text-[#253331] hover:bg-[#F2EDE5] border border-[#E4DED5]'
                     }`}
                   >
-                    <span>{opt.label}</span>
+                    <span><Tr>{opt.label}</Tr></span>
                     {isActive && (
                       <span className="w-1.5 h-1.5 rounded-full bg-[#E9653B]" aria-hidden="true" />
                     )}
@@ -413,15 +371,15 @@ export const PublicHeader: React.FC = () => {
             </div>
           </div>
 
-          <button
-            onClick={() => navigateTo('/')}
+          <Link
+            href={toNextPath('/')} onClick={closeMenus}
             className="block w-full text-left px-4 py-2.5 rounded-[10px] text-[15px] font-medium text-[#253331] hover:bg-[#F2EDE5] flex items-center"
           >
-            Home
-          </button>
+            <Tr>Home</Tr>
+          </Link>
           {/* Mobile Services Link */}
-          <button
-            onClick={() => navigateTo('/dich-vu')}
+          <Link
+            href={toNextPath('/dich-vu')} onClick={closeMenus}
             className={`block w-full text-left px-4 py-2.5 rounded-[10px] text-[15px] font-medium transition-colors flex items-center ${
               currentRoute === '/dich-vu' || currentRoute === '/services'
                 ? 'bg-[#F2EDE5] text-[#253331] font-semibold'
@@ -429,10 +387,10 @@ export const PublicHeader: React.FC = () => {
             }`}
           >
             {t('nav.services')}
-          </button>
+          </Link>
 
-          <button
-            onClick={() => navigateTo('/du-an')}
+          <Link
+            href={toNextPath('/du-an')} onClick={closeMenus}
             className={`block w-full text-left px-4 py-2.5 rounded-[10px] text-[15px] font-medium transition-colors flex items-center ${
               currentRoute === '/du-an' || currentRoute === '/portfolio' || currentRoute === '/our-work'
                 ? 'bg-[#F2EDE5] text-[#253331] font-semibold'
@@ -440,12 +398,12 @@ export const PublicHeader: React.FC = () => {
             }`}
           >
             {t('nav.portfolio')}
-          </button>
+          </Link>
 
           {/* Mobile Pricing & Build Your Order */}
           <div className="py-1 space-y-1">
-            <button
-              onClick={() => navigateTo('/bang-gia')}
+            <Link
+              href={toNextPath('/bang-gia')} onClick={closeMenus}
               className={`block w-full text-left px-4 py-2.5 rounded-[10px] text-[15px] font-medium transition-colors flex items-center justify-between ${
                 currentRoute === '/bang-gia' || currentRoute === '/pricing'
                   ? 'bg-[#F2EDE5] text-[#253331] font-semibold'
@@ -453,9 +411,9 @@ export const PublicHeader: React.FC = () => {
               }`}
             >
               <span>{t('nav.pricing')}</span>
-            </button>
-            <button
-              onClick={() => navigateTo('/order')}
+            </Link>
+            <Link
+              href={toNextPath('/order')} onClick={closeMenus}
               className={`block w-full text-left px-4 py-2.5 rounded-[10px] text-[15px] font-medium transition-colors flex items-center justify-between ${
                 isOrderActive
                   ? 'bg-[#F2EDE5] text-[#D96D47] font-bold'
@@ -464,15 +422,15 @@ export const PublicHeader: React.FC = () => {
             >
               <span className="flex items-center gap-2">
                 <ShoppingBag className="w-4 h-4 text-[#D96D47]" />
-                <span>Build Your Order</span>
+                <span><Tr>Build Your Order</Tr></span>
               </span>
               <span className="text-[10px] font-bold uppercase tracking-wider bg-[#D96D47]/10 text-[#D96D47] px-2 py-0.5 rounded-full">
-                Interactive
+                <Tr>Interactive</Tr>
               </span>
-            </button>
+            </Link>
           </div>
-          <button
-            onClick={() => navigateTo('/brochure')}
+          <Link
+            href={toNextPath('/brochure')} onClick={closeMenus}
             className={`block w-full text-left px-4 py-2.5 rounded-[10px] text-[15px] font-medium transition-colors flex items-center justify-between ${
               isBrochureActive
                 ? 'bg-[#F2EDE5] text-[#253331] font-semibold'
@@ -481,17 +439,17 @@ export const PublicHeader: React.FC = () => {
           >
             <span>{t('nav.brochure')}</span>
             <span className="text-[11px] uppercase tracking-wider font-semibold text-[#E9653B] bg-[#FDEEE9] px-2 py-0.5 rounded-full">
-              Agency &amp; Dev
+              <Tr>Agency &amp; Dev</Tr>
             </span>
-          </button>
-          <button
-            onClick={() => navigateTo('/ve-chung-toi')}
+          </Link>
+          <Link
+            href={toNextPath('/ve-chung-toi')} onClick={closeMenus}
             className="block w-full text-left px-4 py-2.5 rounded-[10px] text-[15px] font-medium text-[#253331] hover:bg-[#F2EDE5] flex items-center"
           >
             {t('nav.about')}
-          </button>
-          <button
-            onClick={() => navigateTo('/lien-he')}
+          </Link>
+          <Link
+            href={toNextPath('/lien-he')} onClick={closeMenus}
             className={`block w-full text-left px-4 py-2.5 rounded-[10px] text-[15px] font-medium transition-colors flex items-center ${
               currentRoute === '/lien-he'
                 ? 'text-[#253331] font-semibold bg-[#F2EDE5]'
@@ -499,7 +457,7 @@ export const PublicHeader: React.FC = () => {
             }`}
           >
             {t('nav.contact')}
-          </button>
+          </Link>
 
           <div className="pt-3 border-t border-[#E4DED5] space-y-2">
             <button

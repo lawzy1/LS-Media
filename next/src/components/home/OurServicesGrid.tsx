@@ -1,4 +1,7 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Link } from '../../i18n/navigation';
+import { Tr } from '../ui/Tr';
 import { media } from '../../lib/media';
 import React from 'react';
 import { ArrowRight, Play } from 'lucide-react';
@@ -51,6 +54,7 @@ const ServiceThumbnail: React.FC<{ service: ServiceCardData; className?: string 
   service,
   className = 'w-full h-full object-cover',
 }) => {
+  const { tr } = useLanguage();
   const [srcIndex, setSrcIndex] = React.useState(0);
   const safeName = service.name.replace(/[/\\?%*:|"<>]/g, '-');
   const encodedName = encodeURIComponent(service.name);
@@ -77,7 +81,7 @@ const ServiceThumbnail: React.FC<{ service: ServiceCardData; className?: string 
   return (
     <img decoding="async"
       src={candidates[srcIndex] || service.image}
-      alt={service.name}
+      alt={tr(service.name)}
       loading="lazy"
       onError={() => {
         if (srcIndex < candidates.length - 1) {
@@ -152,11 +156,11 @@ export const OurServicesGrid: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-3 border-b border-[#E4DED5] pb-6">
           <div>
             <h2 className="text-[32px] sm:text-[38px] lg:text-[44px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.15]">
-              Our services
+              <Tr>Our services</Tr>
             </h2>
           </div>
           <p className="text-base sm:text-[17px] text-[#5E6461] font-normal leading-[1.6]">
-            Visuals that bring properties to life.
+            <Tr>Visuals that bring properties to life.</Tr>
           </p>
         </div>
 
@@ -165,9 +169,9 @@ export const OurServicesGrid: React.FC = () => {
           {services.map((service) => {
             if (service.isComingSoon) {
               return (
-                <div
+                <Link
                   key={service.id}
-                  onClick={() => navigateToServiceSection(service.sectionId)}
+                  href={`/services#${service.sectionId}`}
                   className="group cursor-pointer flex flex-col bg-white rounded-[10px] border border-[#E4DED5] hover:border-[#3E6665]/40 overflow-hidden shadow-2xs hover:shadow-xs transition-all duration-300"
                 >
                   <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#F2EDE5]">
@@ -177,7 +181,7 @@ export const OurServicesGrid: React.FC = () => {
                     />
                     <div className="absolute inset-0 flex items-center justify-center bg-black/15">
                       <span className="px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-[#253331] text-[13px] font-semibold shadow-xs">
-                        Coming soon
+                        <Tr>Coming soon</Tr>
                       </span>
                     </div>
                   </div>
@@ -185,25 +189,25 @@ export const OurServicesGrid: React.FC = () => {
                   <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between">
                     <div>
                       <h3 className="text-[20px] sm:text-[21px] font-semibold text-[#253331] group-hover:text-[#3E6665] transition-colors leading-[1.25] tracking-[-0.015em] mb-1.5">
-                        {service.name}
+                        <Tr>{service.name}</Tr>
                       </h3>
                       <p className="text-[14px] text-[#5E6461] font-normal leading-[1.6]">
-                        {service.shortDesc}
+                        <Tr>{service.shortDesc}</Tr>
                       </p>
                     </div>
                     <div className="mt-5 pt-3.5 border-t border-[#E4DED5] flex items-center justify-between text-[13px] text-[#3E6665] font-semibold">
-                      <span>View in services</span>
+                      <span><Tr>View in services</Tr></span>
                       <ArrowRight className="w-4 h-4 text-[#3E6665] transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
-                </div>
+                </Link>
               );
             }
 
             return (
-              <div
+              <Link
                 key={service.id}
-                onClick={() => navigateToServiceSection(service.sectionId)}
+                href={`/services#${service.sectionId}`}
                 className="group cursor-pointer flex flex-col bg-white rounded-[10px] border border-[#E4DED5] hover:border-[#3E6665]/50 overflow-hidden transition-all duration-300 shadow-2xs hover:shadow-sm"
               >
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#F2EDE5]">
@@ -224,18 +228,18 @@ export const OurServicesGrid: React.FC = () => {
                 <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between">
                   <div>
                     <h3 className="text-[20px] sm:text-[21px] font-semibold text-[#253331] group-hover:text-[#E9653B] transition-colors leading-[1.25] tracking-[-0.015em] mb-2">
-                      {service.name}
+                      <Tr>{service.name}</Tr>
                     </h3>
                     <p className="text-[14.5px] text-[#5E6461] font-normal leading-[1.6]">
-                      {service.shortDesc}
+                      <Tr>{service.shortDesc}</Tr>
                     </p>
                   </div>
                   <div className="mt-5 pt-3.5 border-t border-[#E4DED5] flex items-center gap-1.5 text-[13.5px] font-semibold text-[#253331] group-hover:text-[#E9653B] transition-colors">
-                    <span>Explore service</span>
+                    <span><Tr>Explore service</Tr></span>
                     <ArrowRight className="w-4 h-4 text-[#3E6665] transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

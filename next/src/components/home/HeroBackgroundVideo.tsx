@@ -1,4 +1,7 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Link } from '../../i18n/navigation';
+import { Tr } from '../ui/Tr';
 import { media, mediaSrcSet } from '../../lib/media';
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
@@ -22,6 +25,7 @@ export const HeroBackgroundVideo: React.FC<HeroBackgroundVideoProps> = ({
   onGetQuote,
   onViewWork,
 }) => {
+  const { tr } = useLanguage();
   const [candidateIdx, setCandidateIdx] = useState(0);
   const [currentCover, setCurrentCover] = useState(COVER_PHOTO_CANDIDATES[0]);
 
@@ -60,7 +64,7 @@ export const HeroBackgroundVideo: React.FC<HeroBackgroundVideoProps> = ({
             sizes="100vw"
             fetchPriority="high"
             decoding="async"
-            alt="LS Media real estate presentation and architectural visual studio"
+            alt={tr("LS Media real estate presentation and architectural visual studio")}
             referrerPolicy="no-referrer"
             onError={handleImageError}
             className="absolute inset-0 w-full h-full object-cover"
@@ -93,22 +97,22 @@ export const HeroBackgroundVideo: React.FC<HeroBackgroundVideoProps> = ({
       <div className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 py-12 sm:py-16 md:py-20 lg:py-24 min-h-[520px] sm:min-h-[580px] lg:h-[80vh] lg:min-h-[580px] lg:max-h-[850px] flex flex-col justify-center">
         <div className="max-w-2xl text-left">
           <h1 className="text-[32px] sm:text-[40px] md:text-[48px] lg:text-[58px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.14] font-['Josefin_Sans',sans-serif]">
-            Your Visual Partner in<br className="hidden sm:inline" /> Property Marketing
+            <Tr>Your Visual Partner in</Tr><br className="hidden sm:inline" /> <Tr>Property Marketing</Tr>
           </h1>
 
           {/* Three benefit lines with dark, high-contrast text and checkmarks */}
           <ul className="mt-6 sm:mt-7 space-y-2.5 sm:space-y-3 text-[16px] sm:text-[17px] text-[#253331] font-normal leading-[1.6]">
             <li className="flex items-start gap-2.5">
               <Check className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#3E6665] shrink-0 mt-1 stroke-[2]" />
-              <span className="leading-snug">Delivery of 3D renderings within 3 working days</span>
+              <span className="leading-snug"><Tr>Delivery of 3D renderings within 3 working days</Tr></span>
             </li>
             <li className="flex items-start gap-2.5">
               <Check className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#3E6665] shrink-0 mt-1 stroke-[2]" />
-              <span className="leading-snug">Photo &amp; video editing within 24 hours</span>
+              <span className="leading-snug"><Tr>Photo &amp; video editing within 24 hours</Tr></span>
             </li>
             <li className="flex items-start gap-2.5">
               <Check className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#3E6665] shrink-0 mt-1 stroke-[2]" />
-              <span className="leading-snug">Fast &amp; hassle-free</span>
+              <span className="leading-snug"><Tr>Fast &amp; hassle-free</Tr></span>
             </li>
           </ul>
 
@@ -119,15 +123,14 @@ export const HeroBackgroundVideo: React.FC<HeroBackgroundVideoProps> = ({
               onClick={onGetQuote}
               className="inline-flex items-center justify-center px-6 py-3.5 bg-[#E9653B] hover:bg-[#D4542B] text-white text-[15px] font-semibold rounded-[8px] transition-all cursor-pointer min-h-[46px] shadow-xs"
             >
-              Get a quote
+              <Tr>Get a quote</Tr>
             </button>
-            <button
-              type="button"
-              onClick={onViewWork}
+            <Link
+              href="/projects"
               className="inline-flex items-center justify-center px-6 py-3.5 bg-[#FAF8F4] hover:bg-white text-[#253331] text-[15px] font-semibold rounded-[8px] border border-[#253331]/25 hover:border-[#253331]/60 shadow-2xs transition-all cursor-pointer min-h-[46px]"
             >
-              Our Portfolio
-            </button>
+              <Tr>Our Portfolio</Tr>
+            </Link>
           </div>
         </div>
       </div>

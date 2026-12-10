@@ -56,6 +56,23 @@ for (const l of locales) {
 }
 check('AC-2', 'sitemap.xml does not list /order', !sitemap.includes('/order'));
 
+// --- Localised content and crawlable navigation (home page) ---
+{
+  const h1 = (html) => (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]?.replace(/<[^>]+>/g, '').trim();
+  const en = (await get('/en')).html;
+  for (const l of ['nl', 'es']) {
+    const html = (await get(`/${l}`)).html;
+    check('AC-1', `/${l} home heading is translated (differs from English)`, Boolean(h1(html)) && h1(html) !== h1(en));
+    check('AC-1', `/${l} home no longer contains the English hero text`, !html.includes('Real estate media that makes listings stand out'));
+  }
+  for (const l of locales) {
+    const html = (await get(`/${l}`)).html;
+    const links = new Set([...html.matchAll(/<a [^>]*href="(\/(?:en|nl|es)(?:\/[^"#]*)?)"/g)].map((m) => m[1]));
+    const need = ['/services', '/projects', '/pricing', '/contact'].map((p) => `/${l}${p}`);
+    check('AC-2', `/${l} home links to services, projects, pricing and contact with real <a href>`, need.every((n) => links.has(n)));
+  }
+}
+
 // --- AC-5: three.js only ships with the virtual tour ---
 const srcFiles = (d) => readdirSync(d).flatMap((f) => (statSync(`${d}/${f}`).isDirectory() ? srcFiles(`${d}/${f}`) : [`${d}/${f}`]));
 const srcRoot = new URL('../src', import.meta.url).pathname;
