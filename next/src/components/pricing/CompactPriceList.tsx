@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
 import React from 'react';
 import { ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react';
 import {
@@ -46,6 +48,7 @@ const PHOTO_VIDEO_SERVICES = [
 ];
 
 export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote }) => {
+  const { tr } = useLanguage();
   const masterplanPackage = PRICING_VIDEO_PACKAGES.find((pkg) => pkg.isFeaturedMasterplan);
   const standardVideoPackages = PRICING_VIDEO_PACKAGES.filter((pkg) => !pkg.isFeaturedMasterplan);
 
@@ -59,10 +62,10 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
         <div className="rounded-[10px] bg-white border border-[#E4DED5] p-5 sm:p-6 shadow-2xs">
           <div className="space-y-1.5">
             <h2 className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
-              Interior
+              <Tr>Interior</Tr>
             </h2>
             <p className="text-[14px] sm:text-[15px] text-[#5E6461] leading-relaxed max-w-2xl font-normal">
-              High-resolution interior renders, custom styling and 3D floor plans based on your plans or photos.
+              <Tr>High-resolution interior renders, custom styling and 3D floor plans based on your plans or photos.</Tr>
             </p>
           </div>
         </div>
@@ -74,24 +77,24 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E4DED5] bg-[#FAF8F4]/80 text-[13px] font-bold text-[#3E6665]">
-                  <th className="py-3.5 px-6 w-2/5">Product</th>
-                  <th className="py-3.5 px-6">Description</th>
-                  <th className="py-3.5 px-6 text-right whitespace-nowrap w-56">Price</th>
+                  <th className="py-3.5 px-6 w-2/5"><Tr>Product</Tr></th>
+                  <th className="py-3.5 px-6"><Tr>Description</Tr></th>
+                  <th className="py-3.5 px-6 text-right whitespace-nowrap w-56"><Tr>Price</Tr></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4DED5] text-[14px]">
                 {INTERIOR_PRODUCTS.map((item) => (
                   <tr key={item.name} className="hover:bg-[#FAF8F4] transition-colors">
                     <td className="py-4 px-6 font-semibold text-[15px] sm:text-[16px] text-[#253331]">
-                      {item.name}
+                      <Tr>{item.name}</Tr>
                     </td>
                     <td className="py-4 px-6 text-[14px] text-[#5E6461] leading-relaxed">
-                      {item.description}
+                      <Tr>{item.description}</Tr>
                     </td>
                     <td className="py-4 px-6 text-right font-semibold text-[16px] sm:text-[17px] text-[#253331] whitespace-nowrap font-sans">
-                      {item.price}{' '}
+                      <Tr>{item.price}</Tr>{' '}
                       {item.unit && (
-                        <span className="text-[13px] font-normal text-[#5E6461]">{item.unit}</span>
+                        <span className="text-[13px] font-normal text-[#5E6461]"><Tr>{item.unit}</Tr></span>
                       )}
                     </td>
                   </tr>
@@ -105,15 +108,15 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
             {INTERIOR_PRODUCTS.map((item) => (
               <div key={item.name} className="p-4 space-y-1.5">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h4 className="font-semibold text-[15px] text-[#253331]">{item.name}</h4>
+                  <h4 className="font-semibold text-[15px] text-[#253331]"><Tr>{item.name}</Tr></h4>
                   <span className="font-semibold text-[16px] text-[#253331] shrink-0 font-sans">
-                    {item.price}{' '}
+                    <Tr>{item.price}</Tr>{' '}
                     {item.unit && (
-                      <span className="text-xs font-normal text-[#5E6461]">{item.unit}</span>
+                      <span className="text-xs font-normal text-[#5E6461]"><Tr>{item.unit}</Tr></span>
                     )}
                   </span>
                 </div>
-                <p className="text-[13.5px] text-[#5E6461] leading-relaxed">{item.description}</p>
+                <p className="text-[13.5px] text-[#5E6461] leading-relaxed"><Tr>{item.description}</Tr></p>
               </div>
             ))}
           </div>
@@ -121,11 +124,11 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
           {/* Footnotes: Furnished 3D Floor Plan & Volume Discounts */}
           <div className="px-5 sm:px-6 py-4 bg-[#FAF8F4] border-t border-[#E4DED5] text-[13px] text-[#5E6461] leading-relaxed space-y-2">
             <div>
-              <strong className="font-semibold text-[#253331]">Furnished 3D Floor Plan:</strong> Price covers a standard apartment under 120 m², with 1–3 bedrooms and up to 2 bathrooms. Interior renders can be ordered from the same model for a matching look.
+              <strong className="font-semibold text-[#253331]"><Tr>Furnished 3D Floor Plan:</Tr></strong> <Tr>Price covers a standard apartment under 120 m², with 1–3 bedrooms and up to 2 bathrooms. Interior renders can be ordered from the same model for a matching look.</Tr>
             </div>
             <div className="pt-2 border-t border-[#E4DED5]/70 text-[12.5px] text-[#253331]">
-              <span className="font-semibold text-[#D96D47] mr-1.5">*: Volume Discounts:</span>
-              <span className="text-[#5E6461]">Up to 10% volume discount for monthly orders starting from 6 renders.</span>
+              <span className="font-semibold text-[#D96D47] mr-1.5"><Tr>*: Volume Discounts:</Tr></span>
+              <span className="text-[#5E6461]"><Tr>Up to 10% volume discount for monthly orders starting from 6 renders.</Tr></span>
             </div>
           </div>
         </div>
@@ -134,10 +137,10 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
         <div className="pt-2 no-print">
           <div className="flex items-center justify-between mb-3 px-1">
             <span className="text-[12.5px] font-semibold text-[#3E6665] uppercase tracking-wider">
-              Interior Visual References &amp; Deliverables
+              <Tr>Interior Visual References &amp; Deliverables</Tr>
             </span>
             <span className="text-[12px] text-[#7D8280]">
-              Sample styles and rendering outputs
+              <Tr>Sample styles and rendering outputs</Tr>
             </span>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -148,13 +151,13 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
               >
                 <img decoding="async"
                   src={item.imageUrl}
-                  alt={item.alt}
+                  alt={tr(item.alt as string)}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
                 <span className="absolute bottom-2.5 left-3 text-[13px] font-medium text-white tracking-normal drop-shadow-xs">
-                  {item.label}
+                  <Tr>{item.label}</Tr>
                 </span>
               </div>
             ))}
@@ -170,10 +173,10 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
         <div className="rounded-[10px] bg-white border border-[#E4DED5] p-5 sm:p-6 shadow-2xs">
           <div className="space-y-1.5">
             <h2 className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
-              Exterior
+              <Tr>Exterior</Tr>
             </h2>
             <p className="text-[14px] sm:text-[15px] text-[#5E6461] leading-relaxed max-w-2xl font-normal">
-              Exterior views of houses, villas, apartment blocks, offices, commercial buildings and outdoor spaces.
+              <Tr>Exterior views of houses, villas, apartment blocks, offices, commercial buildings and outdoor spaces.</Tr>
             </p>
           </div>
         </div>
@@ -185,34 +188,34 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E4DED5] bg-[#FAF8F4]/80 text-[13px] font-bold text-[#3E6665]">
-                  <th className="py-3.5 px-6 w-2/5">Product</th>
-                  <th className="py-3.5 px-6">Description</th>
-                  <th className="py-3.5 px-6 text-right whitespace-nowrap w-56">Price</th>
+                  <th className="py-3.5 px-6 w-2/5"><Tr>Product</Tr></th>
+                  <th className="py-3.5 px-6"><Tr>Description</Tr></th>
+                  <th className="py-3.5 px-6 text-right whitespace-nowrap w-56"><Tr>Price</Tr></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4DED5] text-[14px]">
                 {EXTERIOR_PRODUCTS.map((item) => (
                   <tr key={item.name} className="hover:bg-[#FAF8F4] transition-colors">
                     <td className="py-4 px-6 font-semibold text-[15px] sm:text-[16px] text-[#253331]">
-                      <div>{item.name}</div>
+                      <div><Tr>{item.name}</Tr></div>
                       {item.note && (
                         <div className="mt-1 text-[12px] font-normal text-[#D96D47]">
-                          * {item.note}
+                          * <Tr>{item.note}</Tr>
                         </div>
                       )}
                     </td>
                     <td className="py-4 px-6 text-[14px] text-[#5E6461] leading-relaxed">
-                      <div>{item.description}</div>
+                      <div><Tr>{item.description}</Tr></div>
                       {item.note && (
                         <div className="mt-1 inline-block text-[12px] font-medium text-[#D96D47] bg-[#D96D47]/10 px-2 py-0.5 rounded-[4px]">
-                          Note: {item.note}
+                          <Tr>Note:</Tr> <Tr>{item.note}</Tr>
                         </div>
                       )}
                     </td>
                     <td className="py-4 px-6 text-right font-semibold text-[16px] sm:text-[17px] text-[#253331] whitespace-nowrap font-sans">
-                      {item.price}{' '}
+                      <Tr>{item.price}</Tr>{' '}
                       {item.unit && (
-                        <span className="text-[13px] font-normal text-[#5E6461]">{item.unit}</span>
+                        <span className="text-[13px] font-normal text-[#5E6461]"><Tr>{item.unit}</Tr></span>
                       )}
                     </td>
                   </tr>
@@ -226,18 +229,18 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
             {EXTERIOR_PRODUCTS.map((item) => (
               <div key={item.name} className="p-4 space-y-1.5">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h4 className="font-semibold text-[15px] text-[#253331]">{item.name}</h4>
+                  <h4 className="font-semibold text-[15px] text-[#253331]"><Tr>{item.name}</Tr></h4>
                   <span className="font-semibold text-[16px] text-[#253331] shrink-0 font-sans">
-                    {item.price}{' '}
+                    <Tr>{item.price}</Tr>{' '}
                     {item.unit && (
-                      <span className="text-xs font-normal text-[#5E6461]">{item.unit}</span>
+                      <span className="text-xs font-normal text-[#5E6461]"><Tr>{item.unit}</Tr></span>
                     )}
                   </span>
                 </div>
-                <p className="text-[13.5px] text-[#5E6461] leading-relaxed">{item.description}</p>
+                <p className="text-[13.5px] text-[#5E6461] leading-relaxed"><Tr>{item.description}</Tr></p>
                 {item.note && (
                   <div className="text-[12px] font-medium text-[#D96D47] bg-[#D96D47]/10 px-2 py-0.5 rounded-[4px]">
-                    Note: {item.note}
+                    <Tr>Note:</Tr> <Tr>{item.note}</Tr>
                   </div>
                 )}
               </div>
@@ -247,14 +250,14 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
           {/* Footnotes: Bird’s-eye Render, Apartment Note & Volume Discounts */}
           <div className="px-5 sm:px-6 py-4 bg-[#FAF8F4] border-t border-[#E4DED5] text-[13px] text-[#5E6461] leading-relaxed space-y-2">
             <div>
-              <strong className="font-semibold text-[#253331]">Bird’s-eye Render:</strong> A view from above showing the building, site layout and surrounding area. Quoted per project depending on site scale, landscaping and project complexity.
+              <strong className="font-semibold text-[#253331]"><Tr>Bird’s-eye Render:</Tr></strong> <Tr>A view from above showing the building, site layout and surrounding area. Quoted per project depending on site scale, landscaping and project complexity.</Tr>
             </div>
             <div>
-              <strong className="font-semibold text-[#253331]">Apartment &amp; Commercial Buildings:</strong> Price applies to orders of 4 or more visuals of the same building.
+              <strong className="font-semibold text-[#253331]"><Tr>Apartment &amp; Commercial Buildings:</Tr></strong> <Tr>Price applies to orders of 4 or more visuals of the same building.</Tr>
             </div>
             <div className="pt-2 border-t border-[#E4DED5]/70 text-[12.5px] text-[#253331]">
-              <span className="font-semibold text-[#D96D47] mr-1.5">*: Volume Discounts:</span>
-              <span className="text-[#5E6461]">Up to 10% volume discount for monthly orders starting from 6 renders.</span>
+              <span className="font-semibold text-[#D96D47] mr-1.5"><Tr>*: Volume Discounts:</Tr></span>
+              <span className="text-[#5E6461]"><Tr>Up to 10% volume discount for monthly orders starting from 6 renders.</Tr></span>
             </div>
           </div>
         </div>
@@ -263,10 +266,10 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
         <div className="pt-2 no-print">
           <div className="flex items-center justify-between mb-3 px-1">
             <span className="text-[12.5px] font-semibold text-[#3E6665] uppercase tracking-wider">
-              Exterior Visual References &amp; Deliverables
+              <Tr>Exterior Visual References &amp; Deliverables</Tr>
             </span>
             <span className="text-[12px] text-[#7D8280]">
-              Sample architectural outputs &amp; site contexts
+              <Tr>Sample architectural outputs &amp; site contexts</Tr>
             </span>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -277,13 +280,13 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
               >
                 <img decoding="async"
                   src={item.imageUrl}
-                  alt={item.alt}
+                  alt={tr(item.alt as string)}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
                 <span className="absolute bottom-2.5 left-3 text-[13px] font-medium text-white tracking-normal drop-shadow-xs">
-                  {item.label}
+                  <Tr>{item.label}</Tr>
                 </span>
               </div>
             ))}
@@ -292,7 +295,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
 
         {/* Pricing Terms Note */}
         <p className="text-[13px] text-[#5E6461] px-1 font-medium leading-relaxed">
-          Prices are for individual orders. Discounts are available for larger orders and regular clients.
+          <Tr>Prices are for individual orders. Discounts are available for larger orders and regular clients.</Tr>
         </p>
 
         {/* Add-on / AI Motion Clip */}
@@ -301,11 +304,11 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-[#E9653B]" />
               <h3 className="font-['Josefin_Sans',sans-serif] text-[17px] font-bold text-[#253331] tracking-[-0.01em]">
-                Add-on
+                <Tr>Add-on</Tr>
               </h3>
             </div>
             <span className="text-[12px] font-sans text-[#3E6665] font-semibold bg-white px-2.5 py-0.5 rounded-[4px] border border-[#E4DED5]">
-              Optional
+              <Tr>Optional</Tr>
             </span>
           </div>
 
@@ -313,22 +316,22 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E4DED5] bg-[#FAF8F4]/60 text-[13px] font-bold text-[#3E6665]">
-                  <th className="py-3 px-6 w-1/3">Add-on</th>
-                  <th className="py-3 px-6">What’s included</th>
-                  <th className="py-3 px-6 text-right whitespace-nowrap w-44">Price</th>
-                  <th className="py-3 px-6 text-right whitespace-nowrap w-40">Sample</th>
+                  <th className="py-3 px-6 w-1/3"><Tr>Add-on</Tr></th>
+                  <th className="py-3 px-6"><Tr>What’s included</Tr></th>
+                  <th className="py-3 px-6 text-right whitespace-nowrap w-44"><Tr>Price</Tr></th>
+                  <th className="py-3 px-6 text-right whitespace-nowrap w-40"><Tr>Sample</Tr></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4DED5] text-[14px]">
                 <tr className="hover:bg-[#FAF8F4] transition-colors">
                   <td className="py-4 px-6 font-semibold text-[15px] sm:text-[16px] text-[#253331] whitespace-nowrap">
-                    AI Motion Clip
+                    <Tr>AI Motion Clip</Tr>
                   </td>
                   <td className="py-4 px-6 text-[14px] text-[#5E6461]">
-                    Add movement to an existing image with a short AI-generated clip.
+                    <Tr>Add movement to an existing image with a short AI-generated clip.</Tr>
                   </td>
                   <td className="py-4 px-6 text-right font-semibold text-[17px] text-[#253331] whitespace-nowrap font-sans">
-                    €10 <span className="text-[13px] font-normal text-[#5E6461]">/ clip</span>
+                    €10 <span className="text-[13px] font-normal text-[#5E6461]"><Tr>/ clip</Tr></span>
                   </td>
                   <td className="py-4 px-6 text-right whitespace-nowrap">
                     <a
@@ -336,9 +339,9 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[6px] text-[13px] font-semibold text-[#D96D47] hover:text-white bg-white hover:bg-[#D96D47] border border-[#D96D47]/40 hover:border-[#D96D47] transition-all cursor-pointer shadow-2xs"
-                      title="View YouTube sample clip"
+                      title={tr("View YouTube sample clip")}
                     >
-                      <span>Watch sample</span>
+                      <span><Tr>Watch sample</Tr></span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </a>
                   </td>
@@ -349,12 +352,12 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
 
           <div className="md:hidden p-4 space-y-2">
             <div className="flex items-baseline justify-between gap-2">
-              <h4 className="font-semibold text-[15px] text-[#253331]">AI Motion Clip</h4>
+              <h4 className="font-semibold text-[15px] text-[#253331]"><Tr>AI Motion Clip</Tr></h4>
               <span className="font-semibold text-[16px] text-[#253331] shrink-0 font-sans">
-                €10 <span className="text-xs font-normal text-[#5E6461]">/ clip</span>
+                €10 <span className="text-xs font-normal text-[#5E6461]"><Tr>/ clip</Tr></span>
               </span>
             </div>
-            <p className="text-[13.5px] text-[#5E6461]">Add movement to an existing image with a short AI-generated clip.</p>
+            <p className="text-[13.5px] text-[#5E6461]"><Tr>Add movement to an existing image with a short AI-generated clip.</Tr></p>
             <div className="pt-2 flex justify-end">
               <a
                 href="https://www.youtube.com"
@@ -362,14 +365,14 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[6px] text-[13px] font-semibold text-[#D96D47] hover:text-white bg-white hover:bg-[#D96D47] border border-[#D96D47]/40 hover:border-[#D96D47] transition-all cursor-pointer"
               >
-                <span>Watch sample</span>
+                <span><Tr>Watch sample</Tr></span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
 
           <div className="px-5 sm:px-6 py-2.5 bg-[#FAF8F4] border-t border-[#E4DED5] text-[12.5px] text-[#5E6461]">
-            Clip length and suitability are confirmed before production.
+            <Tr>Clip length and suitability are confirmed before production.</Tr>
           </div>
         </div>
       </section>
@@ -382,10 +385,10 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
         <div className="rounded-[10px] bg-white border border-[#E4DED5] p-5 sm:p-6 shadow-2xs">
           <div className="space-y-1.5">
             <h2 className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
-              Architectural Animation Video
+              <Tr>Architectural Animation Video</Tr>
             </h2>
             <p className="text-[14px] sm:text-[15px] text-[#5E6461] leading-relaxed max-w-2xl font-normal">
-              Cinematic 3D animation tours, AI promotional video reels, and masterplan development visualisations.
+              <Tr>Cinematic 3D animation tours, AI promotional video reels, and masterplan development visualisations.</Tr>
             </p>
           </div>
         </div>
@@ -400,21 +403,21 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
               <div className="space-y-4">
                 <div>
                   <span className="text-[12px] font-sans font-semibold uppercase tracking-wider text-[#3E6665] block mb-1.5">
-                    {pkg.categoryTag}
+                    <Tr>{pkg.categoryTag}</Tr>
                   </span>
                   <h3 className="font-['Josefin_Sans',sans-serif] text-[21px] sm:text-[23px] font-bold text-[#253331] leading-tight">
-                    {pkg.title}
+                    <Tr>{pkg.title}</Tr>
                   </h3>
                   <p className="text-[13.5px] text-[#5E6461] mt-2 leading-relaxed">
-                    {pkg.description}
+                    <Tr>{pkg.description}</Tr>
                   </p>
                 </div>
 
                 <div className="pt-2 border-t border-[#E4DED5] flex items-baseline justify-between">
-                  <span className="text-[13px] text-[#5E6461] font-medium">Pricing</span>
+                  <span className="text-[13px] text-[#5E6461] font-medium"><Tr>Pricing</Tr></span>
                   <span className="font-sans font-bold text-[20px] sm:text-[22px] text-[#253331]">
-                    {pkg.priceDisplay}{' '}
-                    <span className="text-[13px] font-normal text-[#5E6461]">{pkg.priceUnit}</span>
+                    <Tr>{pkg.priceDisplay}</Tr>{' '}
+                    <span className="text-[13px] font-normal text-[#5E6461]"><Tr>{pkg.priceUnit}</Tr></span>
                   </span>
                 </div>
 
@@ -422,14 +425,14 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
                   {pkg.features.map((feat, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[#3E6665] shrink-0 mt-0.5" />
-                      <span className="leading-snug">{feat}</span>
+                      <span className="leading-snug"><Tr>{feat}</Tr></span>
                     </li>
                   ))}
                 </ul>
 
                 {pkg.note && (
                   <p className="text-[12px] text-[#7D8280] italic leading-relaxed pt-1">
-                    {pkg.note}
+                    <Tr>{pkg.note}</Tr>
                   </p>
                 )}
               </div>
@@ -441,7 +444,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] bg-white hover:bg-[#F2EDE5] text-[#253331] text-[14px] font-semibold border border-[#E4DED5] hover:border-[#3E6665] transition-all cursor-pointer"
                 >
-                  <span>Click to see</span>
+                  <span><Tr>Click to see</Tr></span>
                   <ExternalLink className="w-4 h-4 text-[#3E6665]" />
                 </a>
               </div>
@@ -457,34 +460,34 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
               <div className="lg:col-span-5 space-y-4">
                 <div>
                   <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#3E6665]/10 text-[#3E6665] text-[11.5px] font-bold tracking-wider uppercase mb-2 font-sans">
-                    {masterplanPackage.categoryTag}
+                    <Tr>{masterplanPackage.categoryTag}</Tr>
                   </div>
                   <h3 className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[28px] font-bold text-[#253331] leading-tight">
-                    {masterplanPackage.title}
+                    <Tr>{masterplanPackage.title}</Tr>
                   </h3>
                 </div>
 
                 <p className="text-[14px] text-[#5E6461] leading-relaxed">
-                  {masterplanPackage.description}
+                  <Tr>{masterplanPackage.description}</Tr>
                 </p>
 
                 {masterplanPackage.subDescription && (
                   <div className="p-3.5 rounded-[8px] bg-white border border-[#E4DED5] text-[13px] text-[#3E6665] leading-relaxed">
-                    {masterplanPackage.subDescription}
+                    <Tr>{masterplanPackage.subDescription}</Tr>
                   </div>
                 )}
 
                 <div className="pt-3 border-t border-[#E4DED5] space-y-1">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[13px] text-[#5E6461] font-medium">Starting from</span>
+                    <span className="text-[13px] text-[#5E6461] font-medium"><Tr>Starting from</Tr></span>
                     <span className="font-sans font-bold text-[24px] text-[#253331]">
-                      {masterplanPackage.priceDisplay}{' '}
-                      <span className="text-[13px] font-normal text-[#5E6461]">{masterplanPackage.priceUnit}</span>
+                      <Tr>{masterplanPackage.priceDisplay}</Tr>{' '}
+                      <span className="text-[13px] font-normal text-[#5E6461]"><Tr>{masterplanPackage.priceUnit}</Tr></span>
                     </span>
                   </div>
                   {masterplanPackage.indicativeBudget && (
                     <p className="text-[12.5px] text-[#D96D47] font-semibold text-right">
-                      {masterplanPackage.indicativeBudget}
+                      <Tr>{masterplanPackage.indicativeBudget}</Tr>
                     </p>
                   )}
                 </div>
@@ -496,7 +499,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[8px] bg-[#3E6665] hover:bg-[#2D4D4C] text-white text-[14px] font-semibold transition-all cursor-pointer shadow-2xs"
                   >
-                    <span>Click to see</span>
+                    <span><Tr>Click to see</Tr></span>
                     <ExternalLink className="w-4 h-4 text-white" />
                   </a>
                 </div>
@@ -505,7 +508,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
               {/* Right Column: What's included checklist & scope notes */}
               <div className="lg:col-span-7 bg-white rounded-[8px] border border-[#E4DED5] p-5 sm:p-6 space-y-4">
                 <h4 className="font-['Josefin_Sans',sans-serif] text-[18px] font-bold text-[#253331] tracking-[-0.01em]">
-                  {masterplanPackage.featuresHeading || "What's included:"}
+                  <Tr>{masterplanPackage.featuresHeading || "What's included:"}</Tr>
                 </h4>
 
                 <ul className="space-y-3 text-[13px] sm:text-[13.5px] text-[#5E6461]">
@@ -518,8 +521,8 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
                       <li key={idx} className="flex items-start gap-2.5">
                         <CheckCircle2 className="w-4 h-4 text-[#3E6665] shrink-0 mt-0.5" />
                         <span className="leading-relaxed">
-                          {title && <strong className="font-semibold text-[#253331]">{title} </strong>}
-                          {body}
+                          {title && <strong className="font-semibold text-[#253331]"><Tr>{title}</Tr> </strong>}
+                          <Tr>{body.trim()}</Tr>
                         </span>
                       </li>
                     );
@@ -529,7 +532,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
                 {masterplanPackage.notes && masterplanPackage.notes.length > 0 && (
                   <div className="pt-4 border-t border-[#E4DED5] space-y-1.5 text-[12px] text-[#7D8280] italic leading-relaxed">
                     {masterplanPackage.notes.map((noteText, idx) => (
-                      <p key={idx}>{noteText}</p>
+                      <p key={idx}><Tr>{noteText}</Tr></p>
                     ))}
                   </div>
                 )}
@@ -539,7 +542,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
         )}
 
         <p className="text-[13px] text-[#5E6461] px-1 leading-relaxed">
-          Ordering images and animation together? Ask for a combined quote based on shared scenes and production work.
+          <Tr>Ordering images and animation together? Ask for a combined quote based on shared scenes and production work.</Tr>
         </p>
       </section>
 
@@ -551,10 +554,10 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
         <div className="rounded-[10px] bg-white border border-[#E4DED5] p-5 sm:p-6 shadow-2xs">
           <div className="space-y-1.5">
             <h2 className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
-              Photo &amp; Video Editing
+              <Tr>Photo &amp; Video Editing</Tr>
             </h2>
             <p className="text-[14px] sm:text-[15px] text-[#5E6461] leading-relaxed max-w-2xl font-normal">
-              Photo and video editing for photographers, estate agents and property media teams.
+              <Tr>Photo and video editing for photographers, estate agents and property media teams.</Tr>
             </p>
           </div>
         </div>
@@ -566,19 +569,19 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E4DED5] bg-[#FAF8F4]/80 text-[13px] font-bold text-[#3E6665]">
-                  <th className="py-3.5 px-6 w-1/3">Service</th>
-                  <th className="py-3.5 px-6">Description</th>
-                  <th className="py-3.5 px-6 text-right whitespace-nowrap w-40">Contact</th>
+                  <th className="py-3.5 px-6 w-1/3"><Tr>Service</Tr></th>
+                  <th className="py-3.5 px-6"><Tr>Description</Tr></th>
+                  <th className="py-3.5 px-6 text-right whitespace-nowrap w-40"><Tr>Contact</Tr></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4DED5] text-[14px]">
                 {PHOTO_VIDEO_SERVICES.map((item) => (
                   <tr key={item.name} className="hover:bg-[#FAF8F4] transition-colors">
                     <td className="py-4 px-6 font-semibold text-[15px] sm:text-[16px] text-[#253331] whitespace-nowrap">
-                      {item.name}
+                      <Tr>{item.name}</Tr>
                     </td>
                     <td className="py-4 px-6 text-[14px] text-[#5E6461] leading-relaxed">
-                      {item.description}
+                      <Tr>{item.description}</Tr>
                     </td>
                     <td className="py-4 px-6 text-right whitespace-nowrap">
                       <button
@@ -586,7 +589,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
                         onClick={(e) => onOpenQuote(item.name, `Inquiry for ${item.name}`, e)}
                         className="inline-flex items-center justify-center px-4 py-1.5 rounded-[6px] text-[13.5px] font-semibold text-[#3E6665] hover:text-white bg-white hover:bg-[#3E6665] border border-[#E4DED5] hover:border-[#3E6665] transition-all cursor-pointer"
                       >
-                        Contact
+                        <Tr>Contact</Tr>
                       </button>
                     </td>
                   </tr>
@@ -600,16 +603,16 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
             {PHOTO_VIDEO_SERVICES.map((item) => (
               <div key={item.name} className="p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="font-semibold text-[15px] text-[#253331]">{item.name}</h4>
+                  <h4 className="font-semibold text-[15px] text-[#253331]"><Tr>{item.name}</Tr></h4>
                   <button
                     type="button"
                     onClick={(e) => onOpenQuote(item.name, `Inquiry for ${item.name}`, e)}
                     className="px-3.5 py-1 rounded-[6px] text-[13px] font-semibold text-[#3E6665] hover:text-white bg-white hover:bg-[#3E6665] border border-[#E4DED5] transition-all cursor-pointer shrink-0"
                   >
-                    Contact
+                    <Tr>Contact</Tr>
                   </button>
                 </div>
-                <p className="text-[13.5px] text-[#5E6461] leading-relaxed">{item.description}</p>
+                <p className="text-[13.5px] text-[#5E6461] leading-relaxed"><Tr>{item.description}</Tr></p>
               </div>
             ))}
           </div>
@@ -617,7 +620,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
           {/* Footer Note */}
           <div className="px-5 sm:px-6 py-3.5 bg-[#FAF8F4] border-t border-[#E4DED5]">
             <p className="text-[13px] text-[#5E6461]">
-              One-off projects and recurring orders are welcome. Share a sample and your expected volume for a tailored quote.
+              <Tr>One-off projects and recurring orders are welcome. Share a sample and your expected volume for a tailored quote.</Tr>
             </p>
           </div>
         </div>

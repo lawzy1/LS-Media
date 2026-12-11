@@ -1,4 +1,7 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Trf } from '../ui/Trf';
+import { Tr } from '../ui/Tr';
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Send, CheckCircle2, ArrowLeft, Building2, Mail, User, Phone, Layers, AlertCircle } from 'lucide-react';
 import { useMockStore } from '../../data/mockStore';
@@ -57,6 +60,7 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
   initialNotes,
   triggerElement,
 }) => {
+  const { tr } = useLanguage();
   const effectiveServiceName = serviceName || preselectedService;
   const effectiveInitialNote = initialNote || initialNotes;
   const { addNewInquiry } = useMockStore();
@@ -209,7 +213,7 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
 
     if (isEmailConfigured === false) {
       setSubmitWarning(
-        'Dịch vụ email hiện chưa được cấu hình trên máy chủ. Yêu cầu báo giá của bạn CHƯA được gửi đi thật sự. Vui lòng liên hệ trực tiếp qua số điện thoại/WhatsApp hoặc thiết lập thông số email máy chủ.'
+        'Email sending is currently unavailable. Your quote request has NOT been sent. Please contact us directly by email or WhatsApp.'
       );
       return;
     }
@@ -266,13 +270,13 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
             className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#3E6665] hover:text-[#193332] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to pricing</span>
+            <span><Tr>Back to pricing</Tr></span>
           </button>
 
           <button
             type="button"
             onClick={handleCloseModal}
-            aria-label="Close dialog"
+            aria-label={tr("Close dialog")}
             className="w-8 h-8 rounded-full flex items-center justify-center text-[#4B6362] hover:text-[#193332] hover:bg-[#F4F7F7] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -287,11 +291,14 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                 <CheckCircle2 className="w-8 h-8 stroke-current" />
               </div>
               <h3 id="pricing-quote-modal-title" className="font-['Josefin_Sans',sans-serif] text-2xl font-bold text-[#193332]">
-                Quote Request Received
+                <Tr>Quote Request Received</Tr>
               </h3>
               <p className="text-[14.5px] text-[#4B6362] max-w-md mx-auto leading-relaxed">
-                Thank you, <span className="font-semibold text-[#193332]">{fullName}</span>. We have received your request for{' '}
-                <span className="font-semibold text-[#3E6665]">{service}</span>. Our production team will review your project requirements and get back to you within 2–4 hours.
+                <Trf
+                  template="Thank you, {name}. We have received your request for {service}. Our production team will review your project requirements and get back to you within 2–4 hours."
+                  vars={{ name: fullName, service }}
+                  holeClassName={{ name: 'font-semibold text-[#193332]', service: 'font-semibold text-[#3E6665]' }}
+                />
               </p>
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button
@@ -299,7 +306,7 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                   onClick={handleCloseModal}
                   className="w-full sm:w-auto px-6 py-2.5 rounded-[8px] bg-[#3E6665] hover:bg-[#2F4D4B] text-white text-[14px] font-semibold transition-colors cursor-pointer"
                 >
-                  Back to pricing
+                  <Tr>Back to pricing</Tr>
                 </button>
               </div>
             </div>
@@ -309,13 +316,13 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
               <div className="space-y-1.5 mb-6">
                 <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[#3E6665]">
                   <Layers className="w-3.5 h-3.5" />
-                  <span>LS MEDIA QUOTE REQUEST</span>
+                  <span><Tr>LS MEDIA QUOTE REQUEST</Tr></span>
                 </div>
                 <h2 id="pricing-quote-modal-title" className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[26px] font-bold text-[#193332] leading-tight">
-                  Request a Project Quote
+                  <Tr>Request a Project Quote</Tr>
                 </h2>
                 <p className="text-[14px] text-[#4B6362] leading-relaxed">
-                  Fill in your details below. Your draft will be safely saved if you close and return.
+                  <Tr>Fill in your details below. Your draft will be safely saved if you close and return.</Tr>
                 </p>
               </div>
 
@@ -325,9 +332,9 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                   <div className="p-3 rounded-[8px] bg-amber-50/90 border border-amber-200 text-[12.5px] text-amber-900 flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-semibold text-[13px]">Dịch vụ email: Chưa cấu hình (Tùy chọn)</span>
+                      <span className="font-semibold text-[13px]"><Tr>Email service: not available</Tr></span>
                       <p className="text-[12px] text-amber-800 mt-0.5 leading-relaxed">
-                        Chế độ xem trước hiện tắt tính năng gửi email thật. Yêu cầu báo giá chưa được gửi đi cho đến khi cấu hình email được bổ sung trên máy chủ.
+                        <Tr>Sending email is currently unavailable, so your quote request cannot be delivered yet. Please contact us directly by email or WhatsApp.</Tr>
                       </p>
                     </div>
                   </div>
@@ -336,7 +343,7 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                 {/* Service Selection */}
                 <div>
                   <label htmlFor="quote-service-select" className="block text-[13px] font-semibold text-[#193332] mb-1.5">
-                    Selected service / package
+                    <Tr>Selected service / package</Tr>
                   </label>
                   <div className="relative">
                     <select
@@ -347,7 +354,7 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                     >
                       {ALL_PRICING_SERVICES.map((s) => (
                         <option key={s} value={s}>
-                          {s}
+                          <Tr>{s}</Tr>
                         </option>
                       ))}
                     </select>
@@ -358,7 +365,7 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="quote-fullname" className="block text-[13px] font-semibold text-[#193332] mb-1.5">
-                      Full name <span className="text-[#E9653B]">*</span>
+                      <Tr>Full name</Tr> <span className="text-[#E9653B]">*</span>
                     </label>
                     <div className="relative">
                       <User className="w-4 h-4 text-[#8C9E9D] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -366,7 +373,7 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                         ref={firstInputRef}
                         id="quote-fullname"
                         type="text"
-                        placeholder="e.g. Marc Jacobs"
+                        placeholder={tr("e.g. Marc Jacobs")}
                         value={fullName}
                         onChange={(e) => {
                           setFullName(e.target.value);
@@ -377,19 +384,19 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                         } bg-white text-[#193332] focus:outline-none focus:border-[#3E6665] focus:ring-1 focus:ring-[#3E6665] transition-all`}
                       />
                     </div>
-                    {errors.fullName && <p className="text-[12px] text-red-600 mt-1">{errors.fullName}</p>}
+                    {errors.fullName && <p className="text-[12px] text-red-600 mt-1"><Tr>{errors.fullName}</Tr></p>}
                   </div>
 
                   <div>
                     <label htmlFor="quote-email" className="block text-[13px] font-semibold text-[#193332] mb-1.5">
-                      Work email <span className="text-[#E9653B]">*</span>
+                      <Tr>Work email</Tr> <span className="text-[#E9653B]">*</span>
                     </label>
                     <div className="relative">
                       <Mail className="w-4 h-4 text-[#8C9E9D] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="quote-email"
                         type="email"
-                        placeholder="marc@agency.com"
+                        placeholder={tr("marc@agency.com")}
                         value={email}
                         onChange={(e) => {
                           setEmail(e.target.value);
@@ -400,7 +407,7 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                         } bg-white text-[#193332] focus:outline-none focus:border-[#3E6665] focus:ring-1 focus:ring-[#3E6665] transition-all`}
                       />
                     </div>
-                    {errors.email && <p className="text-[12px] text-red-600 mt-1">{errors.email}</p>}
+                    {errors.email && <p className="text-[12px] text-red-600 mt-1"><Tr>{errors.email}</Tr></p>}
                   </div>
                 </div>
 
@@ -408,14 +415,14 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="quote-company" className="block text-[13px] font-semibold text-[#193332] mb-1.5">
-                      Company / Agency
+                      <Tr>Company / Agency</Tr>
                     </label>
                     <div className="relative">
                       <Building2 className="w-4 h-4 text-[#8C9E9D] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="quote-company"
                         type="text"
-                        placeholder="e.g. Engel & Völkers"
+                        placeholder={tr("e.g. Engel & Völkers")}
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         className="w-full pl-9 pr-3.5 py-2.5 text-[14px] rounded-[8px] border border-[#CCDCDC] bg-white text-[#193332] focus:outline-none focus:border-[#3E6665] focus:ring-1 focus:ring-[#3E6665] transition-all"
@@ -425,14 +432,14 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
 
                   <div>
                     <label htmlFor="quote-phone" className="block text-[13px] font-semibold text-[#193332] mb-1.5">
-                      Phone number (optional)
+                      <Tr>Phone number (optional)</Tr>
                     </label>
                     <div className="relative">
                       <Phone className="w-4 h-4 text-[#8C9E9D] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="quote-phone"
                         type="tel"
-                        placeholder="+49 ..."
+                        placeholder={tr("+49 ...")}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         className="w-full pl-9 pr-3.5 py-2.5 text-[14px] rounded-[8px] border border-[#CCDCDC] bg-white text-[#193332] focus:outline-none focus:border-[#3E6665] focus:ring-1 focus:ring-[#3E6665] transition-all"
@@ -444,25 +451,25 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                 {/* Project Details & Notes */}
                 <div>
                   <label htmlFor="quote-notes" className="block text-[13px] font-semibold text-[#193332] mb-1.5">
-                    Project details &amp; requirements
+                    <Tr>Project details &amp; requirements</Tr>
                   </label>
                   <textarea
                     id="quote-notes"
                     rows={3}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Describe your property, number of images, deliverables, or timeline requirements..."
+                    placeholder={tr("Describe your property, number of images, deliverables, or timeline requirements...")}
                     className="w-full p-3.5 text-[14px] rounded-[8px] border border-[#CCDCDC] bg-white text-[#193332] focus:outline-none focus:border-[#3E6665] focus:ring-1 focus:ring-[#3E6665] transition-all resize-none leading-relaxed"
                   />
                   <p className="text-[12px] text-[#8C9E9D] mt-1">
-                    Your form draft is stored locally so you won’t lose progress if you close this window.
+                    <Tr>Your form draft is stored locally so you won’t lose progress if you close this window.</Tr>
                   </p>
                 </div>
 
                 {/* Submit Warning if Unconfigured */}
                 {submitWarning && (
                   <div className="p-3.5 rounded-[8px] bg-red-50 border border-red-200 text-[12.5px] text-red-700">
-                    {submitWarning}
+                    <Tr>{submitWarning}</Tr>
                   </div>
                 )}
 
@@ -473,7 +480,7 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                     onClick={handleCloseModal}
                     className="px-4 py-2.5 rounded-[8px] text-[14px] font-medium text-[#4B6362] hover:text-[#193332] hover:bg-[#F4F7F7] transition-colors cursor-pointer"
                   >
-                    Back to pricing
+                    <Tr>Back to pricing</Tr>
                   </button>
 
                   <button
@@ -481,7 +488,7 @@ export const PricingQuoteModal: React.FC<PricingQuoteModalProps> = ({
                     disabled={isSending}
                     className="disabled:opacity-60 inline-flex items-center gap-2 px-6 py-2.5 rounded-[8px] bg-[#E9653B] hover:bg-[#D4542B] text-white text-[14px] font-semibold transition-colors shadow-none cursor-pointer"
                   >
-                    <span>Request quote</span>
+                    <span><Tr>Request quote</Tr></span>
                     <Send className="w-4 h-4" />
                   </button>
                 </div>

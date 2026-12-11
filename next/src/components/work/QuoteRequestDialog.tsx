@@ -1,4 +1,7 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Trf } from '../ui/Trf';
+import { Tr } from '../ui/Tr';
 import React, { useState, useEffect } from 'react';
 import { X, Send, CheckCircle2, Sparkles, Building2, Mail, User } from 'lucide-react';
 import { Button } from '../ui/Button';
@@ -17,6 +20,7 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
   projectName = '',
   categoryLabel = '',
 }) => {
+  const { tr } = useLanguage();
   const { addNewInquiry } = useMockStore();
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -77,7 +81,7 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close dialog"
+          aria-label={tr("Close dialog")}
           className="absolute top-5 right-5 p-2 rounded-full text-[#5E6461] hover:text-[#253331] hover:bg-[#F2EDE5] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
@@ -88,18 +92,17 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
             <div className="w-14 h-14 mx-auto rounded-full bg-[#3E6665]/10 text-[#3E6665] flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="font-['Josefin_Sans',sans-serif] text-2xl font-semibold text-[#253331]">Quote Request Sent</h3>
+            <h3 className="font-['Josefin_Sans',sans-serif] text-2xl font-semibold text-[#253331]"><Tr>Quote Request Sent</Tr></h3>
             <p className="text-sm text-[#5E6461] max-w-sm mx-auto leading-relaxed">
-              Thank you, <span className="font-semibold text-[#253331]">{fullName}</span>! Our production manager
-              will review your brief for{' '}
-              <span className="font-semibold text-[#E9653B]">
-                {projectName || 'your project'}
-              </span>{' '}
-              and reply within 2 hours.
+              <Trf
+                template="Thank you, {name}! Our production manager will review your brief for {project} and reply within 2 hours."
+                vars={{ name: fullName, project: projectName || <Tr>your project</Tr> }}
+                holeClassName={{ name: 'font-semibold text-[#253331]', project: 'font-semibold text-[#E9653B]' }}
+              />
             </p>
             <div className="pt-4">
               <Button variant="primary" onClick={onClose} className="w-full">
-                Close
+                <Tr>Close</Tr>
               </Button>
             </div>
           </div>
@@ -108,27 +111,27 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
             <div className="mb-6">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#E9653B]/10 text-[#E9653B] text-xs font-semibold mb-2">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Reference: {projectName || 'Sample Project'}</span>
+                <span><Tr>Reference:</Tr> <Tr>{projectName || 'Sample Project'}</Tr></span>
               </div>
               <h2 id="quote-dialog-title" className="font-['Josefin_Sans',sans-serif] text-2xl font-semibold text-[#253331]">
-                Get a similar quote
+                <Tr>Get a similar quote</Tr>
               </h2>
               <p className="text-xs sm:text-sm text-[#5E6461] mt-1">
-                Tell us about your property and requirements. Fixed pricing with overnight delivery.
+                <Tr>Tell us about your property and requirements. Fixed pricing with overnight delivery.</Tr>
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-[#253331] mb-1">
-                  Full name *
+                  <Tr>Full name *</Tr>
                 </label>
                 <div className="relative">
                   <User className="w-4 h-4 text-[#5E6461] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Sarah Jenkins"
+                    placeholder={tr("e.g. Sarah Jenkins")}
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     className="w-full pl-9 pr-3 py-2 text-sm rounded-[8px] bg-white border border-[#E4DED5] text-[#253331] placeholder:text-[#5E6461]/60 focus:outline-none focus:border-[#3E6665] transition-colors"
@@ -139,14 +142,14 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-[#253331] mb-1">
-                    Work email *
+                    <Tr>Work email *</Tr>
                   </label>
                   <div className="relative">
                     <Mail className="w-4 h-4 text-[#5E6461] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="email"
                       required
-                      placeholder="name@company.com"
+                      placeholder={tr("name@company.com")}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full pl-9 pr-3 py-2 text-sm rounded-[8px] bg-white border border-[#E4DED5] text-[#253331] placeholder:text-[#5E6461]/60 focus:outline-none focus:border-[#3E6665] transition-colors"
@@ -156,13 +159,13 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
 
                 <div>
                   <label className="block text-xs font-semibold text-[#253331] mb-1">
-                    Company / Agency
+                    <Tr>Company / Agency</Tr>
                   </label>
                   <div className="relative">
                     <Building2 className="w-4 h-4 text-[#5E6461] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
-                      placeholder="e.g. Sotheby's"
+                      placeholder={tr("e.g. Sotheby's")}
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       className="w-full pl-9 pr-3 py-2 text-sm rounded-[8px] bg-white border border-[#E4DED5] text-[#253331] placeholder:text-[#5E6461]/60 focus:outline-none focus:border-[#3E6665] transition-colors"
@@ -173,7 +176,7 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-[#253331] mb-1">
-                  Project details / Notes
+                  <Tr>Project details / Notes</Tr>
                 </label>
                 <textarea
                   rows={3}
@@ -185,11 +188,11 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
 
               <div className="pt-2 flex items-center justify-end gap-3">
                 <Button type="button" variant="outline" size="sm" onClick={onClose}>
-                  Cancel
+                  <Tr>Cancel</Tr>
                 </Button>
                 {error && (
                   <p role="alert" className="mr-auto text-[13px] text-red-700">
-                    {error}
+                    <Tr>{error}</Tr>
                   </p>
                 )}
                 <Button
@@ -199,7 +202,7 @@ export const QuoteRequestDialog: React.FC<QuoteRequestDialogProps> = ({
                   size="sm"
                   rightIcon={<Send className="w-3.5 h-3.5" />}
                 >
-                  Request quote
+                  <Tr>Request quote</Tr>
                 </Button>
               </div>
             </form>

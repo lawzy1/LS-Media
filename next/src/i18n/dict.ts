@@ -3,5 +3,6 @@
 // Brand names and proper nouns stay as-is by simply having no entry.
 export type Entry = { nl: string; es: string };
 import { DICT_HOME } from './dict.home';
+import { DICT_PAGES } from './dict.pages';
 
-export const DICT: Record<string, Entry> = { ...DICT_HOME };
+export const DICT: Record<string, Entry> = { ...DICT_HOME, ...DICT_PAGES };
