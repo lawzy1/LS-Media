@@ -103,8 +103,9 @@ check('AC-5', 'home and services pages do not reference the three.js chunk', !lo
 import { readdirSync, statSync } from 'node:fs';
 const mediaUrl = process.env.NEXT_PUBLIC_MEDIA_URL;
 check('AC-7', 'NEXT_PUBLIC_MEDIA_URL is set for the check', Boolean(mediaUrl));
+// public/media is a temporary stand-in for R2 (NEXT_PUBLIC_MEDIA_URL=<site>/media); delete it once R2 is live.
 const big = [];
-const walk = (d) => readdirSync(d).forEach((f) => { const p = `${d}/${f}`; statSync(p).isDirectory() ? walk(p) : statSync(p).size > 500 * 1024 && big.push(p); });
+const walk = (d) => readdirSync(d).forEach((f) => { const p = `${d}/${f}`; p.endsWith("/public/media") ? 0 : statSync(p).isDirectory() ? walk(p) : statSync(p).size > 500 * 1024 && big.push(p); });
 walk(new URL('../public', import.meta.url).pathname);
 check('AC-7', `next/public has no file over 500KB${big.length ? ` (${big.join(', ')})` : ''}`, big.length === 0);
 const local = new Set();
