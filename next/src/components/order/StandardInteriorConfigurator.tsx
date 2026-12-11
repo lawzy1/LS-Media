@@ -1,4 +1,7 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
+import { Pl } from '../ui/Pl';
 import React, { useState, useEffect } from 'react';
 import {
   Plus,
@@ -41,6 +44,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
   initialItem,
   onCancelEdit,
 }) => {
+  const { tr } = useLanguage();
   // Global or per-room style mode
   const [styleMode, setStyleMode] = useState<'uniform' | 'per_room'>('uniform');
   const [globalStyleId, setGlobalStyleId] = useState<string>('modern');
@@ -190,29 +194,29 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-[#253331] text-white">
-                Interior Visualization
+                <Tr>Interior Visualization</Tr>
               </span>
               <span className="px-2 py-0.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 rounded-md">
-                Official Rate: €44.95 / image
+                <Tr>Official Rate: €44.95 / image</Tr>
               </span>
             </div>
             <h2 className="font-['Josefin_Sans',sans-serif] text-2xl sm:text-3xl font-semibold text-[#253331]">
-              3D Interior Render
+              <Tr>3D Interior Render</Tr>
             </h2>
             <p className="text-stone-600 text-xs sm:text-sm mt-1 max-w-xl">
-              Photorealistic interior imagery created from your 2D plans or site photos with realistic natural daylight and curated Scandinavian, Modern, Mediterranean, Rustic, or Industrial styling.
+              <Tr>Photorealistic interior imagery created from your 2D plans or site photos with realistic natural daylight and curated Scandinavian, Modern, Mediterranean, Rustic, or Industrial styling.</Tr>
             </p>
           </div>
 
           <div className="sm:text-right shrink-0 bg-white sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-stone-200">
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#5E6461]">
-              Configured Subtotal
+              <Tr>Configured Subtotal</Tr>
             </div>
             <div className="font-['Josefin_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#D96D47]">
               €{calculatedTotal.toFixed(2)}
             </div>
             <div className="text-[11px] text-stone-500 font-medium">
-              {totalViews} view{totalViews > 1 ? 's' : ''} &bull; €44.95 each
+              <Pl n={totalViews} one="view" many="views" /> <Tr>&bull; €44.95 each</Tr>
             </div>
           </div>
         </div>
@@ -224,10 +228,10 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
           <div>
             <label className="text-sm font-bold text-[#253331] uppercase tracking-wider flex items-center gap-2">
               <Layers className="w-4 h-4 text-[#D96D47]" />
-              <span>1. Choose Interior Style Direction</span>
+              <span><Tr>1. Choose Interior Style Direction</Tr></span>
             </label>
             <p className="text-xs text-stone-500 mt-0.5">
-              Select one approved style for all rooms or customize per individual room.
+              <Tr>Select one approved style for all rooms or customize per individual room.</Tr>
             </p>
           </div>
 
@@ -241,7 +245,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              One Style for All Rooms
+              <Tr>One Style for All Rooms</Tr>
             </button>
             <button
               type="button"
@@ -252,7 +256,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              Different Style Per Room
+              <Tr>Different Style Per Room</Tr>
             </button>
           </div>
         </div>
@@ -276,7 +280,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                   <div className="relative aspect-4/3 w-full bg-stone-100 overflow-hidden">
                     <img loading="lazy" decoding="async"
                       src={style.image}
-                      alt={style.name}
+                      alt={tr(style.name as string)}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -289,7 +293,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                         setPreviewStyle(style);
                       }}
                       className="absolute top-2 right-2 p-1.5 rounded-lg bg-white/85 hover:bg-white text-stone-700 shadow-sm transition-all"
-                      title="Inspect full style preview"
+                      title={tr("Inspect full style preview")}
                     >
                       <Eye className="w-3.5 h-3.5" />
                     </button>
@@ -297,7 +301,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                     {isSelected && (
                       <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#D96D47] text-white text-[10px] font-bold flex items-center gap-1 shadow-xs">
                         <Check className="w-3 h-3 stroke-[3]" />
-                        Selected
+                        <Tr>Selected</Tr>
                       </span>
                     )}
                   </div>
@@ -306,15 +310,15 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                   <div className="p-2.5 flex-1 flex flex-col justify-between">
                     <div>
                       <h4 className="text-xs font-bold text-[#253331] leading-tight">
-                        {style.name}
+                        <Tr>{style.name}</Tr>
                       </h4>
                       <p className="text-[11px] text-stone-500 line-clamp-2 mt-1">
-                        {style.tagline}
+                        <Tr>{style.tagline}</Tr>
                       </p>
                     </div>
 
                     <div className="mt-2 pt-2 border-t border-stone-100 text-[10px] text-stone-400 font-medium">
-                      {style.turnaround}
+                      <Tr>{style.turnaround}</Tr>
                     </div>
                   </div>
                 </div>
@@ -329,10 +333,10 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
         <div className="flex items-center justify-between pb-2 border-b border-stone-200">
           <div>
             <label className="text-sm font-bold text-[#253331] uppercase tracking-wider">
-              2. Rooms & Views In Your Project
+              <Tr>2. Rooms & Views In Your Project</Tr>
             </label>
             <p className="text-xs text-stone-500 mt-0.5">
-              Add every room you need rendered. Each view angle is billed at €44.95.
+              <Tr>Add every room you need rendered. Each view angle is billed at €44.95.</Tr>
             </p>
           </div>
 
@@ -342,7 +346,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#253331] hover:bg-[#1A2421] text-white text-xs font-bold rounded-xl transition-all cursor-pointer shadow-xs"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Add Another Room</span>
+            <span><Tr>Add Another Room</Tr></span>
           </button>
         </div>
 
@@ -367,7 +371,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                   >
                     {ROOM_TYPES.map((t) => (
                       <option key={t} value={t}>
-                        {t}
+                        <Tr>{t}</Tr>
                       </option>
                     ))}
                   </select>
@@ -375,7 +379,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                   {room.roomType === 'Other Space' && (
                     <input
                       type="text"
-                      placeholder="Specify room name..."
+                      placeholder={tr("Specify room name...")}
                       value={room.customName}
                       onChange={(e) => handleUpdateRoom(room.id, { customName: e.target.value })}
                       className="text-xs px-2.5 py-1.5 rounded-lg border border-stone-300 focus:outline-none focus:ring-1 focus:ring-[#D96D47] w-40"
@@ -387,7 +391,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                   {/* Views Stepper */}
                   <div className="flex items-center gap-2 bg-[#F8F7F4] border border-stone-200 rounded-xl px-2 py-1">
                     <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider mr-1">
-                      Views:
+                      <Tr>Views:</Tr>
                     </span>
                     <button
                       type="button"
@@ -427,7 +431,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                       type="button"
                       onClick={() => handleRemoveRoom(room.id)}
                       className="p-1.5 text-stone-400 hover:text-rose-600 transition-colors"
-                      title="Remove this room"
+                      title={tr("Remove this room")}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -439,7 +443,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
               {styleMode === 'per_room' && (
                 <div className="pt-2 border-t border-stone-100 flex items-center gap-2 overflow-x-auto pb-1">
                   <span className="text-[11px] font-bold text-[#5E6461] uppercase shrink-0">
-                    Room Style:
+                    <Tr>Room Style:</Tr>
                   </span>
                   <div className="flex items-center gap-2">
                     {APPROVED_INTERIOR_STYLES.map((st) => {
@@ -457,10 +461,10 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                         >
                           <img loading="lazy" decoding="async"
                             src={st.image}
-                            alt={st.name}
+                            alt={tr(st.name as string)}
                             className="w-4 h-4 rounded-sm object-cover"
                           />
-                          <span>{st.name}</span>
+                          <span><Tr>{st.name}</Tr></span>
                         </button>
                       );
                     })}
@@ -472,7 +476,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
               <div>
                 <input
                   type="text"
-                  placeholder="Optional room notes (e.g. emphasize kitchen island, show open French doors, camera facing sunset)..."
+                  placeholder={tr("Optional room notes (e.g. emphasize kitchen island, show open French doors, camera facing sunset)...")}
                   value={room.notes}
                   onChange={(e) => handleUpdateRoom(room.id, { notes: e.target.value })}
                   className="w-full text-xs px-3 py-1.5 rounded-lg border border-stone-200 bg-[#FAF8F5] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#D96D47] text-stone-700"
@@ -487,16 +491,16 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
       <div className="space-y-3 p-5 rounded-2xl bg-[#F8F7F4] border border-[#EBE7DF]">
         <label className="text-xs font-bold uppercase tracking-wider text-[#253331] flex items-center gap-2">
           <LinkIcon className="w-3.5 h-3.5 text-[#D96D47]" />
-          <span>3. Floor Plan / Reference Links & Project Notes</span>
+          <span><Tr>3. Floor Plan / Reference Links & Project Notes</Tr></span>
         </label>
         <p className="text-xs text-stone-500">
-          Share your CAD drawing, PDF blueprint, sketches, or photos via Google Drive, Dropbox, or WeTransfer.
+          <Tr>Share your CAD drawing, PDF blueprint, sketches, or photos via Google Drive, Dropbox, or WeTransfer.</Tr>
         </p>
 
         <div className="space-y-2">
           <input
             type="url"
-            placeholder="Paste file share link (Google Drive, WeTransfer, Dropbox, etc.)..."
+            placeholder={tr("Paste file share link (Google Drive, WeTransfer, Dropbox, etc.)...")}
             value={cloudLink}
             onChange={(e) => setCloudLink(e.target.value)}
             className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#D96D47]"
@@ -504,7 +508,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
 
           <textarea
             rows={2}
-            placeholder="Additional requirements (e.g. keep existing flooring, match wood tones from ref link)..."
+            placeholder={tr("Additional requirements (e.g. keep existing flooring, match wood tones from ref link)...")}
             value={projectNotes}
             onChange={(e) => setProjectNotes(e.target.value)}
             className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#D96D47] resize-none"
@@ -520,11 +524,11 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
             onClick={onCancelEdit}
             className="text-xs font-bold text-stone-500 hover:text-stone-800 transition-colors cursor-pointer"
           >
-            Cancel Edit
+            <Tr>Cancel Edit</Tr>
           </button>
         ) : (
           <div className="text-xs text-stone-500">
-            * 2 free revision rounds included &bull; Turnaround 2–3 business days
+            <Tr>* 2 free revision rounds included &bull; Turnaround 2–3 business days</Tr>
           </div>
         )}
 
@@ -533,7 +537,7 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#D96D47] hover:bg-[#C25E3A] text-white font-bold text-sm transition-all shadow-md hover:shadow-lg cursor-pointer"
         >
           <span>
-            {initialItem ? 'Update Configured Visuals' : 'Add 3D Interior Render to Project'}
+            <Tr>{initialItem ? 'Update Configured Visuals' : 'Add 3D Interior Render to Project'}</Tr>
           </span>
           <span className="font-['Josefin_Sans',sans-serif] text-base pl-1 border-l border-white/20">
             €{calculatedTotal.toFixed(2)}

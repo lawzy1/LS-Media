@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
 import React, { useEffect, useRef, useState } from 'react';
 import { X, Play, Pause, Volume2, VolumeX, Maximize2, Sparkles, Film, CheckCircle2 } from 'lucide-react';
 import { BROCHURE_CONFIG } from '../../data/brochureData';
@@ -9,6 +11,7 @@ interface FilmShowcaseModalProps {
 }
 
 export const FilmShowcaseModal: React.FC<FilmShowcaseModalProps> = ({ isOpen, onClose }) => {
+  const { tr } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [isMuted, setIsMuted] = useState<boolean>(false);
@@ -96,11 +99,11 @@ export const FilmShowcaseModal: React.FC<FilmShowcaseModalProps> = ({ isOpen, on
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#E9653B] animate-pulse" />
             <span className="font-['Josefin_Sans',sans-serif] tracking-[0.18em] uppercase text-[11px] text-[#E9653B] font-semibold">
-              LS Media Screening Room
+              <Tr>LS Media Screening Room</Tr>
             </span>
             <span className="text-stone-500 text-xs hidden sm:inline">|</span>
             <span className="text-stone-300 text-xs font-medium truncate max-w-[280px] sm:max-w-md hidden sm:inline">
-              {film.title}
+              <Tr>{film.title}</Tr>
             </span>
           </div>
 
@@ -108,7 +111,7 @@ export const FilmShowcaseModal: React.FC<FilmShowcaseModalProps> = ({ isOpen, on
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-full text-stone-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-            aria-label="Close video player"
+            aria-label={tr("Close video player")}
           >
             <X className="w-5 h-5" />
           </button>
@@ -134,7 +137,7 @@ export const FilmShowcaseModal: React.FC<FilmShowcaseModalProps> = ({ isOpen, on
               type="button"
               onClick={togglePlay}
               className="absolute inset-0 flex items-center justify-center bg-black/40 cursor-pointer"
-              aria-label="Play video"
+              aria-label={tr("Play video")}
             >
               <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#E9653B] text-white flex items-center justify-center shadow-xl hover:scale-105 transition-transform">
                 <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-white ml-1" />
@@ -160,7 +163,7 @@ export const FilmShowcaseModal: React.FC<FilmShowcaseModalProps> = ({ isOpen, on
                 type="button"
                 onClick={togglePlay}
                 className="p-1.5 rounded-full hover:bg-white/20 transition-colors cursor-pointer"
-                aria-label={isPlaying ? 'Pause' : 'Play'}
+                aria-label={tr(isPlaying ? 'Pause' : 'Play')}
               >
                 {isPlaying ? <Pause className="w-4 h-4 fill-white" /> : <Play className="w-4 h-4 fill-white ml-0.5" />}
               </button>
@@ -169,25 +172,25 @@ export const FilmShowcaseModal: React.FC<FilmShowcaseModalProps> = ({ isOpen, on
                 type="button"
                 onClick={toggleMute}
                 className="p-1.5 rounded-full hover:bg-white/20 transition-colors cursor-pointer"
-                aria-label={isMuted ? 'Unmute' : 'Mute'}
+                aria-label={tr(isMuted ? 'Unmute' : 'Mute')}
               >
                 {isMuted ? <VolumeX className="w-4 h-4 text-stone-400" /> : <Volume2 className="w-4 h-4" />}
               </button>
 
               <span className="text-[11.5px] text-stone-300 font-mono hidden sm:inline">
-                4K UHD • 60 FPS Architectural Cut
+                <Tr>4K UHD • 60 FPS Architectural Cut</Tr>
               </span>
             </div>
 
             <div className="flex items-center gap-2">
               <span className="text-[11px] px-2 py-0.5 rounded bg-white/10 text-stone-300 font-mono">
-                CGI Animation
+                <Tr>CGI Animation</Tr>
               </span>
               <button
                 type="button"
                 onClick={handleFullScreen}
                 className="p-1.5 rounded-full hover:bg-white/20 transition-colors cursor-pointer"
-                aria-label="Full screen"
+                aria-label={tr("Full screen")}
               >
                 <Maximize2 className="w-4 h-4" />
               </button>
@@ -200,10 +203,10 @@ export const FilmShowcaseModal: React.FC<FilmShowcaseModalProps> = ({ isOpen, on
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h4 className="font-['Josefin_Sans',sans-serif] text-[17px] sm:text-[19px] font-semibold text-white tracking-wide">
-                {film.title}
+                <Tr>{film.title}</Tr>
               </h4>
               <p className="text-[13px] text-stone-400 mt-0.5 max-w-2xl">
-                {film.description}
+                <Tr>{film.description}</Tr>
               </p>
             </div>
 
@@ -212,14 +215,14 @@ export const FilmShowcaseModal: React.FC<FilmShowcaseModalProps> = ({ isOpen, on
                 href="mailto:hello@lsmedia.pro?subject=Inquiry%20about%20Architectural%20Commercial%20Film"
                 className="px-4 py-2 rounded-[6px] bg-[#E9653B] hover:bg-[#D4542B] text-white text-[12.5px] font-semibold transition-colors cursor-pointer"
               >
-                Commission a Film
+                <Tr>Commission a Film</Tr>
               </a>
               <button
                 type="button"
                 onClick={onClose}
                 className="px-3.5 py-2 rounded-[6px] bg-white/10 hover:bg-white/15 text-stone-300 text-[12.5px] font-medium transition-colors cursor-pointer"
               >
-                Close
+                <Tr>Close</Tr>
               </button>
             </div>
           </div>
@@ -229,9 +232,9 @@ export const FilmShowcaseModal: React.FC<FilmShowcaseModalProps> = ({ isOpen, on
             {film.specs.map((spec, i) => (
               <div key={i} className="px-2.5 py-1.5 rounded bg-[#182928] border border-[#2D4543]">
                 <span className="block text-[10.5px] text-stone-400 font-medium uppercase tracking-wider">
-                  {spec.label}
+                  <Tr>{spec.label}</Tr>
                 </span>
-                <span className="font-mono text-stone-200 font-semibold">{spec.val}</span>
+                <span className="font-mono text-stone-200 font-semibold"><Tr>{spec.val}</Tr></span>
               </div>
             ))}
           </div>

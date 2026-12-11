@@ -1,4 +1,7 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
+import { Pl } from '../ui/Pl';
 import React, { useState, useEffect } from 'react';
 import {
   Home,
@@ -98,6 +101,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
   onCancelEdit,
   defaultSubtype = '3d-exterior-houses-villas',
 }) => {
+  const { tr } = useLanguage();
   const [selectedSubproductId, setSelectedSubproductId] = useState<string>(defaultSubtype);
   const [viewsCount, setViewsCount] = useState<number>(() => {
     return defaultSubtype === '3d-exterior-apartment-commercial' ? 4 : 2;
@@ -187,29 +191,29 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-[#253331] text-white">
-                Exterior Visualization
+                <Tr>Exterior Visualization</Tr>
               </span>
               <span className="px-2 py-0.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 rounded-md">
-                Official Price List
+                <Tr>Official Price List</Tr>
               </span>
             </div>
             <h2 className="font-['Josefin_Sans',sans-serif] text-2xl sm:text-3xl font-semibold text-[#253331]">
-              {currentSubproduct.name}
+              <Tr>{currentSubproduct.name}</Tr>
             </h2>
             <p className="text-stone-600 text-xs sm:text-sm mt-1 max-w-xl">
-              {currentSubproduct.desc}
+              <Tr>{currentSubproduct.desc}</Tr>
             </p>
           </div>
 
           <div className="sm:text-right shrink-0 bg-white sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-stone-200">
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#5E6461]">
-              Estimated Subtotal
+              <Tr>Estimated Subtotal</Tr>
             </div>
             <div className="font-['Josefin_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#D96D47]">
               {calculatedTotal !== null ? `€${calculatedTotal.toFixed(2)}` : 'Quoted per project'}
             </div>
             <div className="text-[11px] text-stone-500 font-medium">
-              {viewsCount} visual{viewsCount > 1 ? 's' : ''} &bull;{' '}
+              <Pl n={viewsCount} one="visual" many="visuals" /> &bull;{' '}
               {effectiveUnitPrice !== null ? `€${effectiveUnitPrice} each` : 'Custom review'}
             </div>
           </div>
@@ -219,7 +223,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
       {/* 1. Exterior Sub-Product Selector */}
       <div className="space-y-3">
         <label className="text-xs font-bold uppercase tracking-wider text-[#253331] block">
-          1. Select Building & Exterior Category
+          <Tr>1. Select Building & Exterior Category</Tr>
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {EXTERIOR_SUBPRODUCTS.map((prod) => {
@@ -243,15 +247,15 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
                   <div className="aspect-16/10 rounded-lg overflow-hidden mb-2.5 bg-stone-100">
                     <img loading="lazy" decoding="async"
                       src={prod.image}
-                      alt={prod.name}
+                      alt={tr(prod.name as string)}
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <h4 className="text-xs font-bold text-[#253331] leading-snug">
-                    {prod.badge}
+                    <Tr>{prod.badge}</Tr>
                   </h4>
                   <p className="text-[11px] text-stone-500 line-clamp-2 mt-1">
-                    {prod.desc}
+                    <Tr>{prod.desc}</Tr>
                   </p>
                 </div>
 
@@ -275,9 +279,9 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
           <Info className="w-4 h-4 text-[#D96D47] shrink-0 mt-0.5" />
           <div className="text-xs text-stone-600 leading-relaxed">
             <strong className="text-[#253331] font-semibold">
-              Commercial Tier Condition:
+              <Tr>Commercial Tier Condition:</Tr>
             </strong>{' '}
-            €95 per visual applies to orders of 4 or more visuals of the same building. If fewer than 4 visuals are selected, your order will be submitted for a custom project quote.
+            <Tr>€95 per visual applies to orders of 4 or more visuals of the same building. If fewer than 4 visuals are selected, your order will be submitted for a custom project quote.</Tr>
           </div>
         </div>
       )}
@@ -286,10 +290,10 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
       <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <label className="text-xs font-bold uppercase tracking-wider text-[#253331] block">
-            2. Number of Exterior Render Visuals
+            <Tr>2. Number of Exterior Render Visuals</Tr>
           </label>
           <p className="text-xs text-stone-500 mt-0.5">
-            Different camera angles of the building, facades, or gardens.
+            <Tr>Different camera angles of the building, facades, or gardens.</Tr>
           </p>
         </div>
 
@@ -303,7 +307,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
               <Minus className="w-3.5 h-3.5" />
             </button>
             <span className="w-8 text-center text-sm font-bold text-[#253331]">
-              {viewsCount}
+              <Tr>{viewsCount}</Tr>
             </span>
             <button
               type="button"
@@ -326,7 +330,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
       <div className="space-y-3">
         <label className="text-xs font-bold uppercase tracking-wider text-[#253331] flex items-center gap-2">
           <Camera className="w-3.5 h-3.5 text-[#D96D47]" />
-          <span>3. Desired Camera Perspectives</span>
+          <span><Tr>3. Desired Camera Perspectives</Tr></span>
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           {CAMERA_PERSPECTIVES.map((p) => {
@@ -342,7 +346,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
                     : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
                 }`}
               >
-                <span>{p}</span>
+                <span><Tr>{p}</Tr></span>
                 {isChecked && <Check className="w-3.5 h-3.5 text-[#D96D47]" />}
               </button>
             );
@@ -356,7 +360,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
         <div className="space-y-2.5 p-5 rounded-2xl bg-[#F8F7F4] border border-[#EBE7DF]">
           <label className="text-xs font-bold uppercase tracking-wider text-[#253331] flex items-center gap-2">
             <Sun className="w-3.5 h-3.5 text-[#D96D47]" />
-            <span>Lighting & Atmosphere</span>
+            <span><Tr>Lighting & Atmosphere</Tr></span>
           </label>
           <div className="space-y-2">
             {LIGHTING_OPTIONS.map((light) => {
@@ -372,7 +376,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
                       : 'border-stone-200 bg-white/70 text-stone-600 hover:bg-white'
                   }`}
                 >
-                  <span>{light}</span>
+                  <span><Tr>{light}</Tr></span>
                   {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#D96D47]" />}
                 </button>
               );
@@ -384,7 +388,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
         <div className="space-y-2.5 p-5 rounded-2xl bg-[#F8F7F4] border border-[#EBE7DF]">
           <label className="text-xs font-bold uppercase tracking-wider text-[#253331] flex items-center gap-2">
             <TreePine className="w-3.5 h-3.5 text-[#D96D47]" />
-            <span>Landscape Style</span>
+            <span><Tr>Landscape Style</Tr></span>
           </label>
           <div className="space-y-2">
             {LANDSCAPE_STYLES.map((land) => {
@@ -400,7 +404,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
                       : 'border-stone-200 bg-white/70 text-stone-600 hover:bg-white'
                   }`}
                 >
-                  <span className="line-clamp-1">{land}</span>
+                  <span className="line-clamp-1"><Tr>{land}</Tr></span>
                   {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#D96D47]" />}
                 </button>
               );
@@ -413,15 +417,15 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
       <div className="p-5 rounded-2xl bg-[#F8F7F4] border border-[#EBE7DF] space-y-3">
         <label className="text-xs font-bold uppercase tracking-wider text-[#253331] flex items-center gap-2">
           <LinkIcon className="w-3.5 h-3.5 text-[#D96D47]" />
-          <span>CAD / BIM Drawings, Elevations & Project Notes</span>
+          <span><Tr>CAD / BIM Drawings, Elevations & Project Notes</Tr></span>
         </label>
         <p className="text-xs text-stone-500">
-          Paste a cloud share link to your CAD (.dwg, .dxf), Revit (.rvt), SketchUp (.skp), or PDF elevation drawings.
+          <Tr>Paste a cloud share link to your CAD (.dwg, .dxf), Revit (.rvt), SketchUp (.skp), or PDF elevation drawings.</Tr>
         </p>
 
         <input
           type="url"
-          placeholder="Paste file share link (Google Drive, WeTransfer, Dropbox, etc.)..."
+          placeholder={tr("Paste file share link (Google Drive, WeTransfer, Dropbox, etc.)...")}
           value={cloudLink}
           onChange={(e) => setCloudLink(e.target.value)}
           className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#D96D47]"
@@ -429,7 +433,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
 
         <textarea
           rows={2}
-          placeholder="Specific facade materials, brickwork colors, roofing details, exterior illumination..."
+          placeholder={tr("Specific facade materials, brickwork colors, roofing details, exterior illumination...")}
           value={buildingNotes}
           onChange={(e) => setBuildingNotes(e.target.value)}
           className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#D96D47] resize-none"
@@ -444,11 +448,11 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
             onClick={onCancelEdit}
             className="text-xs font-bold text-stone-500 hover:text-stone-800 transition-colors cursor-pointer"
           >
-            Cancel Edit
+            <Tr>Cancel Edit</Tr>
           </button>
         ) : (
           <div className="text-xs text-stone-500">
-            * 2 revision rounds included &bull; 4K Ultra-HD deliverables
+            <Tr>* 2 revision rounds included &bull; 4K Ultra-HD deliverables</Tr>
           </div>
         )}
 
@@ -457,7 +461,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#D96D47] hover:bg-[#C25E3A] text-white font-bold text-sm transition-all shadow-md hover:shadow-lg cursor-pointer"
         >
           <span>
-            {initialItem ? 'Update Exterior Visuals' : 'Add Exterior Render to Project'}
+            <Tr>{initialItem ? 'Update Exterior Visuals' : 'Add Exterior Render to Project'}</Tr>
           </span>
           <span className="font-['Josefin_Sans',sans-serif] text-base pl-1 border-l border-white/20">
             {calculatedTotal !== null ? `€${calculatedTotal.toFixed(2)}` : 'Request Quote'}

@@ -9,7 +9,7 @@ const walk = (d: string): string[] =>
 
 const ENTITIES: Record<string, string> = {
   amp: '&', apos: "'", quot: '"', lt: '<', gt: '>', nbsp: '\u00a0',
-  bull: '•', ndash: '–', mdash: '—', middot: '·', rarr: '→', hellip: '…', rsquo: '’', lsquo: '‘', euro: '€',
+  bull: '•', ndash: '–', mdash: '—', middot: '·', rarr: '→', larr: '←', hellip: '…', rsquo: '’', lsquo: '‘', euro: '€',
 };
 const normalise = (raw: string) =>
   raw

@@ -52,7 +52,8 @@ check('AC-2', 'home has Organization JSON-LD', /application\/ld\+json[^>]*>[^<]*
 for (const l of locales) {
   const { status, html } = await get(`/${l}/order`);
   check('AC-2', `/${l}/order is noindex`, status === 200 && /<meta name="robots" content="[^"]*noindex/.test(html));
-  check('AC-3', `/${l}/order renders the builder tabs`, html.includes('Build Your Order') && html.includes('3D Interior Render') && html.includes('Furnished 3D Floor Plan'));
+  const orderText = { en: ['Build Your Order', '3D Interior Render', 'Furnished 3D Floor Plan'], nl: ['Stel uw bestelling samen', 'Interieurvisualisatie'], es: ['Cree su pedido', 'Visualización de interiores'] }[l];
+  check('AC-3', `/${l}/order renders the builder tabs`, orderText.every((s) => html.includes(s)));
 }
 check('AC-2', 'sitemap.xml does not list /order', !sitemap.includes('/order'));
 
@@ -65,7 +66,7 @@ check('AC-2', 'sitemap.xml does not list /order', !sitemap.includes('/order'));
     check('AC-1', `/${l} home heading is translated (differs from English)`, Boolean(h1(html)) && h1(html) !== h1(en));
     check('AC-1', `/${l} home no longer contains the English hero text`, !html.includes('Real estate media that makes listings stand out'));
   }
-  for (const page of ['/services', '/pricing', '/contact', '/about']) {
+  for (const page of ['/services', '/pricing', '/contact', '/about', '/company-profile', '/virtual-tour']) {
     const enHtml = (await get(`/en${page}`)).html;
     for (const l of ['nl', 'es']) {
       const html = (await get(`/${l}${page}`)).html;

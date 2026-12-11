@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../../components/ui/Tr';
 import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
@@ -35,6 +37,7 @@ type ProductTabKey =
   | 'other-services';
 
 export const OrderPage: React.FC = () => {
+  const { tr } = useLanguage();
   const { setCurrentRoute } = useMockStore();
   const {
     items,
@@ -132,7 +135,7 @@ export const OrderPage: React.FC = () => {
     <div className="min-h-screen bg-[#FAF8F5] pb-24 font-sans selection:bg-[#253331] selection:text-white">
       {/* 1. Official Page Header following Portfolio typography and spacing */}
       <PageHeader
-        title="Build Your Order"
+        title={tr("Build Your Order")}
         subtitle="Select your services, customise your visuals and send your project details — all in one place."
         backgroundImage="/assets/landing-hero-cover.jpg"
         markets="ESTIMATED INSTANT PRICING &bull; EU COMPLIANT"
@@ -162,7 +165,7 @@ export const OrderPage: React.FC = () => {
             >
               1
             </span>
-            <span className="hidden sm:inline">1. Configure Visuals</span>
+            <span className="hidden sm:inline"><Tr>1. Configure Visuals</Tr></span>
           </button>
 
           <div className="flex-1 mx-3 h-0.5 bg-stone-200" />
@@ -192,7 +195,7 @@ export const OrderPage: React.FC = () => {
             >
               2
             </span>
-            <span className="hidden sm:inline">2. Project Details</span>
+            <span className="hidden sm:inline"><Tr>2. Project Details</Tr></span>
           </button>
 
           <div className="flex-1 mx-3 h-0.5 bg-stone-200" />
@@ -211,7 +214,7 @@ export const OrderPage: React.FC = () => {
             >
               3
             </span>
-            <span className="hidden sm:inline">3. Confirmation</span>
+            <span className="hidden sm:inline"><Tr>3. Confirmation</Tr></span>
           </div>
         </div>
 
@@ -239,7 +242,7 @@ export const OrderPage: React.FC = () => {
                             : 'text-stone-600 hover:text-[#253331] hover:bg-stone-100'
                         }`}
                       >
-                        <span>{tab.label}</span>
+                        <span><Tr>{tab.label}</Tr></span>
                         <span
                           className={`text-[10px] px-1.5 py-0.5 rounded-md ${
                             isActive
@@ -247,7 +250,7 @@ export const OrderPage: React.FC = () => {
                               : 'bg-stone-100 text-[#D96D47] font-semibold'
                           }`}
                         >
-                          {tab.badge}
+                          <Tr>{tab.badge}</Tr>
                         </span>
                       </button>
                     );
@@ -355,13 +358,13 @@ export const OrderPage: React.FC = () => {
                 <ShoppingBag className="w-4 h-4 text-[#D96D47]" />
                 {totalItemCount > 0 && (
                   <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#D96D47] text-white text-[10px] font-bold flex items-center justify-center">
-                    {totalItemCount}
+                    <Tr>{totalItemCount}</Tr>
                   </span>
                 )}
               </div>
               <div>
                 <span className="text-[10px] uppercase font-bold text-stone-400 block leading-tight">
-                  My Project
+                  <Tr>My Project</Tr>
                 </span>
                 <span className="font-['Josefin_Sans',sans-serif] text-base font-bold text-[#253331]">
                   €{estimatedTotal.toFixed(2)}
@@ -379,7 +382,7 @@ export const OrderPage: React.FC = () => {
                   : 'bg-stone-200 text-stone-400'
               }`}
             >
-              <span>Review &amp; Details</span>
+              <span><Tr>Review &amp; Details</Tr></span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
