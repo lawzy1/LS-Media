@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from './Tr';
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { SlidersHorizontal } from 'lucide-react';
 
@@ -27,6 +29,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   aspectRatioClass = 'aspect-4/3 sm:aspect-16/10',
   className = '',
 }) => {
+  const { tr } = useLanguage();
   const beforeList = Array.isArray(beforeImage) ? beforeImage : [beforeImage];
   const afterList = Array.isArray(afterImage) ? afterImage : [afterImage];
 
@@ -118,7 +121,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
     <div
       ref={containerRef}
       role="slider"
-      aria-label="Before and after comparison slider"
+      aria-label={tr("Before and after comparison slider")}
       aria-valuenow={Math.round(position)}
       aria-valuemin={0}
       aria-valuemax={100}
@@ -165,13 +168,13 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         />
         {/* Before Label */}
         <div className="absolute top-4 left-4 px-3 py-1 rounded bg-[#193332]/85 text-white text-xs font-semibold backdrop-blur-xs shadow-xs">
-          {beforeLabel}
+          <Tr>{beforeLabel}</Tr>
         </div>
       </div>
 
       {/* 3. After Label (Top-Right) */}
       <div className="absolute top-4 right-4 px-3 py-1 rounded bg-[#E9653B]/90 text-white text-xs font-semibold backdrop-blur-xs shadow-xs pointer-events-none">
-        {afterLabel}
+        <Tr>{afterLabel}</Tr>
       </div>
 
       {/* 4. Divider Line */}
@@ -188,7 +191,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
       {/* Bottom hint banner */}
       <div className="absolute bottom-3 inset-x-3 flex justify-between items-center pointer-events-none z-10">
         <span className="text-[11px] font-mono text-white/80 bg-black/40 px-2 py-0.5 rounded backdrop-blur-xs">
-          Drag to compare
+          <Tr>Drag to compare</Tr>
         </span>
       </div>
     </div>

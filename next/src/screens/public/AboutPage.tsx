@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../../components/ui/Tr';
 import React from 'react';
 import { motion } from 'motion/react';
 import { useMockStore } from '../../data/mockStore';
@@ -65,6 +67,7 @@ Our goal remains the same: to build lasting partnerships through reliable servic
 ];
 
 export const AboutPage: React.FC = () => {
+  const { tr } = useLanguage();
   const { navigateToContactWithContext } = useMockStore();
 
   const handleContactThomas = () => {
@@ -91,7 +94,7 @@ export const AboutPage: React.FC = () => {
     <div className="bg-[#FAF8F4] text-[#253331] min-h-screen">
       {/* 1. Shared PageHeader with approved Title & Subtitle */}
       <PageHeader
-        title="About Us"
+        title={tr("About Us")}
         subtitle="From creating spaces to bringing properties to life."
       />
 
@@ -101,7 +104,7 @@ export const AboutPage: React.FC = () => {
           <div className="rounded-[10px] overflow-hidden bg-[#F2EDE5] border border-[#E4DED5] aspect-16/9 sm:aspect-21/9 shadow-xs">
             <img loading="lazy" decoding="async"
               src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=85"
-              alt="Hands-on interior design and spatial construction craftsmanship"
+              alt={tr("Hands-on interior design and spatial construction craftsmanship")}
               className="w-full h-full object-cover"
             />
           </div>
@@ -116,7 +119,7 @@ export const AboutPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-3xl mb-12 sm:mb-16">
             <h2 className="font-['Josefin_Sans',sans-serif] text-[28px] sm:text-[36px] font-semibold text-[#253331] tracking-[-0.02em]">
-              How we got here.
+              <Tr>How we got here.</Tr>
             </h2>
           </div>
 
@@ -136,7 +139,7 @@ export const AboutPage: React.FC = () => {
                   {/* Left Column: Year label clearly aligned in its own vertical column */}
                   <div className="w-24 sm:w-36 md:w-44 shrink-0 text-right pr-4 sm:pr-8 md:pr-10 pt-0.5 select-none">
                     <span className="font-['Josefin_Sans',sans-serif] text-[18px] sm:text-[22px] md:text-[24px] font-bold text-[#253331] tracking-tight block">
-                      {milestone.year}
+                      <Tr>{milestone.year}</Tr>
                     </span>
                   </div>
 
@@ -161,7 +164,7 @@ export const AboutPage: React.FC = () => {
                   <div className="flex-1 min-w-0 pl-4 sm:pr-2 sm:pl-8 md:pl-10 pb-12 sm:pb-16">
                     <div className="space-y-3 max-w-2xl">
                       <h3 className="font-['Josefin_Sans',sans-serif] text-[20px] sm:text-[22px] font-semibold text-[#253331] leading-snug">
-                        {milestone.title}
+                        <Tr>{milestone.title}</Tr>
                       </h3>
 
                       <div className="space-y-3">
@@ -170,7 +173,7 @@ export const AboutPage: React.FC = () => {
                             key={pIdx}
                             className="text-[15px] sm:text-[16px] text-[#5E6461] leading-[1.7]"
                           >
-                            {para}
+                            <Tr>{para}</Tr>
                           </p>
                         ))}
                       </div>
@@ -181,13 +184,13 @@ export const AboutPage: React.FC = () => {
                           <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] bg-[#F2EDE5] aspect-16/9 max-w-lg shadow-2xs">
                             <img decoding="async"
                               src={milestone.image.url}
-                              alt={milestone.image.caption}
+                              alt={tr(milestone.image.caption as string)}
                               className="w-full h-full object-cover"
                               loading="lazy"
                             />
                           </div>
                           <span className="text-[12px] text-[#5E6461] mt-1.5 block">
-                            {milestone.image.caption}
+                            <Tr>{milestone.image.caption}</Tr>
                           </span>
                         </div>
                       )}
@@ -209,7 +212,7 @@ export const AboutPage: React.FC = () => {
           {/* Main Section Header */}
           <div className="max-w-3xl space-y-3">
             <h2 className="font-['Josefin_Sans',sans-serif] text-[28px] sm:text-[36px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.25]">
-              One team. From your brief to the final visuals.
+              <Tr>One team. From your brief to the final visuals.</Tr>
             </h2>
           </div>
 
@@ -217,10 +220,10 @@ export const AboutPage: React.FC = () => {
           <div className="space-y-6">
             <div className="max-w-2xl space-y-1.5">
               <h3 className="font-['Josefin_Sans',sans-serif] text-[22px] sm:text-[26px] font-semibold text-[#253331] tracking-[-0.015em]">
-                Your contacts at LS Media
+                <Tr>Your contacts at LS Media</Tr>
               </h3>
               <p className="text-[15px] sm:text-[16px] text-[#5E6461] leading-[1.65]">
-                The people to speak to about your project, our services and your design requirements.
+                <Tr>The people to speak to about your project, our services and your design requirements.</Tr>
               </p>
             </div>
 
@@ -231,14 +234,14 @@ export const AboutPage: React.FC = () => {
                 <div className="space-y-3">
                   <div>
                     <h4 className="font-['Josefin_Sans',sans-serif] text-[22px] sm:text-[24px] font-bold text-[#253331]">
-                      Thomas
+                      <Tr>Thomas</Tr>
                     </h4>
                     <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#3E6665] block mt-0.5">
-                      Co-Founder &amp; Business Director
+                      <Tr>Co-Founder &amp; Business Director</Tr>
                     </span>
                   </div>
                   <p className="text-[14.5px] sm:text-[15px] text-[#5E6461] leading-[1.65]">
-                    Oversees the business and works with clients on project enquiries, partnerships and long-term collaboration.
+                    <Tr>Oversees the business and works with clients on project enquiries, partnerships and long-term collaboration.</Tr>
                   </p>
                 </div>
 
@@ -249,7 +252,7 @@ export const AboutPage: React.FC = () => {
                     className="px-5 py-2.5 rounded-full border border-[#3E6665] text-[#3E6665] hover:bg-[#3E6665] hover:text-white transition-all cursor-pointer inline-flex items-center gap-2 text-[13.5px] font-semibold"
                   >
                     <Mail className="w-3.5 h-3.5" />
-                    <span>Contact Thomas</span>
+                    <span><Tr>Contact Thomas</Tr></span>
                   </button>
                 </div>
               </div>
@@ -259,14 +262,14 @@ export const AboutPage: React.FC = () => {
                 <div className="space-y-3">
                   <div>
                     <h4 className="font-['Josefin_Sans',sans-serif] text-[22px] sm:text-[24px] font-bold text-[#253331]">
-                      Lin
+                      <Tr>Lin</Tr>
                     </h4>
                     <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#3E6665] block mt-0.5">
-                      Co-Founder &amp; Head of Creative team
+                      <Tr>Co-Founder &amp; Head of Creative team</Tr>
                     </span>
                   </div>
                   <p className="text-[14.5px] sm:text-[15px] text-[#5E6461] leading-[1.65]">
-                    Your contact for interior concepts, styling and custom design requirements.
+                    <Tr>Your contact for interior concepts, styling and custom design requirements.</Tr>
                   </p>
                 </div>
 
@@ -277,7 +280,7 @@ export const AboutPage: React.FC = () => {
                     className="px-5 py-2.5 rounded-full border border-[#3E6665] text-[#3E6665] hover:bg-[#3E6665] hover:text-white transition-all cursor-pointer inline-flex items-center gap-2 text-[13.5px] font-semibold"
                   >
                     <Mail className="w-3.5 h-3.5" />
-                    <span>Contact Lin</span>
+                    <span><Tr>Contact Lin</Tr></span>
                   </button>
                 </div>
               </div>
@@ -288,13 +291,13 @@ export const AboutPage: React.FC = () => {
           <div className="space-y-6 pt-6">
             <div className="max-w-3xl space-y-3">
               <div className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#F2EDE5] text-[#3E6665] text-[11px] font-semibold uppercase tracking-wider border border-[#E4DED5]">
-                OUR PRODUCTION HUB · VIETNAM
+                <Tr>OUR PRODUCTION HUB · VIETNAM</Tr>
               </div>
               <h3 className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[28px] font-semibold text-[#253331] tracking-[-0.015em]">
-                The team behind your visuals.
+                <Tr>The team behind your visuals.</Tr>
               </h3>
               <p className="text-[15px] sm:text-[16px] text-[#5E6461] leading-[1.7]">
-                Our in-house team at TL Concepts brings together 3D artists and photo and video editors. Under the same ownership as LS Media, we work as one team across Spain and Vietnam.
+                <Tr>Our in-house team at TL Concepts brings together 3D artists and photo and video editors. Under the same ownership as LS Media, we work as one team across Spain and Vietnam.</Tr>
               </p>
             </div>
 
@@ -307,14 +310,14 @@ export const AboutPage: React.FC = () => {
                   </div>
                   <div className="space-y-1">
                     <span className="font-['Josefin_Sans',sans-serif] text-[16px] sm:text-[17px] font-semibold text-[#253331] block">
-                      TL Concepts Production Hub · Vietnam
+                      <Tr>TL Concepts Production Hub · Vietnam</Tr>
                     </span>
                     <p className="text-[13px] text-[#5E6461] leading-relaxed">
-                      3D Rendering Artists &amp; Visual Media Editors
+                      <Tr>3D Rendering Artists &amp; Visual Media Editors</Tr>
                     </p>
                   </div>
                   <span className="inline-block text-[11.5px] text-[#5E6461] bg-white/70 px-3 py-1 rounded-full border border-[#E4DED5]">
-                    Slot reserved for authentic collective team photography
+                    <Tr>Slot reserved for authentic collective team photography</Tr>
                   </span>
                 </div>
               </div>

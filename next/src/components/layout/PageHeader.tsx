@@ -1,4 +1,5 @@
 'use client';
+import { Tr } from '../ui/Tr';
 import React from 'react';
 
 interface PageHeaderProps {
@@ -36,7 +37,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E4DED5]">
           <div className="max-w-3xl space-y-3.5">
             <h1 className="font-['Josefin_Sans',sans-serif] text-[36px] sm:text-[46px] lg:text-[58px] font-semibold tracking-[-0.025em] leading-[1.08] text-[#1f3734]">
-              {title}
+              <Tr>{title}</Tr>
             </h1>
             <div className="flex items-center gap-3.5 pt-1">
               <span
@@ -44,7 +45,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                 aria-hidden="true"
               />
               <p className="font-['Manrope',sans-serif] text-[14px] sm:text-[15px] lg:text-[16px] font-normal leading-[1.6] text-[#5E6461]">
-                {subtitle}
+                <Tr>{subtitle}</Tr>
               </p>
             </div>
           </div>

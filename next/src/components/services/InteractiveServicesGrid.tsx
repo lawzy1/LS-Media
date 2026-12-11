@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
 import { media } from '../../lib/media';
 import React, { useState, useEffect, useRef } from 'react';
 import {
@@ -122,6 +124,7 @@ const FallbackImage: React.FC<{
 };
 
 export const InteractiveServicesGrid: React.FC = () => {
+  const { tr } = useLanguage();
   const [activeServiceId, setActiveServiceId] = useState<string | null>(null);
   const [windowWidth, setWindowWidth] = useState<number>(
     typeof window !== 'undefined' ? window.innerWidth : 1200
@@ -293,20 +296,20 @@ export const InteractiveServicesGrid: React.FC = () => {
                   <FallbackImage
                     src={srv.image}
                     fallbacks={srv.fallbackImages}
-                    alt={srv.name}
+                    alt={tr(srv.name as string)}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
 
                   {/* Service Number Badge */}
                   <div className="absolute top-3.5 left-3.5 bg-black/60 backdrop-blur-xs text-white text-[12px] font-semibold tracking-wider font-['Josefin_Sans',sans-serif] px-2.5 py-1 rounded-[6px]">
-                    {srv.number}
+                    <Tr>{srv.number}</Tr>
                   </div>
 
                   {/* Active Card Tab Indicator */}
                   {isSelected && (
                     <div className="absolute top-3.5 right-3.5 bg-[#476565] text-white text-[11px] font-semibold tracking-wider uppercase px-3 py-1 rounded-full shadow-xs flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#D96D47]" />
-                      <span>Tab Open</span>
+                      <span><Tr>Tab Open</Tr></span>
                     </div>
                   )}
                 </div>
@@ -315,7 +318,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="font-['Josefin_Sans',sans-serif] text-[22px] sm:text-[24px] font-semibold text-[#1f3734] leading-[1.2] tracking-tight">
-                      {srv.name}
+                      <Tr>{srv.name}</Tr>
                     </h3>
 
                     {/* Approved Concise Bullets */}
@@ -326,7 +329,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                           className="flex items-start gap-2.5 text-[14px] text-[#5E6461] leading-[1.55]"
                         >
                           <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5 stroke-[2.2]" />
-                          <span>{bullet}</span>
+                          <span><Tr>{bullet}</Tr></span>
                         </li>
                       ))}
                     </ul>
@@ -339,7 +342,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                     }`}
                   >
                     <span className="text-[12.5px] font-medium text-[#7D8280]">
-                      {isSelected ? 'Viewing details' : 'Professional 3D visuals'}
+                      <Tr>{isSelected ? 'Viewing details' : 'Professional 3D visuals'}</Tr>
                     </span>
 
                     <button
@@ -351,7 +354,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                           : 'bg-[#F7F5F1] text-[#476565] border border-[#476565]/30 hover:border-[#476565] hover:bg-[#476565]/10'
                       }`}
                     >
-                      <span>{isSelected ? 'Close details' : 'View details'}</span>
+                      <span><Tr>{isSelected ? 'Close details' : 'View details'}</Tr></span>
                       <ArrowRight
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
                           isSelected ? 'rotate-90' : 'group-hover:translate-x-0.5'
@@ -379,7 +382,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                     >
                       <span className="w-2 h-2 rounded-full bg-[#D96D47]" />
                       <span className="font-['Josefin_Sans',sans-serif] tracking-wider uppercase text-[11px] text-[#476565]">
-                        Open Tab: {activeService.name}
+                        <Tr>Open Tab:</Tr> <Tr>{activeService.name}</Tr>
                       </span>
                     </div>
 
@@ -388,11 +391,11 @@ export const InteractiveServicesGrid: React.FC = () => {
                       <div className="flex items-center gap-3">
                         <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-[#476565] text-white text-[12px] font-bold uppercase tracking-wider font-['Josefin_Sans',sans-serif]">
                           <Layers className="w-3.5 h-3.5" />
-                          <span>Specifications</span>
+                          <span><Tr>Specifications</Tr></span>
                         </div>
                         <div>
                           <span className="text-[11.5px] uppercase tracking-wider font-semibold text-[#D96D47] block">
-                            Service Details &amp; Options
+                            <Tr>Service Details &amp; Options</Tr>
                           </span>
                           <h3 className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[30px] font-semibold text-[#1f3734] leading-[1.2]">
                             {activeService.id === '3d-interior' &&
@@ -410,10 +413,10 @@ export const InteractiveServicesGrid: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setActiveServiceId(null)}
-                        aria-label="Close expanded tab"
+                        aria-label={tr("Close expanded tab")}
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] border border-[#E4DED5] bg-white hover:bg-[#FAF8F4] text-[#5E6461] hover:text-[#253331] text-[13px] font-semibold transition-colors cursor-pointer shadow-2xs"
                       >
-                        <span>Close tab</span>
+                        <span><Tr>Close tab</Tr></span>
                         <X className="w-4 h-4" />
                       </button>
                     </div>
@@ -425,7 +428,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                       <div className="space-y-10">
                         {/* Section Introduction */}
                         <p className="text-[15.5px] sm:text-[16.5px] text-[#5E6461] leading-[1.7] max-w-4xl">
-                          From curated interiors to fully customised designs, we create 3D visuals for residential, commercial and hospitality projects.
+                          <Tr>From curated interiors to fully customised designs, we create 3D visuals for residential, commercial and hospitality projects.</Tr>
                         </p>
 
                         {/* Approved Products 1 & 2 Cards */}
@@ -435,19 +438,19 @@ export const InteractiveServicesGrid: React.FC = () => {
                             <div>
                               <div className="flex items-baseline justify-between gap-2 border-b border-[#E4DED5] pb-3 mb-3">
                                 <h4 className="font-['Josefin_Sans',sans-serif] text-[19px] sm:text-[20px] font-semibold text-[#1f3734]">
-                                  3D Interior Render
+                                  <Tr>3D Interior Render</Tr>
                                 </h4>
                                 <span className="text-[16.5px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif] shrink-0">
-                                  €44.95 / image
+                                  <Tr>€44.95 / image</Tr>
                                 </span>
                               </div>
                               <p className="text-[14px] text-[#5E6461] leading-[1.6]">
-                                Interior renders based on your floor plans or photos, styled using our curated design library.
+                                <Tr>Interior renders based on your floor plans or photos, styled using our curated design library.</Tr>
                               </p>
                             </div>
                             <div className="pt-2 text-[12.5px] text-[#476565] font-semibold flex items-center gap-1.5">
                               <CheckCircle2 className="w-4 h-4 text-[#476565]" />
-                              <span>Standard Curated Styling</span>
+                              <span><Tr>Standard Curated Styling</Tr></span>
                             </div>
                           </div>
 
@@ -456,19 +459,19 @@ export const InteractiveServicesGrid: React.FC = () => {
                             <div>
                               <div className="flex items-baseline justify-between gap-2 border-b border-[#E4DED5] pb-3 mb-3">
                                 <h4 className="font-['Josefin_Sans',sans-serif] text-[19px] sm:text-[20px] font-semibold text-[#1f3734]">
-                                  3D Interior Render — Custom Styling
+                                  <Tr>3D Interior Render — Custom Styling</Tr>
                                 </h4>
                                 <span className="text-[16.5px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif] shrink-0">
-                                  €75 / image
+                                  <Tr>€75 / image</Tr>
                                 </span>
                               </div>
                               <p className="text-[14px] text-[#5E6461] leading-[1.6]">
-                                Based on your layout, with your preferred style, furniture and materials for a more personalised result.
+                                <Tr>Based on your layout, with your preferred style, furniture and materials for a more personalised result.</Tr>
                               </p>
                             </div>
                             <div className="pt-2 text-[12.5px] text-[#476565] font-semibold flex items-center gap-1.5">
                               <Sparkles className="w-4 h-4 text-[#D96D47]" />
-                              <span>Bespoke &amp; Luxury Specifications</span>
+                              <span><Tr>Bespoke &amp; Luxury Specifications</Tr></span>
                             </div>
                           </div>
                         </div>
@@ -477,10 +480,10 @@ export const InteractiveServicesGrid: React.FC = () => {
                         <div className="space-y-4 pt-2">
                           <div className="space-y-1">
                             <h4 className="font-['Josefin_Sans',sans-serif] text-[20px] sm:text-[22px] font-semibold text-[#1f3734]">
-                              Curated Interior Style Library
+                              <Tr>Curated Interior Style Library</Tr>
                             </h4>
                             <p className="text-[14.5px] text-[#5E6461] leading-[1.6]">
-                              Explore our collection of ready-to-use interior styles, from Modern and Scandinavian to Coastal, Rustic and Industrial.
+                              <Tr>Explore our collection of ready-to-use interior styles, from Modern and Scandinavian to Coastal, Rustic and Industrial.</Tr>
                             </p>
                           </div>
 
@@ -497,7 +500,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                                     : 'bg-white border border-[#E4DED5] text-[#253331] hover:border-[#476565]/60'
                                 }`}
                               >
-                                {style.name}
+                                <Tr>{style.name}</Tr>
                               </button>
                             ))}
                           </div>
@@ -507,23 +510,23 @@ export const InteractiveServicesGrid: React.FC = () => {
                             <div className="relative aspect-[16/9] sm:aspect-[16/8.5] bg-[#253331] overflow-hidden">
                               <img loading="lazy" decoding="async"
                                 src={INTERIOR_STYLES[selectedStyleIndex].image}
-                                alt={INTERIOR_STYLES[selectedStyleIndex].name}
+                                alt={tr(INTERIOR_STYLES[selectedStyleIndex].name as string)}
                                 className="w-full h-full object-cover transition-all duration-500"
                               />
                               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent p-5 text-white flex items-center justify-between">
                                 <div>
                                   <span className="text-[11px] uppercase tracking-wider font-semibold text-[#D96D47] block">
-                                    Curated Reference Style
+                                    <Tr>Curated Reference Style</Tr>
                                   </span>
                                   <h5 className="font-['Josefin_Sans',sans-serif] text-[20px] font-semibold">
-                                    {INTERIOR_STYLES[selectedStyleIndex].name} Style
+                                    <Tr>{INTERIOR_STYLES[selectedStyleIndex].name}</Tr> <Tr>Style</Tr>
                                   </h5>
                                   <p className="text-[13px] text-white/80 mt-0.5">
-                                    {INTERIOR_STYLES[selectedStyleIndex].tagline}
+                                    <Tr>{INTERIOR_STYLES[selectedStyleIndex].tagline}</Tr>
                                   </p>
                                 </div>
                                 <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-[12px] font-medium">
-                                  4K Ultra HD
+                                  <Tr>4K Ultra HD</Tr>
                                 </span>
                               </div>
                             </div>
@@ -533,36 +536,36 @@ export const InteractiveServicesGrid: React.FC = () => {
                         {/* Production Specifications */}
                         <div className="border-t border-[#E4DED5] pt-6">
                           <span className="text-[12px] font-bold uppercase tracking-wider text-[#7D8280] block mb-3 font-['Josefin_Sans',sans-serif]">
-                            Production Specifications
+                            <Tr>Production Specifications</Tr>
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div className="bg-white p-4 rounded-[10px] border border-[#E4DED5] space-y-1">
                               <span className="text-[11.5px] uppercase font-semibold text-[#5E6461] tracking-wider block">
-                                Standard Turnaround
+                                <Tr>Standard Turnaround</Tr>
                               </span>
                               <div className="flex items-center gap-2 text-[14.5px] font-semibold text-[#1f3734]">
                                 <Clock className="w-4 h-4 text-[#D96D47]" />
-                                <span>Typically 2–3 working days</span>
+                                <span><Tr>Typically 2–3 working days</Tr></span>
                               </div>
                             </div>
 
                             <div className="bg-white p-4 rounded-[10px] border border-[#E4DED5] space-y-1">
                               <span className="text-[11.5px] uppercase font-semibold text-[#5E6461] tracking-wider block">
-                                Resolution
+                                <Tr>Resolution</Tr>
                               </span>
                               <div className="flex items-center gap-2 text-[14.5px] font-semibold text-[#1f3734]">
                                 <Layers className="w-4 h-4 text-[#476565]" />
-                                <span>4K Ultra HD deliverable</span>
+                                <span><Tr>4K Ultra HD deliverable</Tr></span>
                               </div>
                             </div>
 
                             <div className="bg-white p-4 rounded-[10px] border border-[#E4DED5] space-y-1">
                               <span className="text-[11.5px] uppercase font-semibold text-[#5E6461] tracking-wider block">
-                                Production Method
+                                <Tr>Production Method</Tr>
                               </span>
                               <div className="flex items-center gap-2 text-[14.5px] font-semibold text-[#1f3734]">
                                 <CheckCircle2 className="w-4 h-4 text-[#476565]" />
-                                <span>Artist-modelled 3D visuals, not AI</span>
+                                <span><Tr>Artist-modelled 3D visuals, not AI</Tr></span>
                               </div>
                             </div>
                           </div>
@@ -577,7 +580,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                       <div className="space-y-10">
                         {/* Section Introduction */}
                         <p className="text-[15.5px] sm:text-[16.5px] text-[#5E6461] leading-[1.7] max-w-4xl">
-                          From individual villas to larger property developments, we create exterior visuals that highlight architecture, materials and outdoor spaces.
+                          <Tr>From individual villas to larger property developments, we create exterior visuals that highlight architecture, materials and outdoor spaces.</Tr>
                         </p>
 
                         {/* Three Products Selector & Showcase */}
@@ -595,7 +598,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                                     : 'bg-white border border-[#E4DED5] text-[#253331] hover:border-[#476565]/60'
                                 }`}
                               >
-                                <span>{prod.shortTitle}</span>
+                                <span><Tr>{prod.shortTitle}</Tr></span>
                                 <span className={`text-[12px] font-bold ${selectedExteriorIndex === pIdx ? 'text-[#D96D47]' : 'text-[#D96D47]'}`}>
                                   ({prod.price.split('/')[0].trim()})
                                 </span>
@@ -607,20 +610,20 @@ export const InteractiveServicesGrid: React.FC = () => {
                           <div className="bg-white rounded-[14px] border border-[#E4DED5] p-6 sm:p-8 shadow-xs space-y-6">
                             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 border-b border-[#E4DED5] pb-4">
                               <h4 className="font-['Josefin_Sans',sans-serif] text-[22px] sm:text-[24px] font-semibold text-[#1f3734]">
-                                {EXTERIOR_PRODUCTS[selectedExteriorIndex].title}
+                                <Tr>{EXTERIOR_PRODUCTS[selectedExteriorIndex].title}</Tr>
                               </h4>
                               <span className="text-[19px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif] shrink-0">
-                                {EXTERIOR_PRODUCTS[selectedExteriorIndex].price}
+                                <Tr>{EXTERIOR_PRODUCTS[selectedExteriorIndex].price}</Tr>
                               </span>
                             </div>
 
                             <p className="text-[15px] text-[#5E6461] leading-[1.6]">
-                              {EXTERIOR_PRODUCTS[selectedExteriorIndex].desc}
+                              <Tr>{EXTERIOR_PRODUCTS[selectedExteriorIndex].desc}</Tr>
                             </p>
 
                             {EXTERIOR_PRODUCTS[selectedExteriorIndex].note && (
                               <div className="inline-block text-[12.5px] font-semibold text-[#D96D47] bg-[#D96D47]/10 px-3 py-1 rounded-[6px]">
-                                {EXTERIOR_PRODUCTS[selectedExteriorIndex].note}
+                                <Tr>{EXTERIOR_PRODUCTS[selectedExteriorIndex].note}</Tr>
                               </div>
                             )}
 
@@ -629,7 +632,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                               <FallbackImage
                                 src={EXTERIOR_PRODUCTS[selectedExteriorIndex].image}
                                 fallbacks={[EXTERIOR_PRODUCTS[selectedExteriorIndex].fallback as string]}
-                                alt={EXTERIOR_PRODUCTS[selectedExteriorIndex].title}
+                                alt={tr(EXTERIOR_PRODUCTS[selectedExteriorIndex].title as string)}
                                 className="w-full h-full object-cover"
                               />
                             </div>
@@ -640,10 +643,10 @@ export const InteractiveServicesGrid: React.FC = () => {
                         <div className="space-y-4 pt-2 border-t border-[#E4DED5]">
                           <div>
                             <h4 className="font-['Josefin_Sans',sans-serif] text-[20px] font-semibold text-[#1f3734]">
-                              Additional Architectural Visuals
+                              <Tr>Additional Architectural Visuals</Tr>
                             </h4>
                             <p className="text-[13.5px] text-[#5E6461] mt-0.5">
-                              Available on request, depending on project requirements.
+                              <Tr>Available on request, depending on project requirements.</Tr>
                             </p>
                           </div>
 
@@ -656,17 +659,17 @@ export const InteractiveServicesGrid: React.FC = () => {
                                 <div className="aspect-[16/10] bg-[#253331] overflow-hidden">
                                   <img decoding="async"
                                     src={vis.image}
-                                    alt={vis.title}
+                                    alt={tr(vis.title as string)}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     loading="lazy"
                                   />
                                 </div>
                                 <div className="p-3.5 space-y-1">
                                   <b className="font-['Josefin_Sans',sans-serif] text-[15px] text-[#1f3734] block">
-                                    {vis.title}
+                                    <Tr>{vis.title}</Tr>
                                   </b>
                                   <p className="text-[12.5px] text-[#5E6461] leading-[1.45]">
-                                    {vis.desc}
+                                    <Tr>{vis.desc}</Tr>
                                   </p>
                                 </div>
                               </div>
@@ -676,7 +679,7 @@ export const InteractiveServicesGrid: React.FC = () => {
 
                         {/* Surrounding Context Notice */}
                         <div className="p-5 rounded-[10px] bg-white border-l-4 border-[#476565] text-[14px] text-[#5E6461] leading-[1.65] shadow-2xs">
-                          <strong className="text-[#1f3734] font-semibold">Surrounding Context:</strong> Standard renders include basic illustrative landscaping and surroundings. Accurate site reconstruction, survey-based terrain and detailed contextual modelling can be quoted separately.
+                          <strong className="text-[#1f3734] font-semibold"><Tr>Surrounding Context:</Tr></strong> <Tr>Standard renders include basic illustrative landscaping and surroundings. Accurate site reconstruction, survey-based terrain and detailed contextual modelling can be quoted separately.</Tr>
                         </div>
                       </div>
                     )}
@@ -688,7 +691,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                       <div className="space-y-10">
                         {/* Section Introduction */}
                         <p className="text-[15.5px] sm:text-[16.5px] text-[#5E6461] leading-[1.7] max-w-4xl">
-                          Help buyers understand how a property is organised, from individual rooms to the overall development.
+                          <Tr>Help buyers understand how a property is organised, from individual rooms to the overall development.</Tr>
                         </p>
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
@@ -697,15 +700,15 @@ export const InteractiveServicesGrid: React.FC = () => {
                             <div className="space-y-4">
                               <div className="flex items-baseline justify-between gap-2 border-b border-[#E4DED5] pb-3">
                                 <h4 className="font-['Josefin_Sans',sans-serif] text-[20px] sm:text-[22px] font-semibold text-[#1f3734]">
-                                  Furnished 3D Floor Plan
+                                  <Tr>Furnished 3D Floor Plan</Tr>
                                 </h4>
                                 <span className="text-[17.5px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif] shrink-0">
-                                  €60 / floor plan
+                                  <Tr>€60 / floor plan</Tr>
                                 </span>
                               </div>
 
                               <p className="text-[14.5px] text-[#5E6461] leading-[1.6]">
-                                A furnished, top-down view that makes the layout easy to understand.
+                                <Tr>A furnished, top-down view that makes the layout easy to understand.</Tr>
                               </p>
 
                               {/* Large Image */}
@@ -713,7 +716,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                                 <FallbackImage
                                   src={media("/assets/Shoebox Render (3D Floor Plan).jpg")}
                                   fallbacks={[media('/assets/Floorplan.jpg')]}
-                                  alt="Furnished 3D Floor Plan"
+                                  alt={tr("Furnished 3D Floor Plan")}
                                   className="w-full h-full object-cover"
                                 />
                               </div>
@@ -722,15 +725,15 @@ export const InteractiveServicesGrid: React.FC = () => {
                               <ul className="space-y-2.5 pt-1 text-[13.5px] text-[#5E6461]">
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>Open-roof 3D view with furniture scaled to the layout.</span>
+                                  <span><Tr>Open-roof 3D view with furniture scaled to the layout.</Tr></span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>Clear room divisions, entrances and circulation.</span>
+                                  <span><Tr>Clear room divisions, entrances and circulation.</Tr></span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>Optional dimensions and room labels.</span>
+                                  <span><Tr>Optional dimensions and room labels.</Tr></span>
                                 </li>
                               </ul>
                             </div>
@@ -741,22 +744,22 @@ export const InteractiveServicesGrid: React.FC = () => {
                             <div className="space-y-4">
                               <div className="flex items-baseline justify-between gap-2 border-b border-[#E4DED5] pb-3">
                                 <h4 className="font-['Josefin_Sans',sans-serif] text-[20px] sm:text-[22px] font-semibold text-[#1f3734]">
-                                  Bird’s-eye Render
+                                  <Tr>Bird’s-eye Render</Tr>
                                 </h4>
                                 <span className="text-[16px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif] shrink-0">
-                                  Quoted per project
+                                  <Tr>Quoted per project</Tr>
                                 </span>
                               </div>
 
                               <p className="text-[14.5px] text-[#5E6461] leading-[1.6]">
-                                An elevated view of the building, site layout and surrounding area.
+                                <Tr>An elevated view of the building, site layout and surrounding area.</Tr>
                               </p>
 
                               {/* Large Image */}
                               <div className="rounded-[10px] overflow-hidden aspect-[16/10] bg-[#253331] border border-[#E4DED5]">
                                 <img decoding="async"
                                   src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85"
-                                  alt="Bird's-Eye Render"
+                                  alt={tr("Bird's-Eye Render")}
                                   className="w-full h-full object-cover"
                                   loading="lazy"
                                 />
@@ -766,19 +769,19 @@ export const InteractiveServicesGrid: React.FC = () => {
                               <ul className="space-y-2.5 pt-1 text-[13.5px] text-[#5E6461]">
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>Buildings and overall site arrangement.</span>
+                                  <span><Tr>Buildings and overall site arrangement.</Tr></span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>Access roads, parking and outdoor spaces.</span>
+                                  <span><Tr>Access roads, parking and outdoor spaces.</Tr></span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>Landscaping and surrounding context.</span>
+                                  <span><Tr>Landscaping and surrounding context.</Tr></span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>Suitable for residential developments and larger sites.</span>
+                                  <span><Tr>Suitable for residential developments and larger sites.</Tr></span>
                                 </li>
                               </ul>
                             </div>
@@ -794,21 +797,21 @@ export const InteractiveServicesGrid: React.FC = () => {
                       <div className="space-y-10">
                         {/* Section Introduction */}
                         <p className="text-[15.5px] sm:text-[16.5px] text-[#5E6461] leading-[1.7] max-w-4xl">
-                          Let buyers experience a property at their own pace, even before construction is complete.
+                          <Tr>Let buyers experience a property at their own pace, even before construction is complete.</Tr>
                         </p>
 
                         {/* Product 1 — 360° Interior Render Card */}
                         <div className="bg-white rounded-[12px] p-6 border border-[#E4DED5] shadow-2xs">
                           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[#E4DED5] pb-3 mb-3">
                             <h4 className="font-['Josefin_Sans',sans-serif] text-[20px] font-semibold text-[#1f3734]">
-                              Product 1 — 360° Interior Render
+                              <Tr>Product 1 — 360° Interior Render</Tr>
                             </h4>
                             <span className="text-[17.5px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif] shrink-0">
-                              €55 / panorama
+                              <Tr>€55 / panorama</Tr>
                             </span>
                           </div>
                           <p className="text-[14.5px] text-[#5E6461] leading-[1.6]">
-                            A high-resolution 360° view that lets viewers look around an interior space.
+                            <Tr>A high-resolution 360° view that lets viewers look around an interior space.</Tr>
                           </p>
                         </div>
 
@@ -817,45 +820,45 @@ export const InteractiveServicesGrid: React.FC = () => {
                           <div className="lg:col-span-5 space-y-5">
                             <div>
                               <h4 className="font-['Josefin_Sans',sans-serif] text-[20px] font-semibold text-[#1f3734]">
-                                Interactive Virtual Tours
+                                <Tr>Interactive Virtual Tours</Tr>
                               </h4>
                               <p className="text-[14px] text-[#5E6461] mt-1 leading-[1.6]">
-                                Connect multiple panoramas to create a guided, room-to-room experience.
+                                <Tr>Connect multiple panoramas to create a guided, room-to-room experience.</Tr>
                               </p>
                             </div>
 
                             {/* Available Features */}
                             <div className="space-y-2">
                               <span className="text-[12px] font-bold uppercase tracking-wider text-[#7D8280] block font-['Josefin_Sans',sans-serif]">
-                                Available Features
+                                <Tr>Available Features</Tr>
                               </span>
                               <ul className="space-y-2.5 text-[13.5px] text-[#5E6461]">
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>Navigation hotspots between connected spaces.</span>
+                                  <span><Tr>Navigation hotspots between connected spaces.</Tr></span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>Floor-plan minimap for easier orientation.</span>
+                                  <span><Tr>Floor-plan minimap for easier orientation.</Tr></span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>High-resolution panorama output, including 8K where supported and specified.</span>
+                                  <span><Tr>High-resolution panorama output, including 8K where supported and specified.</Tr></span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>Responsive viewing across supported devices.</span>
+                                  <span><Tr>Responsive viewing across supported devices.</Tr></span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                   <Check className="w-4 h-4 text-[#476565] shrink-0 mt-0.5" />
-                                  <span>Website embedding and sharing options, subject to platform compatibility.</span>
+                                  <span><Tr>Website embedding and sharing options, subject to platform compatibility.</Tr></span>
                                 </li>
                               </ul>
                             </div>
 
                             {/* Commercial Note */}
                             <div className="p-3.5 rounded-[8px] bg-white border border-[#E4DED5] text-[12.5px] text-[#5E6461] leading-[1.5]">
-                              <strong className="text-[#1f3734]">Commercial note:</strong> Interactive tour setup and additional features are quoted according to project scope.
+                              <strong className="text-[#1f3734]"><Tr>Commercial note:</Tr></strong> <Tr>Interactive tour setup and additional features are quoted according to project scope.</Tr>
                             </div>
 
                             {/* CTA Button: Launch 360° Virtual Tour Showcase */}
@@ -867,9 +870,9 @@ export const InteractiveServicesGrid: React.FC = () => {
                               >
                                 <Compass className="w-4 h-4 text-[#D96D47]" />
                                 <span>
-                                  {isTourActive
+                                  <Tr>{isTourActive
                                     ? 'Close Virtual Tour Showcase'
-                                    : 'Launch 360° Virtual Tour Showcase'}
+                                    : 'Launch 360° Virtual Tour Showcase'}</Tr>
                                 </span>
                               </button>
                             </div>
@@ -888,7 +891,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                               >
                                 <img loading="lazy" decoding="async"
                                   src={media("/virtual-tour/preview.jpg")}
-                                  alt="360 Tour Preview"
+                                  alt={tr("360 Tour Preview")}
                                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 />
                                 <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-3 text-white">
@@ -896,7 +899,7 @@ export const InteractiveServicesGrid: React.FC = () => {
                                     <Compass className="w-7 h-7 text-[#D96D47] group-hover:text-white" />
                                   </div>
                                   <span className="text-[14.5px] font-semibold">
-                                    Click to launch live interactive 360° tour
+                                    <Tr>Click to launch live interactive 360° tour</Tr>
                                   </span>
                                 </div>
                               </div>

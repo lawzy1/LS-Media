@@ -132,7 +132,7 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
                           type="button"
                           onClick={togglePlay16x9}
                           className="p-1.5 hover:text-[#E9653B] transition-colors cursor-pointer"
-                          title={isPlaying16x9 ? 'Pause' : 'Play'}
+                          title={tr(isPlaying16x9 ? 'Pause' : 'Play')}
                         >
                           {isPlaying16x9 ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
                         </button>
@@ -140,7 +140,7 @@ export const PropertyMaterialsShowcase: React.FC<PropertyMaterialsShowcaseProps>
                           type="button"
                           onClick={() => setIsMuted16x9(!isMuted16x9)}
                           className="p-1.5 hover:text-[#E9653B] transition-colors cursor-pointer"
-                          title={isMuted16x9 ? 'Unmute' : 'Mute'}
+                          title={tr(isMuted16x9 ? 'Unmute' : 'Mute')}
                         >
                           {isMuted16x9 ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                         </button>

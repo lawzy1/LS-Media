@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../../components/ui/Tr';
 import React, { useState, useRef, useEffect } from 'react';
 import { useMockStore } from '../../data/mockStore';
 import {
@@ -20,6 +22,7 @@ import { InteractiveServicesGrid } from '../../components/services/InteractiveSe
 import { PageHeader } from '../../components/layout/PageHeader';
 
 export const ServicesPage: React.FC = () => {
+  const { tr } = useLanguage();
   const { openQuoteModal } = useMockStore();
 
   // State to track which service group is expanded (accordion or independent)
@@ -106,7 +109,7 @@ export const ServicesPage: React.FC = () => {
     <div className="bg-[#FAF8F4] text-[#253331] min-h-screen selection:bg-[#E9653B] selection:text-white">
       {/* 1. Shared PageHeader with approved Title & Subtitle */}
       <PageHeader
-        title="Our Services"
+        title={tr("Our Services")}
         subtitle="Everything you need to present, promote and bring your property to life."
       />
 
@@ -124,10 +127,10 @@ export const ServicesPage: React.FC = () => {
             {/* Header / Intro */}
             <div className="max-w-3xl">
               <h2 className="font-['Josefin_Sans',sans-serif] text-[28px] sm:text-[34px] font-semibold text-[#1f3734] tracking-[-0.02em] leading-[1.2]">
-                3D Rendering
+                <Tr>3D Rendering</Tr>
               </h2>
               <p className="mt-2 text-[16px] sm:text-[17px] text-[#5E6461] font-normal leading-[1.6]">
-                Photorealistic interiors and exteriors, crafted to bring your vision to life.
+                <Tr>Photorealistic interiors and exteriors, crafted to bring your vision to life.</Tr>
               </p>
             </div>
 
@@ -148,10 +151,10 @@ export const ServicesPage: React.FC = () => {
             {/* Header / Intro */}
             <div className="max-w-3xl">
               <h2 className="text-[28px] sm:text-[34px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.2]">
-                Photo &amp; Video Editing
+                <Tr>Photo &amp; Video Editing</Tr>
               </h2>
               <p className="mt-2 text-[16px] sm:text-[17px] text-[#5E6461] font-normal leading-[1.6]">
-                Professional photo and video editing for real estate and architecture.
+                <Tr>Professional photo and video editing for real estate and architecture.</Tr>
               </p>
             </div>
 
@@ -168,7 +171,7 @@ export const ServicesPage: React.FC = () => {
                 aria-expanded={expandedGroups['photo-video']}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#3E6665]/30 bg-[#FAF8F4] text-[#3E6665] hover:bg-[#3E6665]/10 hover:border-[#3E6665] text-[14px] font-semibold transition-all duration-200 cursor-pointer"
               >
-                <span>{expandedGroups['photo-video'] ? 'Read less' : 'Read more'}</span>
+                <span><Tr>{expandedGroups['photo-video'] ? 'Read less' : 'Read more'}</Tr></span>
                 {expandedGroups['photo-video'] ? (
                   <ChevronUp className="w-4 h-4 text-[#3E6665]" />
                 ) : (
@@ -187,24 +190,24 @@ export const ServicesPage: React.FC = () => {
             >
               <div className="space-y-6 text-[#5E6461] text-[15px] sm:text-[16px] leading-[1.7] max-w-4xl">
                 <p>
-                  Our editors bring over 10 years of experience working with photographers, property professionals and media companies across Europe.
+                  <Tr>Our editors bring over 10 years of experience working with photographers, property professionals and media companies across Europe.</Tr>
                 </p>
                 <p>
-                  Send us your raw photos along with references for your preferred lighting and exposure. We’ll deliver your edited images within one working day.
+                  <Tr>Send us your raw photos along with references for your preferred lighting and exposure. We’ll deliver your edited images within one working day.</Tr>
                 </p>
                 <p>
-                  Try our photo editing service with a free test edit of up to 15 photos and see how we match your preferred style.
+                  <Tr>Try our photo editing service with a free test edit of up to 15 photos and see how we match your preferred style.</Tr>
                 </p>
 
                 <p className="text-[13.5px] italic text-[#5E6461]/90 bg-[#FAF8F4] p-3.5 rounded-[6px] border-l-2 border-[#3E6665]">
-                  Please note: The one-working-day turnaround applies to photo editing only. Video editing has a 48-hour turnaround.
+                  <Tr>Please note: The one-working-day turnaround applies to photo editing only. Video editing has a 48-hour turnaround.</Tr>
                 </p>
 
                 {/* Turnaround SLA (Price removed, only turnaround 24h) */}
                 <div className="pt-2">
                   <div className="bg-[#FAF8F4] p-4 rounded-[8px] border border-[#E4DED5] max-w-xs">
                     <span className="text-[12px] font-semibold text-[#5E6461] uppercase tracking-wider block">
-                      Turnaround:
+                      <Tr>Turnaround:</Tr>
                     </span>
                     <div className="flex items-center gap-1.5 mt-1">
                       <Clock className="w-4 h-4 text-[#E9653B] shrink-0" />
@@ -218,32 +221,32 @@ export const ServicesPage: React.FC = () => {
                 {/* What's included checklist */}
                 <div className="pt-2">
                   <span className="text-[12px] font-semibold text-[#253331] uppercase tracking-wider block mb-3">
-                    What&apos;s included in this group:
+                    <Tr>What&apos;s included in this group:</Tr>
                   </span>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[14.5px]">
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#3E6665] shrink-0 mt-1" />
-                      <span>Exposure blending and window pulls</span>
+                      <span><Tr>Exposure blending and window pulls</Tr></span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#3E6665] shrink-0 mt-1" />
-                      <span>Vertical alignment &amp; architectural lens correction</span>
+                      <span><Tr>Vertical alignment &amp; architectural lens correction</Tr></span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#3E6665] shrink-0 mt-1" />
-                      <span>Realistic sky replacement with matching reflections</span>
+                      <span><Tr>Realistic sky replacement with matching reflections</Tr></span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#3E6665] shrink-0 mt-1" />
-                      <span>Cinematic walkthrough pacing, color grading &amp; music</span>
+                      <span><Tr>Cinematic walkthrough pacing, color grading &amp; music</Tr></span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#3E6665] shrink-0 mt-1" />
-                      <span>16:9 widescreen 4K masters &amp; 9:16 vertical reels</span>
+                      <span><Tr>16:9 widescreen 4K masters &amp; 9:16 vertical reels</Tr></span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#3E6665] shrink-0 mt-1" />
-                      <span>Dedicated lead editor for long-term consistency</span>
+                      <span><Tr>Dedicated lead editor for long-term consistency</Tr></span>
                     </li>
                   </ul>
                 </div>
@@ -264,10 +267,10 @@ export const ServicesPage: React.FC = () => {
             {/* Header / Intro */}
             <div className="max-w-3xl">
               <h2 className="text-[28px] sm:text-[34px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.2]">
-                Architectural Animation
+                <Tr>Architectural Animation</Tr>
               </h2>
               <p className="mt-2 text-[16px] sm:text-[17px] text-[#5E6461] font-normal leading-[1.6]">
-                Architectural animation videos to showcase your project with motion, atmosphere and music.
+                <Tr>Architectural animation videos to showcase your project with motion, atmosphere and music.</Tr>
               </p>
             </div>
 
@@ -275,7 +278,7 @@ export const ServicesPage: React.FC = () => {
             <div className="relative aspect-[16/9] max-w-5xl rounded-[8px] overflow-hidden bg-[#253331] border border-[#E4DED5] group">
               <img decoding="async"
                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85"
-                alt="Architectural Animation Video Preview"
+                alt={tr("Architectural Animation Video Preview")}
                 className="w-full h-full object-cover brightness-95 group-hover:scale-[1.02] transition-transform duration-700"
                 loading="lazy"
               />
@@ -285,8 +288,8 @@ export const ServicesPage: React.FC = () => {
                 </div>
               </div>
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-[13px] backdrop-blur-xs bg-black/40 px-3.5 py-2 rounded-[6px]">
-                <span className="font-medium">Cinematic 3D Flythrough &amp; Motion Preview</span>
-                <span className="text-white/80">4K Master • 16:9 &amp; 9:16 Social Reel</span>
+                <span className="font-medium"><Tr>Cinematic 3D Flythrough &amp; Motion Preview</Tr></span>
+                <span className="text-white/80"><Tr>4K Master • 16:9 &amp; 9:16 Social Reel</Tr></span>
               </div>
             </div>
 
@@ -298,7 +301,7 @@ export const ServicesPage: React.FC = () => {
                 aria-expanded={expandedGroups['animation']}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#3E6665]/30 bg-[#FAF8F4] text-[#3E6665] hover:bg-[#3E6665]/10 hover:border-[#3E6665] text-[14px] font-semibold transition-all duration-200 cursor-pointer"
               >
-                <span>{expandedGroups['animation'] ? 'Read less' : 'Read more'}</span>
+                <span><Tr>{expandedGroups['animation'] ? 'Read less' : 'Read more'}</Tr></span>
                 {expandedGroups['animation'] ? (
                   <ChevronUp className="w-4 h-4 text-[#3E6665]" />
                 ) : (
@@ -317,30 +320,30 @@ export const ServicesPage: React.FC = () => {
             >
               <div className="space-y-6 text-[#5E6461] text-[15px] sm:text-[16px] leading-[1.7] max-w-4xl">
                 <p>
-                  Flythrough and walkthrough videos that bring architectural projects to life before
-                  construction begins.
+                  <Tr>Flythrough and walkthrough videos that bring architectural projects to life before
+                  construction begins.</Tr>
                 </p>
                 <p>
-                  Ideal for presentations to investors, marketing campaigns and social media.
+                  <Tr>Ideal for presentations to investors, marketing campaigns and social media.</Tr>
                 </p>
 
                 {/* Specs Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   <div className="bg-[#FAF8F4] p-4 rounded-[8px] border border-[#E4DED5]">
                     <span className="text-[12px] font-semibold text-[#5E6461] uppercase tracking-wider block">
-                      Turnaround SLA:
+                      <Tr>Turnaround SLA:</Tr>
                     </span>
                     <span className="text-[15px] font-semibold text-[#253331] mt-1 block">
-                      5 to 7 business days
+                      <Tr>5 to 7 business days</Tr>
                     </span>
                   </div>
 
                   <div className="bg-[#FAF8F4] p-4 rounded-[8px] border border-[#E4DED5]">
                     <span className="text-[12px] font-semibold text-[#5E6461] uppercase tracking-wider block">
-                      Deliverables:
+                      <Tr>Deliverables:</Tr>
                     </span>
                     <span className="text-[15px] font-semibold text-[#253331] mt-1 block">
-                      Full HD / 4K video, social media formats (16:9, 9:16)
+                      <Tr>Full HD / 4K video, social media formats (16:9, 9:16)</Tr>
                     </span>
                   </div>
                 </div>
@@ -360,14 +363,14 @@ export const ServicesPage: React.FC = () => {
           <div className="max-w-3xl">
             <div className="flex items-center gap-2.5 mb-2">
               <span className="text-[11px] uppercase tracking-wider bg-[#F2EDE5] px-2.5 py-0.5 rounded-full text-[#5E6461] font-semibold">
-                Under development / Coming soon
+                <Tr>Under development / Coming soon</Tr>
               </span>
             </div>
             <h2 className="text-[24px] sm:text-[28px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.2]">
-              Floor Plans
+              <Tr>Floor Plans</Tr>
             </h2>
             <p className="mt-2 text-[15px] sm:text-[16px] text-[#5E6461] font-normal leading-[1.6]">
-              Clear and accurate 2D and 3D floor plans for real estate listings and architectural presentations. Redrawn from your CAD files, sketches, or blueprints with dimensions and room labels.
+              <Tr>Clear and accurate 2D and 3D floor plans for real estate listings and architectural presentations. Redrawn from your CAD files, sketches, or blueprints with dimensions and room labels.</Tr>
             </p>
           </div>
         </section>
@@ -383,14 +386,14 @@ export const ServicesPage: React.FC = () => {
           <div className="max-w-3xl">
             <div className="flex items-center gap-2.5 mb-2">
               <span className="text-[11px] uppercase tracking-wider bg-[#F2EDE5] px-2.5 py-0.5 rounded-full text-[#5E6461] font-semibold">
-                Under development / Coming soon
+                <Tr>Under development / Coming soon</Tr>
               </span>
             </div>
             <h2 className="text-[24px] sm:text-[28px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.2]">
-              Interior design/ Home styling
+              <Tr>Interior design/ Home styling</Tr>
             </h2>
             <p className="mt-2 text-[15px] sm:text-[16px] text-[#5E6461] font-normal leading-[1.6]">
-              Curated furniture moodboards, material textures, paint palettes, and room styling advice to elevate properties and prepare spaces for listing or 3D production.
+              <Tr>Curated furniture moodboards, material textures, paint palettes, and room styling advice to elevate properties and prepare spaces for listing or 3D production.</Tr>
             </p>
           </div>
         </section>
@@ -406,14 +409,14 @@ export const ServicesPage: React.FC = () => {
           <div className="max-w-3xl">
             <div className="flex items-center gap-2.5 mb-2">
               <span className="text-[11px] uppercase tracking-wider bg-[#F2EDE5] px-2.5 py-0.5 rounded-full text-[#5E6461] font-semibold">
-                Under development / Coming soon
+                <Tr>Under development / Coming soon</Tr>
               </span>
             </div>
             <h2 className="text-[24px] sm:text-[28px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.2]">
-              Photo &amp; videography
+              <Tr>Photo &amp; videography</Tr>
             </h2>
             <p className="mt-2 text-[15px] sm:text-[16px] text-[#5E6461] font-normal leading-[1.6]">
-              On-site professional real estate photography and drone videography for residential, hospitality, and commercial listings.
+              <Tr>On-site professional real estate photography and drone videography for residential, hospitality, and commercial listings.</Tr>
             </p>
           </div>
         </section>

@@ -1,4 +1,6 @@
 'use client';
+import { Tr } from '../ui/Tr';
+import { useLanguage } from '../../context/LanguageContext';
 import { media } from '../../lib/media';
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react';
@@ -114,6 +116,7 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
   slides = DEFAULT_SLIDES,
   className = '',
 }) => {
+  const { tr } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
@@ -241,7 +244,7 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
         <div
           ref={containerRef}
           role="slider"
-          aria-label="Before and after comparison slider"
+          aria-label={tr("Before and after comparison slider")}
           aria-valuenow={Math.round(sliderPosition)}
           aria-valuemin={0}
           aria-valuemax={100}
@@ -254,7 +257,7 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
           {/* After Image (Full background) */}
           <img decoding="async"
             src={currentAfterSrc}
-            alt={`${currentSlide.title} After`}
+            alt={`${tr(currentSlide.title)} ${tr("After").toLowerCase()}`}
             onError={handleAfterError}
             referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -268,7 +271,7 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
           >
             <img decoding="async"
               src={currentBeforeSrc}
-              alt={`${currentSlide.title} Before`}
+              alt={`${tr(currentSlide.title)} ${tr("Before").toLowerCase()}`}
               onError={handleBeforeError}
               referrerPolicy="no-referrer"
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -277,13 +280,13 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
 
             {/* Before Badge */}
             <div className="absolute top-4 left-4 px-3 py-1 rounded-[6px] bg-[#253331]/90 text-[#FAF8F4] text-xs font-semibold backdrop-blur-xs shadow-xs border border-white/10">
-              {currentSlide.beforeLabel || 'Before'}
+              <Tr>{currentSlide.beforeLabel || 'Before'}</Tr>
             </div>
           </div>
 
           {/* After Badge */}
           <div className="absolute top-4 right-4 px-3 py-1 rounded-[6px] bg-[#E9653B]/95 text-white text-xs font-semibold backdrop-blur-xs shadow-xs">
-            {currentSlide.afterLabel || 'After'}
+            <Tr>{currentSlide.afterLabel || 'After'}</Tr>
           </div>
 
           {/* Vertical Divider Line */}
@@ -310,7 +313,7 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
           <button
             type="button"
             onClick={goToPrev}
-            aria-label="Previous comparison slide"
+            aria-label={tr("Previous comparison slide")}
             className="p-2 rounded-full border border-[#E4DED5] bg-white text-[#253331] hover:bg-[#FAF8F4] hover:border-[#3E6665] transition-colors cursor-pointer shadow-2xs"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -326,7 +329,7 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
                   setCurrentIndex(idx);
                   setSliderPosition(50);
                 }}
-                aria-label={`Go to slide ${idx + 1}: ${s.title}`}
+                aria-label={`${tr("Go to slide")} ${idx + 1}: ${tr(s.title)}`}
                 className={`h-2 transition-all rounded-full cursor-pointer ${
                   idx === currentIndex
                     ? 'w-6 bg-[#3E6665]'
@@ -339,7 +342,7 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
           <button
             type="button"
             onClick={goToNext}
-            aria-label="Next comparison slide"
+            aria-label={tr("Next comparison slide")}
             className="p-2 rounded-full border border-[#E4DED5] bg-white text-[#253331] hover:bg-[#FAF8F4] hover:border-[#3E6665] transition-colors cursor-pointer shadow-2xs"
           >
             <ChevronRight className="w-4 h-4" />

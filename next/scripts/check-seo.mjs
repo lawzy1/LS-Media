@@ -65,6 +65,13 @@ check('AC-2', 'sitemap.xml does not list /order', !sitemap.includes('/order'));
     check('AC-1', `/${l} home heading is translated (differs from English)`, Boolean(h1(html)) && h1(html) !== h1(en));
     check('AC-1', `/${l} home no longer contains the English hero text`, !html.includes('Real estate media that makes listings stand out'));
   }
+  for (const page of ['/services', '/pricing', '/contact', '/about']) {
+    const enHtml = (await get(`/en${page}`)).html;
+    for (const l of ['nl', 'es']) {
+      const html = (await get(`/${l}${page}`)).html;
+      check('AC-1', `/${l}${page} heading is translated (differs from English)`, Boolean(h1(html)) && h1(html) !== h1(enHtml));
+    }
+  }
   for (const l of locales) {
     const html = (await get(`/${l}`)).html;
     const links = new Set([...html.matchAll(/<a [^>]*href="(\/(?:en|nl|es)(?:\/[^"#]*)?)"/g)].map((m) => m[1]));
