@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
 import { media } from '../../lib/media';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
@@ -25,6 +27,7 @@ interface ProjectedHotspot {
 }
 
 export const VirtualTourViewer: React.FC = () => {
+  const { tr } = useLanguage();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasContainerRef = useRef<HTMLDivElement | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
@@ -329,7 +332,7 @@ export const VirtualTourViewer: React.FC = () => {
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/40 backdrop-blur-xs pointer-events-none transition-opacity">
           <div className="flex items-center gap-3 px-4 py-2.5 rounded-[8px] bg-[#253331]/90 text-white text-[13.5px] font-medium shadow-md border border-white/10">
             <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-            <span>Loading 360° space...</span>
+            <span><Tr>Loading 360° space...</Tr></span>
           </div>
         </div>
       )}
@@ -362,7 +365,7 @@ export const VirtualTourViewer: React.FC = () => {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E9653B] group-hover:bg-white" />
                 </div>
                 <span className="text-[12px] font-semibold tracking-wide uppercase whitespace-nowrap">
-                  {hotspot.title}
+                  <Tr>{hotspot.title}</Tr>
                 </span>
                 <ChevronRight className="w-3.5 h-3.5 opacity-80" />
               </button>
@@ -376,9 +379,9 @@ export const VirtualTourViewer: React.FC = () => {
         {/* Current Space Badge */}
         <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md text-white border border-white/15 pointer-events-auto shadow-sm">
           <span className="w-2 h-2 rounded-full bg-[#E9653B] animate-pulse" />
-          <span className="text-[13px] font-semibold text-white">{currentScene.title}</span>
+          <span className="text-[13px] font-semibold text-white"><Tr>{currentScene.title}</Tr></span>
           <span className="text-[11.5px] text-white/60 uppercase tracking-wider font-mono">
-            &bull; {currentScene.category}
+            &bull; <Tr>{currentScene.category}</Tr>
           </span>
         </div>
 
@@ -393,7 +396,7 @@ export const VirtualTourViewer: React.FC = () => {
                 ? 'bg-[#E9653B] text-white border-[#E9653B]'
                 : 'bg-black/70 hover:bg-black/90 text-white border-white/20'
             }`}
-            title="Toggle Floor Plan / Map"
+            title={tr("Toggle Floor Plan / Map")}
           >
             <Map className="w-4 h-4" />
           </button>
@@ -407,7 +410,7 @@ export const VirtualTourViewer: React.FC = () => {
                 ? 'bg-[#3E6665] text-white border-[#3E6665]'
                 : 'bg-black/70 hover:bg-black/90 text-white border-white/20'
             }`}
-            title={isAutoRotate ? 'Stop auto-rotate' : 'Start auto-rotate'}
+            title={tr(isAutoRotate ? 'Stop auto-rotate' : 'Start auto-rotate')}
           >
             <RotateCw className={`w-4 h-4 ${isAutoRotate ? 'animate-spin' : ''}`} />
           </button>
@@ -417,7 +420,7 @@ export const VirtualTourViewer: React.FC = () => {
             type="button"
             onClick={() => handleZoom(-10)}
             className="p-2 rounded-[8px] bg-black/70 hover:bg-black/90 text-white border border-white/20 transition-colors cursor-pointer shadow-sm"
-            title="Zoom in"
+            title={tr("Zoom in")}
           >
             <ZoomIn className="w-4 h-4" />
           </button>
@@ -427,7 +430,7 @@ export const VirtualTourViewer: React.FC = () => {
             type="button"
             onClick={() => handleZoom(10)}
             className="p-2 rounded-[8px] bg-black/70 hover:bg-black/90 text-white border border-white/20 transition-colors cursor-pointer shadow-sm"
-            title="Zoom out"
+            title={tr("Zoom out")}
           >
             <ZoomOut className="w-4 h-4" />
           </button>
@@ -437,7 +440,7 @@ export const VirtualTourViewer: React.FC = () => {
             type="button"
             onClick={toggleFullscreen}
             className="p-2 rounded-[8px] bg-black/70 hover:bg-black/90 text-white border border-white/20 transition-colors cursor-pointer shadow-sm"
-            title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+            title={tr(isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen')}
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -449,7 +452,7 @@ export const VirtualTourViewer: React.FC = () => {
         <div className="absolute top-16 right-4 z-30 w-72 sm:w-80 rounded-[10px] overflow-hidden bg-[#253331]/95 text-white border border-white/20 shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/10 bg-black/40">
             <span className="text-[12px] font-semibold uppercase tracking-wider text-white/90">
-              Architectural Site Map
+              <Tr>Architectural Site Map</Tr>
             </span>
             <button
               type="button"
@@ -463,11 +466,11 @@ export const VirtualTourViewer: React.FC = () => {
             <div className="relative rounded-[6px] overflow-hidden border border-white/10 bg-black aspect-4/3">
               <img loading="lazy" decoding="async"
                 src={media("/virtual-tour/preview.jpg")}
-                alt="Floor plan preview"
+                alt={tr("Floor plan preview")}
                 className="w-full h-full object-contain"
               />
               <div className="absolute bottom-2 left-2 right-2 px-2 py-1 rounded bg-black/70 backdrop-blur-xs text-[11px] text-white/80 text-center">
-                Viewing: <strong className="text-white font-semibold">{currentScene.title}</strong>
+                <Tr>Viewing:</Tr> <strong className="text-white font-semibold"><Tr>{currentScene.title}</Tr></strong>
               </div>
             </div>
           </div>
@@ -480,7 +483,7 @@ export const VirtualTourViewer: React.FC = () => {
           <div className="flex items-center justify-between gap-3 mb-1.5 px-1.5 text-[11.5px] text-white/80">
             <div className="flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5 text-[#E9653B]" />
-              <span className="font-semibold text-white">Select room or view:</span>
+              <span className="font-semibold text-white"><Tr>Select room or view:</Tr></span>
             </div>
             {/* Category Filter Pills */}
             <div className="flex items-center gap-1">
@@ -495,7 +498,7 @@ export const VirtualTourViewer: React.FC = () => {
                       : 'text-white/60 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  {cat}
+                  <Tr>{cat}</Tr>
                 </button>
               ))}
             </div>
@@ -519,13 +522,13 @@ export const VirtualTourViewer: React.FC = () => {
                   <div className="aspect-16/10 w-full overflow-hidden bg-black/40">
                     <img loading="lazy" decoding="async"
                       src={scene.thumbnail}
-                      alt={scene.title}
+                      alt={tr(scene.title as string)}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                   <div className="px-1.5 py-1 bg-black/85">
                     <span className="block text-[11px] font-semibold text-white truncate">
-                      {scene.title}
+                      <Tr>{scene.title}</Tr>
                     </span>
                   </div>
                 </button>

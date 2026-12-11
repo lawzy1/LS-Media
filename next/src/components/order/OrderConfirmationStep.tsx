@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
 import React from 'react';
 import {
   CheckCircle,
@@ -24,6 +26,7 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
   onNewOrder,
   onGoHome,
 }) => {
+  const { tr } = useLanguage();
   const handlePrint = () => {
     window.print();
   };
@@ -36,13 +39,13 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
           <CheckCircle className="w-9 h-9 stroke-[2.25]" />
         </div>
         <div className="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider">
-          Order Successfully Received
+          <Tr>Order Successfully Received</Tr>
         </div>
         <h1 className="font-['Josefin_Sans',sans-serif] text-3xl sm:text-4xl font-bold text-[#253331]">
-          Thank You, {order.projectInfo.fullName}!
+          <Tr>Thank You,</Tr> <Tr>{order.projectInfo.fullName}</Tr>!
         </h1>
         <p className="text-sm text-stone-600 max-w-lg mx-auto">
-          Your project order has been logged into the LS Media production system. Our architectural team is reviewing your files.
+          <Tr>Your project order has been logged into the LS Media production system. Our architectural team is reviewing your files.</Tr>
         </p>
       </div>
 
@@ -51,25 +54,25 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-stone-200 gap-4">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400 block mb-1">
-              Official Project Order Reference
+              <Tr>Official Project Order Reference</Tr>
             </span>
             <div className="font-mono text-2xl font-bold text-[#D96D47] tracking-wider">
               {order.referenceCode}
             </div>
             <div className="text-xs text-stone-500 mt-1">
-              Project: <strong className="text-stone-800">{order.projectInfo.projectName}</strong> &bull; {order.projectInfo.propertyLocation}
+              <Tr>Project:</Tr> <strong className="text-stone-800"><Tr>{order.projectInfo.projectName}</Tr></strong> &bull; <Tr>{order.projectInfo.propertyLocation}</Tr>
             </div>
           </div>
 
           <div className="sm:text-right">
             <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400 block mb-1">
-              Total Order Value
+              <Tr>Total Order Value</Tr>
             </span>
             <div className="font-['Josefin_Sans',sans-serif] text-3xl font-bold text-[#253331]">
               €{order.estimatedTotal.toFixed(2)}
             </div>
             <span className="text-[10.5px] text-stone-400 font-medium">
-              Excl. IVA &bull; Invoice sent to {order.projectInfo.email}
+              <Tr>Excl. IVA &bull; Invoice sent to</Tr> <Tr>{order.projectInfo.email}</Tr>
             </span>
           </div>
         </div>
@@ -78,7 +81,7 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
         <div className="space-y-4">
           <h3 className="text-xs font-bold uppercase tracking-wider text-[#253331] flex items-center gap-2">
             <Clock className="w-4 h-4 text-[#D96D47]" />
-            <span>Next Steps in Production</span>
+            <span><Tr>Next Steps in Production</Tr></span>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -86,9 +89,9 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
               <div className="w-6 h-6 rounded-full bg-[#253331] text-white text-xs font-bold flex items-center justify-center">
                 1
               </div>
-              <h4 className="text-xs font-bold text-[#253331]">File &amp; CAD Review</h4>
+              <h4 className="text-xs font-bold text-[#253331]"><Tr>File &amp; CAD Review</Tr></h4>
               <p className="text-[11px] text-stone-500 leading-relaxed">
-                An art director verifies your blueprints, dimensions, and reference moodboard within 2 hours.
+                <Tr>An art director verifies your blueprints, dimensions, and reference moodboard within 2 hours.</Tr>
               </p>
             </div>
 
@@ -96,9 +99,9 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
               <div className="w-6 h-6 rounded-full bg-[#253331] text-white text-xs font-bold flex items-center justify-center">
                 2
               </div>
-              <h4 className="text-xs font-bold text-[#253331]">Formal Proforma Invoice</h4>
+              <h4 className="text-xs font-bold text-[#253331]"><Tr>Formal Proforma Invoice</Tr></h4>
               <p className="text-[11px] text-stone-500 leading-relaxed">
-                Invoice with bank transfer / SEPA / Stripe payment link issued to your billing address.
+                <Tr>Invoice with bank transfer / SEPA / Stripe payment link issued to your billing address.</Tr>
               </p>
             </div>
 
@@ -106,9 +109,9 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
               <div className="w-6 h-6 rounded-full bg-[#253331] text-white text-xs font-bold flex items-center justify-center">
                 3
               </div>
-              <h4 className="text-xs font-bold text-[#253331]">Draft Previews Delivered</h4>
+              <h4 className="text-xs font-bold text-[#253331]"><Tr>Draft Previews Delivered</Tr></h4>
               <p className="text-[11px] text-stone-500 leading-relaxed">
-                First draft visuals delivered for feedback according to your chosen delivery schedule.
+                <Tr>First draft visuals delivered for feedback according to your chosen delivery schedule.</Tr>
               </p>
             </div>
           </div>
@@ -117,7 +120,7 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
         {/* Ordered Items Breakdown */}
         <div className="space-y-3 pt-4 border-t border-stone-100">
           <h4 className="text-xs font-bold uppercase tracking-wider text-[#253331]">
-            Items Ordered ({order.items.length})
+            <Tr>Items Ordered (</Tr>{order.items.length})
           </h4>
 
           <div className="divide-y divide-stone-100 text-xs">
@@ -127,16 +130,16 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
                   <div className="w-10 h-10 rounded-lg overflow-hidden bg-stone-100 shrink-0">
                     <img loading="lazy" decoding="async"
                       src={item.thumbnail}
-                      alt={item.productName}
+                      alt={tr(item.productName as string)}
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <div>
                     <span className="font-bold text-stone-800">
-                      {item.quantity} &times; {item.productName}
+                      <Tr>{item.quantity}</Tr> &times; <Tr>{item.productName}</Tr>
                     </span>
                     <span className="text-[11px] text-stone-500 block">
-                      {item.specifications.interiorStyleName || item.specifications.roomType || 'Standard Specs'}
+                      <Tr>{item.specifications.interiorStyleName || item.specifications.roomType || 'Standard Specs'}</Tr>
                     </span>
                   </div>
                 </div>
@@ -149,7 +152,7 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
 
             {order.urgentSurcharge > 0 && (
               <div className="py-2.5 flex items-center justify-between text-[#D96D47] font-bold">
-                <span>Urgent 36h Rush Surcharge (+20%)</span>
+                <span><Tr>Urgent 36h Rush Surcharge (+20%)</Tr></span>
                 <span>+€{order.urgentSurcharge.toFixed(2)}</span>
               </div>
             )}
@@ -159,14 +162,14 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
         {/* Delivery Details */}
         <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1">
           <div className="font-semibold text-[#253331]">
-            Delivery Schedule: {order.deliveryPreference === 'urgent_36h' ? 'Urgent 36h Priority' : order.deliveryPreference === 'preferred_date' ? `Target Date: ${order.preferredDate}` : 'Standard Turnaround (3–5 working days)'}
+            <Tr>Delivery Schedule:</Tr> {order.deliveryPreference === 'urgent_36h' ? 'Urgent 36h Priority' : order.deliveryPreference === 'preferred_date' ? `Target Date: ${order.preferredDate}` : 'Standard Turnaround (3–5 working days)'}
           </div>
           {order.urgentApprovedNotice && (
-            <p className="text-amber-800 text-[11px]">{order.urgentApprovedNotice}</p>
+            <p className="text-amber-800 text-[11px]"><Tr>{order.urgentApprovedNotice}</Tr></p>
           )}
           {order.projectInfo.cloudStorageLink && (
             <p className="text-stone-500 truncate text-[11px]">
-              Files link: {order.projectInfo.cloudStorageLink}
+              <Tr>Files link:</Tr> <Tr>{order.projectInfo.cloudStorageLink}</Tr>
             </p>
           )}
         </div>
@@ -180,7 +183,7 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-xs font-bold transition-all cursor-pointer shadow-2xs"
         >
           <Printer className="w-4 h-4" />
-          <span>Print / Save Receipt</span>
+          <span><Tr>Print / Save Receipt</Tr></span>
         </button>
 
         <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -189,7 +192,7 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
             onClick={onNewOrder}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-xs font-bold transition-all cursor-pointer shadow-2xs"
           >
-            <span>Configure Another Project</span>
+            <span><Tr>Configure Another Project</Tr></span>
           </button>
 
           <button
@@ -197,7 +200,7 @@ export const OrderConfirmationStep: React.FC<OrderConfirmationStepProps> = ({
             onClick={onGoHome}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#253331] hover:bg-[#1A2421] text-white text-xs font-bold transition-all cursor-pointer shadow-sm"
           >
-            <span>Return to Home</span>
+            <span><Tr>Return to Home</Tr></span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>

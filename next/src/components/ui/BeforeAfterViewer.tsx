@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from './Tr';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { SlidersHorizontal, SplitSquareHorizontal, Eye, Maximize2, Minimize2 } from 'lucide-react';
 
@@ -23,6 +25,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
   aspectRatio = 'video',
   className = '',
 }) => {
+  const { tr } = useLanguage();
   const [mode, setMode] = useState<'slider' | 'side_by_side' | 'before' | 'after'>(defaultMode);
   const [sliderPos, setSliderPos] = useState<number>(50);
   const [isDragging, setIsDragging] = useState<boolean>(false);
@@ -99,7 +102,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Slider</span>
+            <span className="hidden sm:inline"><Tr>Slider</Tr></span>
           </button>
           <button
             type="button"
@@ -110,7 +113,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
                 : 'text-[#5E6461] hover:text-[#253331]'
             }`}
           >
-            Before
+            <Tr>Before</Tr>
           </button>
           <button
             type="button"
@@ -121,7 +124,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
                 : 'text-[#5E6461] hover:text-[#253331]'
             }`}
           >
-            After
+            <Tr>After</Tr>
           </button>
           <button
             type="button"
@@ -133,7 +136,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
             }`}
           >
             <SplitSquareHorizontal className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Side by Side</span>
+            <span className="hidden sm:inline"><Tr>Side by Side</Tr></span>
           </button>
         </div>
 
@@ -142,7 +145,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
           <button
             type="button"
             onClick={() => setIsNeutralGray(!isNeutralGray)}
-            title="Toggle 18% Neutral Gray background to check accurate color calibration"
+            title={tr("Toggle 18% Neutral Gray background to check accurate color calibration")}
             className={`px-2.5 py-1.5 rounded-[6px] text-xs border transition-colors flex items-center gap-1.5 cursor-pointer ${
               isNeutralGray
                 ? 'bg-[#253331] text-[#FAF8F4] border-[#253331]'
@@ -150,13 +153,13 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
-            <span className="text-[11px]">18% Gray</span>
+            <span className="text-[11px]"><Tr>18% Gray</Tr></span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsFullscreen(!isFullscreen)}
-            title={isFullscreen ? 'Minimize' : 'Fullscreen'}
+            title={tr(isFullscreen ? 'Minimize' : 'Fullscreen')}
             className="p-1.5 rounded-[6px] text-[#5E6461] hover:text-[#253331] bg-white border border-[#E4DED5] hover:bg-[#F2EDE5] transition-colors cursor-pointer"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -180,12 +183,12 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
           >
             <img loading="lazy" decoding="async"
               src={afterImage}
-              alt={afterLabel}
+              alt={tr(afterLabel)}
               referrerPolicy="no-referrer"
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             />
             <div className="absolute top-4 right-4 z-10 px-2.5 py-1 rounded-[6px] bg-[#253331]/90 text-[#FAF8F4] text-xs font-semibold backdrop-blur-xs border border-white/10">
-              {afterLabel}
+              <Tr>{afterLabel}</Tr>
             </div>
 
             <div
@@ -194,7 +197,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
             >
               <img loading="lazy" decoding="async"
                 src={beforeImage}
-                alt={beforeLabel}
+                alt={tr(beforeLabel)}
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 w-full h-full object-cover max-w-none"
                 style={{
@@ -202,7 +205,7 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
                 }}
               />
               <div className="absolute top-4 left-4 z-10 px-2.5 py-1 rounded-[6px] bg-[#253331]/90 text-[#FAF8F4] text-xs font-semibold backdrop-blur-xs border border-white/10">
-                {beforeLabel}
+                <Tr>{beforeLabel}</Tr>
               </div>
             </div>
 
@@ -222,12 +225,12 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
           <div className="relative w-full h-full">
             <img loading="lazy" decoding="async"
               src={beforeImage}
-              alt={beforeLabel}
+              alt={tr(beforeLabel)}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
             <div className="absolute top-4 left-4 px-2.5 py-1 rounded-[6px] bg-[#253331]/90 text-[#FAF8F4] text-xs font-semibold">
-              {beforeLabel}
+              <Tr>{beforeLabel}</Tr>
             </div>
           </div>
         )}
@@ -236,12 +239,12 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
           <div className="relative w-full h-full">
             <img loading="lazy" decoding="async"
               src={afterImage}
-              alt={afterLabel}
+              alt={tr(afterLabel)}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
             <div className="absolute top-4 right-4 px-2.5 py-1 rounded-[6px] bg-[#253331]/90 text-[#FAF8F4] text-xs font-semibold">
-              {afterLabel}
+              <Tr>{afterLabel}</Tr>
             </div>
           </div>
         )}
@@ -251,23 +254,23 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
             <div className="relative w-full h-full">
               <img loading="lazy" decoding="async"
                 src={beforeImage}
-                alt={beforeLabel}
+                alt={tr(beforeLabel)}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
               <div className="absolute top-3 left-3 px-2 py-0.5 rounded-[4px] bg-[#253331]/90 text-[#FAF8F4] text-[11px] font-semibold">
-                {beforeLabel}
+                <Tr>{beforeLabel}</Tr>
               </div>
             </div>
             <div className="relative w-full h-full">
               <img loading="lazy" decoding="async"
                 src={afterImage}
-                alt={afterLabel}
+                alt={tr(afterLabel)}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
               <div className="absolute top-3 right-3 px-2 py-0.5 rounded-[4px] bg-[#253331]/90 text-[#FAF8F4] text-[11px] font-semibold">
-                {afterLabel}
+                <Tr>{afterLabel}</Tr>
               </div>
             </div>
           </div>
@@ -279,10 +282,10 @@ export const BeforeAfterViewer: React.FC<BeforeAfterViewerProps> = ({
         <div className="p-3 bg-white border-t border-[#E4DED5] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#5E6461]">
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#3E6665]" />
-            <span className="text-[11px]">{specNote}</span>
+            <span className="text-[11px]"><Tr>{specNote}</Tr></span>
           </div>
           <span className="text-[#5E6461]/80 text-[10px]">
-            Use keyboard arrow keys &larr; / &rarr; or touch drag
+            <Tr>Use keyboard arrow keys &larr; / &rarr; or touch drag</Tr>
           </span>
         </div>
       )}

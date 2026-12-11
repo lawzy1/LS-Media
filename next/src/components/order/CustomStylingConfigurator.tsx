@@ -1,4 +1,7 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
+import { Pl } from '../ui/Pl';
 import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
@@ -46,6 +49,7 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
   initialItem,
   onCancelEdit,
 }) => {
+  const { tr } = useLanguage();
   const [roomType, setRoomType] = useState('Living & Lounge Suite');
   const [viewsCount, setViewsCount] = useState(2);
   const [selectedDirection, setSelectedDirection] = useState('hotel-chic');
@@ -109,29 +113,29 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-[#253331] text-white flex items-center gap-1">
                 <Crown className="w-3 h-3 text-amber-400" />
-                <span>Bespoke Luxury Tier</span>
+                <span><Tr>Bespoke Luxury Tier</Tr></span>
               </span>
               <span className="px-2 py-0.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 rounded-md">
-                Official Rate: €75 / image
+                <Tr>Official Rate: €75 / image</Tr>
               </span>
             </div>
             <h2 className="font-['Josefin_Sans',sans-serif] text-2xl sm:text-3xl font-semibold text-[#253331]">
-              3D Interior Render — Custom Styling
+              <Tr>3D Interior Render — Custom Styling</Tr>
             </h2>
             <p className="text-stone-600 text-xs sm:text-sm mt-1 max-w-xl">
-              For high-end residential, hotel suites and luxury villas. We tailor every piece of furniture, bespoke millwork, custom lighting fixtures and material finish to your exact interior design brief.
+              <Tr>For high-end residential, hotel suites and luxury villas. We tailor every piece of furniture, bespoke millwork, custom lighting fixtures and material finish to your exact interior design brief.</Tr>
             </p>
           </div>
 
           <div className="sm:text-right shrink-0 bg-white sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-stone-200">
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#5E6461]">
-              Custom Tier Subtotal
+              <Tr>Custom Tier Subtotal</Tr>
             </div>
             <div className="font-['Josefin_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#D96D47]">
               €{calculatedTotal.toFixed(2)}
             </div>
             <div className="text-[11px] text-stone-500 font-medium">
-              {viewsCount} view{viewsCount > 1 ? 's' : ''} &bull; €75 each
+              <Pl n={viewsCount} one="view" many="views" /> <Tr>&bull; €75 each</Tr>
             </div>
           </div>
         </div>
@@ -141,13 +145,13 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-white border border-stone-200 shadow-2xs">
         <div>
           <label className="text-xs font-bold uppercase tracking-wider text-[#253331] block mb-1.5">
-            Space / Room To Style
+            <Tr>Space / Room To Style</Tr>
           </label>
           <input
             type="text"
             value={roomType}
             onChange={(e) => setRoomType(e.target.value)}
-            placeholder="e.g. Penthouse Living & Dining, Master Bedroom Suite..."
+            placeholder={tr("e.g. Penthouse Living & Dining, Master Bedroom Suite...")}
             className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#D96D47]"
             required
           />
@@ -155,7 +159,7 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
 
         <div>
           <label className="text-xs font-bold uppercase tracking-wider text-[#253331] block mb-1.5">
-            Number of Views (Angles)
+            <Tr>Number of Views (Angles)</Tr>
           </label>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 bg-[#F8F7F4] border border-stone-300 rounded-xl px-3 py-1.5">
@@ -167,7 +171,7 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
                 <Minus className="w-3.5 h-3.5" />
               </button>
               <span className="w-8 text-center text-sm font-bold text-[#253331]">
-                {viewsCount}
+                <Tr>{viewsCount}</Tr>
               </span>
               <button
                 type="button"
@@ -178,7 +182,7 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
               </button>
             </div>
             <span className="text-xs text-stone-500">
-              €75 per high-resolution visual
+              <Tr>€75 per high-resolution visual</Tr>
             </span>
           </div>
         </div>
@@ -188,7 +192,7 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
       <div className="space-y-3">
         <label className="text-xs font-bold uppercase tracking-wider text-[#253331] flex items-center gap-2">
           <Palette className="w-3.5 h-3.5 text-[#D96D47]" />
-          <span>Curated Design Aesthetics</span>
+          <span><Tr>Curated Design Aesthetics</Tr></span>
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {LUXURY_DIRECTIONS.map((dir) => {
@@ -204,13 +208,13 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <h4 className="text-xs font-bold text-[#253331]">{dir.name}</h4>
+                  <h4 className="text-xs font-bold text-[#253331]"><Tr>{dir.name}</Tr></h4>
                   {isSelected && (
                     <span className="w-2 h-2 rounded-full bg-[#D96D47]" />
                   )}
                 </div>
                 <p className="text-[11px] text-stone-500 leading-relaxed">
-                  {dir.desc}
+                  <Tr>{dir.desc}</Tr>
                 </p>
               </div>
             );
@@ -221,17 +225,17 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
       {/* 3. Detailed Specifications (Moodboard, Furniture, Materials) */}
       <div className="p-5 rounded-2xl bg-[#F8F7F4] border border-[#EBE7DF] space-y-4">
         <h3 className="text-xs font-bold uppercase tracking-wider text-[#253331]">
-          Bespoke Interior Specifications
+          <Tr>Bespoke Interior Specifications</Tr>
         </h3>
 
         <div className="space-y-3">
           <div>
             <label className="text-[11px] font-bold text-stone-700 uppercase block mb-1">
-              Furniture Selections & Brand References
+              <Tr>Furniture Selections & Brand References</Tr>
             </label>
             <input
               type="text"
-              placeholder="e.g. Minotti curved sectional, Poliform walnut dining table, Flos IC pendant lights..."
+              placeholder={tr("e.g. Minotti curved sectional, Poliform walnut dining table, Flos IC pendant lights...")}
               value={furniturePreferences}
               onChange={(e) => setFurniturePreferences(e.target.value)}
               className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#D96D47]"
@@ -240,11 +244,11 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
 
           <div>
             <label className="text-[11px] font-bold text-stone-700 uppercase block mb-1">
-              Materials, Finishes & Textures
+              <Tr>Materials, Finishes & Textures</Tr>
             </label>
             <input
               type="text"
-              placeholder="e.g. Calacatta Viola marble, smoked French herringbone oak, brushed champagne bronze, bouclé fabrics..."
+              placeholder={tr("e.g. Calacatta Viola marble, smoked French herringbone oak, brushed champagne bronze, bouclé fabrics...")}
               value={materialsList}
               onChange={(e) => setMaterialsList(e.target.value)}
               className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#D96D47]"
@@ -253,11 +257,11 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
 
           <div>
             <label className="text-[11px] font-bold text-stone-700 uppercase block mb-1">
-              Design Brief & Moodboard Notes
+              <Tr>Design Brief & Moodboard Notes</Tr>
             </label>
             <textarea
               rows={2}
-              placeholder="Describe the desired mood, specific lighting scenarios, architectural details, or unique joinery requirements..."
+              placeholder={tr("Describe the desired mood, specific lighting scenarios, architectural details, or unique joinery requirements...")}
               value={moodboardNotes}
               onChange={(e) => setMoodboardNotes(e.target.value)}
               className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#D96D47] resize-none"
@@ -267,11 +271,11 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
           <div>
             <label className="text-[11px] font-bold text-stone-700 uppercase flex items-center gap-1.5 mb-1">
               <LinkIcon className="w-3.5 h-3.5 text-[#D96D47]" />
-              <span>Moodboard / CAD / Reference Files Link</span>
+              <span><Tr>Moodboard / CAD / Reference Files Link</Tr></span>
             </label>
             <input
               type="url"
-              placeholder="Paste Google Drive, Dropbox, Pinterest, or WeTransfer link..."
+              placeholder={tr("Paste Google Drive, Dropbox, Pinterest, or WeTransfer link...")}
               value={cloudLink}
               onChange={(e) => setCloudLink(e.target.value)}
               className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#D96D47]"
@@ -288,11 +292,11 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
             onClick={onCancelEdit}
             className="text-xs font-bold text-stone-500 hover:text-stone-800 transition-colors cursor-pointer"
           >
-            Cancel Edit
+            <Tr>Cancel Edit</Tr>
           </button>
         ) : (
           <div className="text-xs text-stone-500">
-            * Dedicated senior 3D stylist assigned &bull; 2 revision rounds included
+            <Tr>* Dedicated senior 3D stylist assigned &bull; 2 revision rounds included</Tr>
           </div>
         )}
 
@@ -301,7 +305,7 @@ export const CustomStylingConfigurator: React.FC<CustomStylingConfiguratorProps>
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#D96D47] hover:bg-[#C25E3A] text-white font-bold text-sm transition-all shadow-md hover:shadow-lg cursor-pointer"
         >
           <span>
-            {initialItem ? 'Update Custom Styling' : 'Add Custom Styling to Project'}
+            <Tr>{initialItem ? 'Update Custom Styling' : 'Add Custom Styling to Project'}</Tr>
           </span>
           <span className="font-['Josefin_Sans',sans-serif] text-base pl-1 border-l border-white/20">
             €{calculatedTotal.toFixed(2)}

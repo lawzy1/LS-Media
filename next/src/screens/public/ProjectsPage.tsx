@@ -1,4 +1,5 @@
 'use client';
+import { Tr } from '../../components/ui/Tr';
 import { media } from '../../lib/media';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useMockStore } from '../../data/mockStore';
@@ -133,6 +134,7 @@ const getTileLayoutClass = (index: number): string => {
 };
 
 export const ProjectsPage: React.FC = () => {
+  const { tr } = useLanguage();
   const { openQuoteModal } = useMockStore();
   const { t } = useLanguage();
 
@@ -631,7 +633,7 @@ export const ProjectsPage: React.FC = () => {
         {/* =========================================================================
             2. EDITORIAL GALLERY (Alternating Compositions, Max 2 per Row)
            ========================================================================= */}
-        <main className="gallery-grid" aria-label="Selected project gallery">
+        <main className="gallery-grid" aria-label={tr("Selected project gallery")}>
           {REFERENCE_ITEMS.map((item, index) => {
             const layoutClass = getTileLayoutClass(index);
             return (
@@ -640,19 +642,19 @@ export const ProjectsPage: React.FC = () => {
                 type="button"
                 className={`portfolio-tile ${layoutClass}`}
                 data-index={index}
-                aria-label={`Open ${item.title}`}
+                aria-label={`${tr("Open")} ${tr(item.title)}`}
                 onClick={() => openLightbox(index)}
               >
                 <img decoding="async"
                   src={item.src}
-                  alt={item.title}
+                  alt={tr(item.title as string)}
                   loading={index < 2 ? 'eager' : 'lazy'}
                   fetchPriority={index === 0 ? 'high' : undefined}
                   onError={(e) => handleImageFallback(e, item.fallbackSrc)}
                 />
                 <span className="label">
-                  {item.title}
-                  <small>{item.region}</small>
+                  <Tr>{item.title}</Tr>
+                  <small><Tr>{item.region}</Tr></small>
                 </span>
                 <span className="circle" aria-hidden="true">
                   →
@@ -671,7 +673,7 @@ export const ProjectsPage: React.FC = () => {
           className="portfolio-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label="Portfolio image viewer"
+          aria-label={tr("Portfolio image viewer")}
           onClick={(e) => {
             if (e.target === e.currentTarget) closeLightbox();
           }}
@@ -685,13 +687,13 @@ export const ProjectsPage: React.FC = () => {
             >
               <img loading="lazy" decoding="async"
                 src={activeItem.src}
-                alt={activeItem.title}
+                alt={tr(activeItem.title as string)}
                 onError={(e) => handleImageFallback(e, activeItem.fallbackSrc)}
               />
               <button
                 type="button"
                 className="portfolio-arr prev"
-                aria-label="Previous image"
+                aria-label={tr("Previous image")}
                 onClick={showPrev}
               >
                 ‹
@@ -699,7 +701,7 @@ export const ProjectsPage: React.FC = () => {
               <button
                 type="button"
                 className="portfolio-arr next"
-                aria-label="Next image"
+                aria-label={tr("Next image")}
                 onClick={showNext}
               >
                 ›
@@ -715,14 +717,14 @@ export const ProjectsPage: React.FC = () => {
                 <button
                   type="button"
                   className="close-btn"
-                  aria-label="Close"
+                  aria-label={tr("Close")}
                   onClick={closeLightbox}
                 >
                   ×
                 </button>
-                <span className="region-tag">{activeItem.region}</span>
-                <h2>{activeItem.title}</h2>
-                <p>{activeItem.description}</p>
+                <span className="region-tag"><Tr>{activeItem.region}</Tr></span>
+                <h2><Tr>{activeItem.title}</Tr></h2>
+                <p><Tr>{activeItem.description}</Tr></p>
 
                 {activeItem.deliverables && (
                   <div className="mt-4 pt-3 border-t border-[#E4DED5]/80 space-y-1.5">
@@ -735,7 +737,7 @@ export const ProjectsPage: React.FC = () => {
                           key={i}
                           className="text-[12px] bg-white border border-[#E4DED5] text-[#253331] px-2.5 py-0.5 rounded-[4px] font-['Manrope',sans-serif]"
                         >
-                          {deliv}
+                          <Tr>{deliv}</Tr>
                         </span>
                       ))}
                     </div>
@@ -746,7 +748,7 @@ export const ProjectsPage: React.FC = () => {
               <div>
                 <hr />
                 <div className="flex items-center justify-between gap-3 pt-1">
-                  <div className="note">LS Media / Selected Work</div>
+                  <div className="note"><Tr>LS Media / Selected Work</Tr></div>
                   <button
                     type="button"
                     onClick={() => {

@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
 import { BrochureProject } from '../../data/brochureData';
@@ -16,6 +18,7 @@ export const BrochureLightbox: React.FC<BrochureLightboxProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { tr } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState<number>(initialIndex);
   const [isZoomed, setIsZoomed] = useState<boolean>(false);
   const touchStartX = useRef<number | null>(null);
@@ -94,11 +97,11 @@ export const BrochureLightbox: React.FC<BrochureLightboxProps> = ({
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#E9653B] bg-black/40 px-2 py-0.5 rounded-[4px]">
-              {project.serviceCategory}
+              <Tr>{project.serviceCategory}</Tr>
             </span>
-            <span className="text-white font-medium text-[15px]">{project.title}</span>
+            <span className="text-white font-medium text-[15px]"><Tr>{project.title}</Tr></span>
           </div>
-          <p className="text-xs text-[#FAF8F4]/70 hidden sm:block">{currentImage.caption}</p>
+          <p className="text-xs text-[#FAF8F4]/70 hidden sm:block"><Tr>{currentImage.caption}</Tr></p>
         </div>
 
         <div className="flex items-center gap-2">
@@ -108,7 +111,7 @@ export const BrochureLightbox: React.FC<BrochureLightboxProps> = ({
           <button
             type="button"
             onClick={() => setIsZoomed(!isZoomed)}
-            aria-label={isZoomed ? 'Zoom out' : 'Zoom in'}
+            aria-label={tr(isZoomed ? 'Zoom out' : 'Zoom in')}
             className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
           >
             {isZoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
@@ -116,7 +119,7 @@ export const BrochureLightbox: React.FC<BrochureLightboxProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close gallery"
+            aria-label={tr("Close gallery")}
             className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -135,7 +138,7 @@ export const BrochureLightbox: React.FC<BrochureLightboxProps> = ({
           <button
             type="button"
             onClick={handlePrev}
-            aria-label="Previous image"
+            aria-label={tr("Previous image")}
             className="absolute left-2 sm:left-4 z-10 p-3 rounded-full bg-black/50 hover:bg-black/80 text-white transition-all cursor-pointer shadow-lg"
           >
             <ChevronLeft className="w-6 h-6" />
@@ -161,7 +164,7 @@ export const BrochureLightbox: React.FC<BrochureLightboxProps> = ({
           <button
             type="button"
             onClick={handleNext}
-            aria-label="Next image"
+            aria-label={tr("Next image")}
             className="absolute right-2 sm:right-4 z-10 p-3 rounded-full bg-black/50 hover:bg-black/80 text-white transition-all cursor-pointer shadow-lg"
           >
             <ChevronRight className="w-6 h-6" />
@@ -188,12 +191,12 @@ export const BrochureLightbox: React.FC<BrochureLightboxProps> = ({
                 }`}
                 aria-label={`Go to image ${idx + 1}`}
               >
-                <img loading="lazy" decoding="async" src={img.url} alt="" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src={img.url} alt={tr("")} className="w-full h-full object-cover" />
               </button>
             ))}
           </div>
           <p className="text-center text-[11px] text-stone-400 mt-1 sm:hidden">
-            {currentImage.caption}
+            <Tr>{currentImage.caption}</Tr>
           </p>
         </div>
       )}

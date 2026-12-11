@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
 import React, { useState, useRef, useCallback } from 'react';
 
 interface BeforeAfterComparisonProps {
@@ -16,6 +18,7 @@ export const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
   afterLabel = 'LS Media retouched',
   caption,
 }) => {
+  const { tr } = useLanguage();
   const [sliderPosition, setSliderPosition] = useState<number>(50);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -71,11 +74,11 @@ export const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
         {/* Before Image (Base layer) */}
         <img loading="lazy" decoding="async"
           src={beforeImage}
-          alt={beforeLabel}
+          alt={tr(beforeLabel)}
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
         <div className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-[4px] bg-black/65 backdrop-blur-xs text-white text-[12px] font-medium tracking-wide">
-          {beforeLabel}
+          <Tr>{beforeLabel}</Tr>
         </div>
 
         {/* After Image (Clipped overlay) */}
@@ -85,11 +88,11 @@ export const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
         >
           <img loading="lazy" decoding="async"
             src={afterImage}
-            alt={afterLabel}
+            alt={tr(afterLabel)}
             className="absolute inset-0 w-full h-full object-cover"
           />
           <div className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-[4px] bg-[#3E6665]/90 backdrop-blur-xs text-white text-[12px] font-medium tracking-wide border border-[#E9653B]/50">
-            {afterLabel}
+            <Tr>{afterLabel}</Tr>
           </div>
         </div>
 
@@ -100,13 +103,13 @@ export const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
           aria-valuenow={Math.round(sliderPosition)}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label="Comparison slider between original exposure and retouched output"
+          aria-label={tr("Comparison slider between original exposure and retouched output")}
           onKeyDown={handleKeyDown}
           className="absolute top-0 bottom-0 z-20 w-1 bg-white cursor-ew-resize focus:outline-none focus:ring-2 focus:ring-[#E9653B]"
           style={{ left: `${sliderPosition}%`, transform: 'translateX(-50%)' }}
         >
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white text-[#253331] shadow-md border border-[#E4DED5] flex items-center justify-center text-[10px] font-bold">
-            <span className="sr-only">Slide</span>
+            <span className="sr-only"><Tr>Slide</Tr></span>
             &#x2194;
           </div>
         </div>
@@ -114,7 +117,7 @@ export const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
 
       {caption && (
         <p className="text-[13px] text-[#5E6461] leading-[1.6]">
-          {caption}
+          <Tr>{caption}</Tr>
         </p>
       )}
     </div>

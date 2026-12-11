@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   X,
@@ -27,6 +29,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
   onGetQuote,
   triggerElementRef,
 }) => {
+  const { tr } = useLanguage();
   const [viewMode, setViewMode] = useState<'brochure' | 'gallery'>('brochure');
   const [activeIndex, setActiveIndex] = useState(0);
   const [zoomLevel, setZoomLevel] = useState(1);
@@ -203,14 +206,14 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
               <div>
                 <div className="flex items-center gap-2 mb-2 text-[12px] font-['Manrope',sans-serif] text-[#5E6461]">
                   <span className="font-semibold text-[#D96D47] uppercase tracking-wider">
-                    {project.categoryLabel}
+                    <Tr>{project.categoryLabel}</Tr>
                   </span>
                   <span aria-hidden="true">&middot;</span>
-                  <span>{project.propertyType}</span>
+                  <span><Tr>{project.propertyType}</Tr></span>
                   {project.location && (
                     <>
                       <span aria-hidden="true">&middot;</span>
-                      <span>{project.location}</span>
+                      <span><Tr>{project.location}</Tr></span>
                     </>
                   )}
                 </div>
@@ -218,11 +221,11 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                   id="brochure-modal-title"
                   className="font-['Josefin_Sans',sans-serif] text-[28px] sm:text-[34px] lg:text-[38px] font-semibold text-[#253331] tracking-[-0.025em] leading-[1.18]"
                 >
-                  {project.title}
+                  <Tr>{project.title}</Tr>
                 </h2>
                 {project.summary && (
                   <p className="text-[15px] text-[#5E6461] mt-2 max-w-3xl leading-[1.6]">
-                    {project.summary}
+                    <Tr>{project.summary}</Tr>
                   </p>
                 )}
               </div>
@@ -231,7 +234,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                 ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
-                aria-label="Close brochure"
+                aria-label={tr("Close brochure")}
                 className="p-2 rounded-full text-[#5E6461] hover:text-[#253331] hover:bg-[#F2EDE5] transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-6 h-6" />
@@ -257,7 +260,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                       e.stopPropagation();
                       handlePrev();
                     }}
-                    aria-label="Previous photo"
+                    aria-label={tr("Previous photo")}
                     className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-xs transition-all cursor-pointer opacity-80 group-hover:opacity-100"
                   >
                     <ChevronLeft className="w-6 h-6" />
@@ -271,7 +274,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                       e.stopPropagation();
                       handleNext();
                     }}
-                    aria-label="Next photo"
+                    aria-label={tr("Next photo")}
                     className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-xs transition-all cursor-pointer opacity-80 group-hover:opacity-100"
                   >
                     <ChevronRight className="w-6 h-6" />
@@ -281,11 +284,11 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setViewMode('gallery')}
-                  aria-label="Open fullscreen gallery"
+                  aria-label={tr("Open fullscreen gallery")}
                   className="absolute bottom-3 right-3 px-3 py-2 rounded-[6px] bg-black/60 hover:bg-black/85 text-white backdrop-blur-xs transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
                 >
                   <Maximize2 className="w-4 h-4" />
-                  <span>Full screen</span>
+                  <span><Tr>Full screen</Tr></span>
                 </button>
               </div>
 
@@ -309,7 +312,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                       >
                         <img loading="lazy" decoding="async"
                           src={imgUrl}
-                          alt={`${project.title} preview ${realIndex + 1}`}
+                          alt={`${tr(project.title)} ${tr("preview")} ${realIndex + 1}`}
                           className={`w-full h-full ${
                             project.category === 'floorplans' ? 'object-contain p-1' : 'object-cover'
                           } transition-transform duration-300 hover:scale-105`}
@@ -319,7 +322,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                   })
                 ) : (
                   <div className="h-full rounded-[8px] bg-white border border-[#E4DED5] p-4 flex flex-col justify-center text-center">
-                    <p className="text-xs text-[#5E6461]">Verified master perspective</p>
+                    <p className="text-xs text-[#5E6461]"><Tr>Verified master perspective</Tr></p>
                   </div>
                 )}
               </div>
@@ -355,7 +358,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                     onClick={() => onGetQuote(project)}
                     className="px-4 py-2.5 rounded-[8px] bg-[#476565] hover:bg-[#385151] text-[13.5px] font-semibold text-white transition-colors cursor-pointer shadow-xs font-['Manrope',sans-serif]"
                   >
-                    Request quote for this style
+                    <Tr>Request quote for this style</Tr>
                   </button>
                 )}
                 <button
@@ -364,7 +367,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                   className="px-4 py-2.5 rounded-[8px] border border-[#E4DED5] hover:border-[#476565] text-[13.5px] font-semibold text-[#253331] bg-white transition-colors cursor-pointer flex items-center gap-2 font-['Manrope',sans-serif]"
                 >
                   <Maximize2 className="w-4 h-4 text-[#476565]" />
-                  <span>Enlarge full screen</span>
+                  <span><Tr>Enlarge full screen</Tr></span>
                 </button>
               </div>
             </div>
@@ -384,18 +387,18 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#FAF8F4]/80 hover:text-white transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Back to brochure</span>
+                <span><Tr>Back to brochure</Tr></span>
               </button>
 
               <div className="text-sm font-medium text-[#FAF8F4]/70">
-                <span className="text-white font-semibold">{activeIndex + 1}</span> of {totalImages}
+                <span className="text-white font-semibold">{activeIndex + 1}</span> <Tr>of</Tr> <Tr>{totalImages}</Tr>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={handleZoomIn}
-                  title="Zoom in"
+                  title={tr("Zoom in")}
                   className="p-1.5 rounded text-[#FAF8F4]/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <ZoomIn className="w-4 h-4" />
@@ -403,7 +406,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                 <button
                   type="button"
                   onClick={handleZoomOut}
-                  title="Zoom out"
+                  title={tr("Zoom out")}
                   className="p-1.5 rounded text-[#FAF8F4]/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <ZoomOut className="w-4 h-4" />
@@ -411,7 +414,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                 <button
                   type="button"
                   onClick={handleResetZoom}
-                  title="Reset zoom"
+                  title={tr("Reset zoom")}
                   className="p-1.5 rounded text-[#FAF8F4]/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -419,7 +422,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Close"
+                  aria-label={tr("Close")}
                   className="p-1.5 rounded text-[#FAF8F4]/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer ml-2"
                 >
                   <X className="w-5 h-5" />
@@ -467,7 +470,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                       e.stopPropagation();
                       handlePrev();
                     }}
-                    aria-label="Previous image"
+                    aria-label={tr("Previous image")}
                     className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer"
                   >
                     <ChevronLeft className="w-7 h-7" />
@@ -479,7 +482,7 @@ export const ProjectBrochureModal: React.FC<ProjectBrochureModalProps> = ({
                       e.stopPropagation();
                       handleNext();
                     }}
-                    aria-label="Next image"
+                    aria-label={tr("Next image")}
                     className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer"
                   >
                     <ChevronRight className="w-7 h-7" />

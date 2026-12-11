@@ -1,4 +1,6 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../../components/ui/Tr';
 import { media } from '../../lib/media';
 import React, { useState } from 'react';
 import { PageHeader } from '../../components/layout/PageHeader';
@@ -6,6 +8,7 @@ import { Download, Play, ExternalLink, X } from 'lucide-react';
 import { useMockStore } from '../../data/mockStore';
 
 export const BrochurePage: React.FC = () => {
+  const { tr } = useLanguage();
   const { openQuoteModal } = useMockStore();
   const [isVideoModalOpen, setIsVideoModalOpen] = useState<boolean>(false);
 
@@ -141,7 +144,7 @@ export const BrochurePage: React.FC = () => {
       <div className="web-screen-layout no-print">
         {/* 1. Shared PageHeader with approved Title & Subtitle */}
         <PageHeader
-          title="Brochure"
+          title={tr("Brochure")}
           subtitle="Creative Visual Solutions for Real Estate, Architecture & Property Developments."
         />
 
@@ -149,17 +152,17 @@ export const BrochurePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-6 pb-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-[13px] text-[#5E6461] font-medium">
-              Digital Catalogue &amp; Commercial Conditions
+              <Tr>Digital Catalogue &amp; Commercial Conditions</Tr>
             </span>
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={handlePrint}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[8px] bg-[#476565] hover:bg-[#344B4B] text-white text-[13.5px] font-semibold shadow-xs transition-colors cursor-pointer"
-                title="Download / print official A4 PDF"
+                title={tr("Download / print official A4 PDF")}
               >
                 <Download className="w-4 h-4" />
-                <span>Download PDF</span>
+                <span><Tr>Download PDF</Tr></span>
               </button>
             </div>
           </div>
@@ -174,25 +177,25 @@ export const BrochurePage: React.FC = () => {
                 <div className="space-y-2">
                   <div className="w-12 h-0.5 bg-[#D96D47] mb-3" />
                   <span className="text-[12px] font-bold uppercase tracking-wider text-[#476565]">
-                    Our Background &amp; Philosophy
+                    <Tr>Our Background &amp; Philosophy</Tr>
                   </span>
                   <h2 className="font-['Josefin_Sans',sans-serif] text-[28px] sm:text-[38px] font-semibold text-[#1f3734] leading-[1.15]">
-                    The Studio Behind the Visuals
+                    <Tr>The Studio Behind the Visuals</Tr>
                   </h2>
                 </div>
 
                 <div className="space-y-4 text-[15px] sm:text-[16px] text-[#5E6461] leading-[1.7] max-w-2xl font-normal">
                   <p>
-                    Our story began in Vietnam in 2019, with a background in interior design and construction. What started
+                    <Tr>Our story began in Vietnam in 2019, with a background in interior design and construction. What started
                     as a small, dedicated team grew into a specialized visual production studio serving real estate developers,
-                    architects and marketing agencies across Spain, the Netherlands and Belgium.
+                    architects and marketing agencies across Spain, the Netherlands and Belgium.</Tr>
                   </p>
                   <p>
-                    In 2025, we established LS Media Innovations SL in Alicante, Spain. Today, our European client direction
-                    team and our Vietnam production hub work together under the same ownership.
+                    <Tr>In 2025, we established LS Media Innovations SL in Alicante, Spain. Today, our European client direction
+                    team and our Vietnam production hub work together under the same ownership.</Tr>
                   </p>
                   <p className="font-semibold text-[#1f3734] text-[16px] sm:text-[17px] pt-1">
-                    One team. From the first brief to the final image.
+                    <Tr>One team. From the first brief to the final image.</Tr>
                   </p>
                 </div>
 
@@ -201,25 +204,25 @@ export const BrochurePage: React.FC = () => {
                   <div className="p-3.5 rounded-[8px] bg-[#FAF8F4] border border-[#E4DED5] space-y-1">
                     <span className="text-[#D96D47] text-lg font-bold">⌂</span>
                     <strong className="block text-[13px] font-bold text-[#1f3734]">
-                      Interior &amp; Exterior
+                      <Tr>Interior &amp; Exterior</Tr>
                     </strong>
-                    <p className="text-[12px] text-[#697772]">Photorealistic 3D visualization for all spaces</p>
+                    <p className="text-[12px] text-[#697772]"><Tr>Photorealistic 3D visualization for all spaces</Tr></p>
                   </div>
 
                   <div className="p-3.5 rounded-[8px] bg-[#FAF8F4] border border-[#E4DED5] space-y-1">
                     <span className="text-[#D96D47] text-lg font-bold">◉</span>
                     <strong className="block text-[13px] font-bold text-[#1f3734]">
-                      Marketing &amp; Editing
+                      <Tr>Marketing &amp; Editing</Tr>
                     </strong>
-                    <p className="text-[12px] text-[#697772]">Launch films, social reels &amp; photo retouching</p>
+                    <p className="text-[12px] text-[#697772]"><Tr>Launch films, social reels &amp; photo retouching</Tr></p>
                   </div>
 
                   <div className="p-3.5 rounded-[8px] bg-[#FAF8F4] border border-[#E4DED5] space-y-1">
                     <span className="text-[#D96D47] text-lg font-bold">◇</span>
                     <strong className="block text-[13px] font-bold text-[#1f3734]">
-                      Tailored Scale
+                      <Tr>Tailored Scale</Tr>
                     </strong>
-                    <p className="text-[12px] text-[#697772]">Individual residences to urban masterplans</p>
+                    <p className="text-[12px] text-[#697772]"><Tr>Individual residences to urban masterplans</Tr></p>
                   </div>
                 </div>
               </div>
@@ -231,14 +234,14 @@ export const BrochurePage: React.FC = () => {
                     <img decoding="async"
                       src={media("/assets/Cover photo.png")}
                       onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
-                      alt="Contemporary Mediterranean luxury residence and pool"
+                      alt={tr("Contemporary Mediterranean luxury residence and pool")}
                       className="w-full h-full object-cover"
                       loading="eager"
                     />
                   </div>
                   <figcaption className="text-left text-[13px] text-[#5E6461] flex items-center justify-between px-1">
-                    <span className="font-medium">Modern Coastal Luxury Residence</span>
-                    <span className="text-[12px] text-[#D96D47] font-semibold">LS Media Project Work</span>
+                    <span className="font-medium"><Tr>Modern Coastal Luxury Residence</Tr></span>
+                    <span className="text-[12px] text-[#D96D47] font-semibold"><Tr>LS Media Project Work</Tr></span>
                   </figcaption>
                 </figure>
               </div>
@@ -252,13 +255,13 @@ export const BrochurePage: React.FC = () => {
             {/* Section Header */}
             <div className="border-t-2 border-[#D96D47] pt-5 max-w-3xl space-y-2">
               <span className="text-[12px] font-bold uppercase tracking-wider text-[#476565]">
-                Services &amp; Pricing · Part 01
+                <Tr>Services &amp; Pricing · Part 01</Tr>
               </span>
               <h2 className="font-['Josefin_Sans',sans-serif] text-[30px] sm:text-[40px] font-semibold text-[#1f3734] leading-tight">
-                3D Architectural Visualisation
+                <Tr>3D Architectural Visualisation</Tr>
               </h2>
               <p className="text-[15px] sm:text-[16px] text-[#5E6461] leading-relaxed font-normal">
-                High-resolution interior and exterior visuals, created to showcase every detail of your property.
+                <Tr>High-resolution interior and exterior visuals, created to showcase every detail of your property.</Tr>
               </p>
             </div>
 
@@ -268,11 +271,11 @@ export const BrochurePage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="text-[#D96D47] font-bold text-lg font-mono">01</span>
                   <h3 className="font-['Josefin_Sans',sans-serif] text-[22px] sm:text-[26px] font-semibold text-[#1f3734]">
-                    Interior Rendering
+                    <Tr>Interior Rendering</Tr>
                   </h3>
                 </div>
                 <p className="text-[14px] text-[#5E6461]">
-                  Interior renders and bespoke styling created from your drawings, photos or curated moodboard.
+                  <Tr>Interior renders and bespoke styling created from your drawings, photos or curated moodboard.</Tr>
                 </p>
               </div>
 
@@ -285,21 +288,21 @@ export const BrochurePage: React.FC = () => {
                       <img decoding="async"
                         src={media("/assets/Interior design.png")}
                         onError={(e) => handleImgError(e, media('/assets/3D Rendering.jpg'))}
-                        alt="Standard Interior Styles"
+                        alt={tr("Standard Interior Styles")}
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
                     </div>
                     <div className="flex items-baseline justify-between gap-2 pt-1 border-b border-[#E4DED5] pb-2">
                       <b className="font-['Josefin_Sans',sans-serif] text-[18px] sm:text-[19px] text-[#1f3734]">
-                        3D Interior Render *
+                        <Tr>3D Interior Render *</Tr>
                       </b>
                       <span className="text-[17px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif] whitespace-nowrap">
-                        €44.95 / image
+                        <Tr>€44.95 / image</Tr>
                       </span>
                     </div>
                     <p className="text-[13.5px] text-[#5E6461] leading-relaxed">
-                      Choose from our curated style library (Scandinavian, Japandi, Warm Minimalist, Coastal), or share reference images to guide the overall look.
+                      <Tr>Choose from our curated style library (Scandinavian, Japandi, Warm Minimalist, Coastal), or share reference images to guide the overall look.</Tr>
                     </p>
                   </div>
                 </div>
@@ -311,21 +314,21 @@ export const BrochurePage: React.FC = () => {
                       <img decoding="async"
                         src={media("/assets/3D Rendering.jpg")}
                         onError={(e) => handleImgError(e, media('/assets/Slide 01_03.jpg'))}
-                        alt="3D Interior Render — Custom Styling"
+                        alt={tr("3D Interior Render — Custom Styling")}
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
                     </div>
                     <div className="flex items-baseline justify-between gap-2 pt-1 border-b border-[#E4DED5] pb-2">
                       <b className="font-['Josefin_Sans',sans-serif] text-[18px] sm:text-[19px] text-[#1f3734]">
-                        3D Interior Render — Custom Styling *
+                        <Tr>3D Interior Render — Custom Styling *</Tr>
                       </b>
                       <span className="text-[17px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif] whitespace-nowrap">
-                        €75 / image
+                        <Tr>€75 / image</Tr>
                       </span>
                     </div>
                     <p className="text-[13.5px] text-[#5E6461] leading-relaxed">
-                      High-end interior renders with bespoke furniture selections and luxury styling — Hotel Chic, Mid-Century Modern, and signature residential spaces.
+                      <Tr>High-end interior renders with bespoke furniture selections and luxury styling — Hotel Chic, Mid-Century Modern, and signature residential spaces.</Tr>
                     </p>
                   </div>
                 </div>
@@ -333,8 +336,8 @@ export const BrochurePage: React.FC = () => {
 
               {/* Volume Discount Callout */}
               <div className="rounded-[8px] bg-[#F3EFEA] border border-[#E4DED5] p-3.5 sm:p-4 text-center text-[13px] sm:text-[13.5px] text-[#476565] font-medium">
-                <span className="font-bold text-[#D96D47] mr-2">*: Volume Discounts:</span>
-                Up to 10% volume discount for monthly orders starting from 6 renders.
+                <span className="font-bold text-[#D96D47] mr-2"><Tr>*: Volume Discounts:</Tr></span>
+                <Tr>Up to 10% volume discount for monthly orders starting from 6 renders.</Tr>
               </div>
             </div>
 
@@ -344,11 +347,11 @@ export const BrochurePage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="text-[#D96D47] font-bold text-lg font-mono">02</span>
                   <h3 className="font-['Josefin_Sans',sans-serif] text-[22px] sm:text-[26px] font-semibold text-[#1f3734]">
-                    Exterior Rendering &amp; Spatial Views
+                    <Tr>Exterior Rendering &amp; Spatial Views</Tr>
                   </h3>
                 </div>
                 <p className="text-[14px] text-[#5E6461]">
-                  Exterior views of houses, villas, apartment blocks, offices, commercial developments and outdoor spaces.
+                  <Tr>Exterior views of houses, villas, apartment blocks, offices, commercial developments and outdoor spaces.</Tr>
                 </p>
               </div>
 
@@ -360,21 +363,21 @@ export const BrochurePage: React.FC = () => {
                     <img decoding="async"
                       src={media("/assets/Architectural animation Video_.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
-                      alt="3D Exterior Render — Houses & Villas"
+                      alt={tr("3D Exterior Render — Houses & Villas")}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
                   </div>
                   <div className="flex items-baseline justify-between gap-2 border-b border-[#E4DED5] pb-2">
                     <b className="font-['Josefin_Sans',sans-serif] text-[18px] text-[#1f3734]">
-                      3D Exterior Render — Houses &amp; Villas *
+                      <Tr>3D Exterior Render — Houses &amp; Villas *</Tr>
                     </b>
                     <span className="text-[17px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif] whitespace-nowrap">
-                      €85 / image
+                      <Tr>€85 / image</Tr>
                     </span>
                   </div>
                   <p className="text-[13.5px] text-[#5E6461] leading-relaxed">
-                    Exterior views of detached houses, townhouses and private villas, including immediate landscaping and surroundings.
+                    <Tr>Exterior views of detached houses, townhouses and private villas, including immediate landscaping and surroundings.</Tr>
                   </p>
                 </div>
 
@@ -384,21 +387,21 @@ export const BrochurePage: React.FC = () => {
                     <img decoding="async"
                       src={media("/assets/landing-hero-cover.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/Cover photo.png'))}
-                      alt="Garden & Terrace Render"
+                      alt={tr("Garden & Terrace Render")}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
                   </div>
                   <div className="flex items-baseline justify-between gap-2 border-b border-[#E4DED5] pb-2">
                     <b className="font-['Josefin_Sans',sans-serif] text-[18px] text-[#1f3734]">
-                      Garden &amp; Terrace Render
+                      <Tr>Garden &amp; Terrace Render</Tr>
                     </b>
                     <span className="text-[17px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif] whitespace-nowrap">
-                      €55 / image
+                      <Tr>€55 / image</Tr>
                     </span>
                   </div>
                   <p className="text-[13.5px] text-[#5E6461] leading-relaxed">
-                    Private gardens, terraces, patios, swimming pools, balconies and outdoor entertaining areas.
+                    <Tr>Private gardens, terraces, patios, swimming pools, balconies and outdoor entertaining areas.</Tr>
                   </p>
                 </div>
               </div>
@@ -411,7 +414,7 @@ export const BrochurePage: React.FC = () => {
                       <img decoding="async"
                         src={media("/assets/Cover.png")}
                         onError={(e) => handleImgError(e, media('/assets/Cover photo.png'))}
-                        alt="3D Exterior Render — Apartment & Commercial Buildings"
+                        alt={tr("3D Exterior Render — Apartment & Commercial Buildings")}
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
@@ -420,17 +423,17 @@ export const BrochurePage: React.FC = () => {
                   <div className="md:col-span-7 space-y-2.5">
                     <div className="flex items-baseline justify-between gap-2 border-b border-[#E4DED5] pb-2">
                       <b className="font-['Josefin_Sans',sans-serif] text-[19px] text-[#1f3734]">
-                        3D Exterior Render — Apartment &amp; Commercial Buildings
+                        <Tr>3D Exterior Render — Apartment &amp; Commercial Buildings</Tr>
                       </b>
                       <span className="text-[17px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif] whitespace-nowrap">
-                        €95 / image
+                        <Tr>€95 / image</Tr>
                       </span>
                     </div>
                     <p className="text-[13.5px] text-[#5E6461] leading-relaxed">
-                      Façade and environmental visuals for multi-unit apartment complexes, offices, retail and commercial developments.
+                      <Tr>Façade and environmental visuals for multi-unit apartment complexes, offices, retail and commercial developments.</Tr>
                     </p>
                     <div className="inline-block px-2.5 py-1 rounded bg-[#D96D47]/10 text-[#D96D47] text-[12px] font-semibold">
-                      Price applies to orders of 4 or more visuals of the same building.
+                      <Tr>Price applies to orders of 4 or more visuals of the same building.</Tr>
                     </div>
                   </div>
                 </div>
@@ -442,14 +445,14 @@ export const BrochurePage: React.FC = () => {
                 <div className="p-5 rounded-[10px] border border-[#E4DED5] bg-white space-y-3">
                   <div className="flex items-baseline justify-between border-b border-[#E4DED5] pb-2">
                     <b className="font-['Josefin_Sans',sans-serif] text-[17px] text-[#1f3734]">
-                      Furnished 3D Floor Plan
+                      <Tr>Furnished 3D Floor Plan</Tr>
                     </b>
                     <span className="text-[16px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif]">
-                      €60 / floor plan
+                      <Tr>€60 / floor plan</Tr>
                     </span>
                   </div>
                   <p className="text-[13px] text-[#5E6461] leading-relaxed">
-                    A furnished, top-down view that makes the layout easy to understand. Dimensions can be added.
+                    <Tr>A furnished, top-down view that makes the layout easy to understand. Dimensions can be added.</Tr>
                   </p>
                 </div>
 
@@ -457,14 +460,14 @@ export const BrochurePage: React.FC = () => {
                 <div className="p-5 rounded-[10px] border border-[#E4DED5] bg-white space-y-3">
                   <div className="flex items-baseline justify-between border-b border-[#E4DED5] pb-2">
                     <b className="font-['Josefin_Sans',sans-serif] text-[17px] text-[#1f3734]">
-                      360° Interior Render
+                      <Tr>360° Interior Render</Tr>
                     </b>
                     <span className="text-[16px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif]">
-                      €55 / panorama
+                      <Tr>€55 / panorama</Tr>
                     </span>
                   </div>
                   <p className="text-[13px] text-[#5E6461] leading-relaxed">
-                    A 360° view that lets you look around the room. Ready for interactive web tours and presentations.
+                    <Tr>A 360° view that lets you look around the room. Ready for interactive web tours and presentations.</Tr>
                   </p>
                 </div>
 
@@ -472,14 +475,14 @@ export const BrochurePage: React.FC = () => {
                 <div className="p-5 rounded-[10px] border border-[#E4DED5] bg-white space-y-3">
                   <div className="flex items-baseline justify-between border-b border-[#E4DED5] pb-2">
                     <b className="font-['Josefin_Sans',sans-serif] text-[17px] text-[#1f3734]">
-                      Bird’s-eye Render
+                      <Tr>Bird’s-eye Render</Tr>
                     </b>
                     <span className="text-[16px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif]">
-                      Quoted per project
+                      <Tr>Quoted per project</Tr>
                     </span>
                   </div>
                   <p className="text-[13px] text-[#5E6461] leading-relaxed">
-                    A view from above showing the building, site layout, access roads and surrounding neighbourhood context.
+                    <Tr>A view from above showing the building, site layout, access roads and surrounding neighbourhood context.</Tr>
                   </p>
                 </div>
               </div>
@@ -493,13 +496,13 @@ export const BrochurePage: React.FC = () => {
             {/* Section Header */}
             <div className="border-t-2 border-[#D96D47] pt-5 max-w-3xl space-y-2">
               <span className="text-[12px] font-bold uppercase tracking-wider text-[#476565]">
-                Services &amp; Pricing · Part 02
+                <Tr>Services &amp; Pricing · Part 02</Tr>
               </span>
               <h2 className="font-['Josefin_Sans',sans-serif] text-[30px] sm:text-[40px] font-semibold text-[#1f3734] leading-tight">
-                Supporting Services
+                <Tr>Supporting Services</Tr>
               </h2>
               <p className="text-[15px] sm:text-[16px] text-[#5E6461] leading-relaxed font-normal">
-                A complete range of visual content to market, present and enhance every property launch.
+                <Tr>A complete range of visual content to market, present and enhance every property launch.</Tr>
               </p>
             </div>
 
@@ -509,11 +512,11 @@ export const BrochurePage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="text-[#D96D47] font-bold text-lg font-mono">01</span>
                   <h3 className="font-['Josefin_Sans',sans-serif] text-[22px] sm:text-[26px] font-semibold text-[#1f3734]">
-                    Property Marketing &amp; Editing
+                    <Tr>Property Marketing &amp; Editing</Tr>
                   </h3>
                 </div>
                 <p className="text-[14px] text-[#5E6461]">
-                  High-volume professional photo retouching, video post-production and digital virtual staging.
+                  <Tr>High-volume professional photo retouching, video post-production and digital virtual staging.</Tr>
                 </p>
               </div>
 
@@ -525,18 +528,18 @@ export const BrochurePage: React.FC = () => {
                     <img decoding="async"
                       src={media("/assets/Photo video editing.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/photo-03-after-web.jpg'))}
-                      alt="Real estate photo editing"
+                      alt={tr("Real estate photo editing")}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
                   </div>
                   <b className="block font-['Josefin_Sans',sans-serif] text-[17px] text-[#1f3734]">
-                    Real Estate &amp; 360° Photo Editing
+                    <Tr>Real Estate &amp; 360° Photo Editing</Tr>
                   </b>
                   <p className="text-[13px] text-[#5E6461] leading-relaxed">
-                    Clean, balanced property photos with corrected lighting, window pulls, sky replacement, verticals and colour grading.
+                    <Tr>Clean, balanced property photos with corrected lighting, window pulls, sky replacement, verticals and colour grading.</Tr>
                   </p>
-                  <span className="text-[14px] font-bold text-[#D96D47] block pt-1">From €1.60 / photo</span>
+                  <span className="text-[14px] font-bold text-[#D96D47] block pt-1"><Tr>From €1.60 / photo</Tr></span>
                 </div>
 
                 {/* Video Editing */}
@@ -545,18 +548,18 @@ export const BrochurePage: React.FC = () => {
                     <img decoding="async"
                       src={media("/assets/Photo video graphy_.png")}
                       onError={(e) => handleImgError(e, media('/assets/Photo video editing.jpg'))}
-                      alt="Property video editing"
+                      alt={tr("Property video editing")}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
                   </div>
                   <b className="block font-['Josefin_Sans',sans-serif] text-[17px] text-[#1f3734]">
-                    Property Video &amp; Social Reels
+                    <Tr>Property Video &amp; Social Reels</Tr>
                   </b>
                   <p className="text-[13px] text-[#5E6461] leading-relaxed">
-                    Raw footage edited into cinematic 16:9 property films or vertical 9:16 social reels with stabilisation and licensed music.
+                    <Tr>Raw footage edited into cinematic 16:9 property films or vertical 9:16 social reels with stabilisation and licensed music.</Tr>
                   </p>
-                  <span className="text-[14px] font-bold text-[#D96D47] block pt-1">Project quotation</span>
+                  <span className="text-[14px] font-bold text-[#D96D47] block pt-1"><Tr>Project quotation</Tr></span>
                 </div>
 
                 {/* Virtual Staging */}
@@ -565,18 +568,18 @@ export const BrochurePage: React.FC = () => {
                     <img decoding="async"
                       src={media("/assets/slide 02 after.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/slide-02-after.jpg'))}
-                      alt="Virtual staging and digital renovation"
+                      alt={tr("Virtual staging and digital renovation")}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
                   </div>
                   <b className="block font-['Josefin_Sans',sans-serif] text-[17px] text-[#1f3734]">
-                    Virtual Staging &amp; Renovation
+                    <Tr>Virtual Staging &amp; Renovation</Tr>
                   </b>
                   <p className="text-[13px] text-[#5E6461] leading-relaxed">
-                    Realistic digital furnishing and architectural finishes for empty or outdated properties. Inspires potential buyers.
+                    <Tr>Realistic digital furnishing and architectural finishes for empty or outdated properties. Inspires potential buyers.</Tr>
                   </p>
-                  <span className="text-[14px] font-bold text-[#D96D47] block pt-1">From €39.95 / space</span>
+                  <span className="text-[14px] font-bold text-[#D96D47] block pt-1"><Tr>From €39.95 / space</Tr></span>
                 </div>
               </div>
             </div>
@@ -587,11 +590,11 @@ export const BrochurePage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="text-[#D96D47] font-bold text-lg font-mono">02</span>
                   <h3 className="font-['Josefin_Sans',sans-serif] text-[22px] sm:text-[26px] font-semibold text-[#1f3734]">
-                    AI-Generated Renders &amp; Motion Clips
+                    <Tr>AI-Generated Renders &amp; Motion Clips</Tr>
                   </h3>
                 </div>
                 <p className="text-[14px] text-[#5E6461]">
-                  Quick, flexible concept visuals and dynamic motion loops for social media campaigns.
+                  <Tr>Quick, flexible concept visuals and dynamic motion loops for social media campaigns.</Tr>
                 </p>
               </div>
 
@@ -601,20 +604,20 @@ export const BrochurePage: React.FC = () => {
                 <div className="p-5 sm:p-6 rounded-[10px] border border-[#E4DED5] bg-[#FAF8F4] space-y-3">
                   <div className="flex items-baseline justify-between border-b border-[#E4DED5] pb-2">
                     <b className="font-['Josefin_Sans',sans-serif] text-[18px] text-[#1f3734]">
-                      AI Interior Visual
+                      <Tr>AI Interior Visual</Tr>
                     </b>
                     <span className="text-[17px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif]">
-                      €9.95 / image
+                      <Tr>€9.95 / image</Tr>
                     </span>
                   </div>
                   <p className="text-[13.5px] text-[#5E6461] leading-relaxed">
-                    Fast, flexible AI visuals verified by our 3D team for proportions, furniture scale and layout. Designed for early visual exploration.
+                    <Tr>Fast, flexible AI visuals verified by our 3D team for proportions, furniture scale and layout. Designed for early visual exploration.</Tr>
                   </p>
                   <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
                     <img decoding="async"
                       src={media("/assets/Slide 01_03.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/Interior design.png'))}
-                      alt="AI Interior Visual sample"
+                      alt={tr("AI Interior Visual sample")}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
@@ -625,20 +628,20 @@ export const BrochurePage: React.FC = () => {
                 <div className="p-5 sm:p-6 rounded-[10px] border border-[#E4DED5] bg-[#FAF8F4] space-y-3">
                   <div className="flex items-baseline justify-between border-b border-[#E4DED5] pb-2">
                     <b className="font-['Josefin_Sans',sans-serif] text-[18px] text-[#1f3734]">
-                      AI Motion Clip (Add-on)
+                      <Tr>AI Motion Clip (Add-on)</Tr>
                     </b>
                     <span className="text-[17px] font-bold text-[#D96D47] font-['Josefin_Sans',sans-serif]">
-                      €10 / clip
+                      <Tr>€10 / clip</Tr>
                     </span>
                   </div>
                   <p className="text-[13.5px] text-[#5E6461] leading-relaxed">
-                    Add movement and cinematic camera drift to an existing 3D still render. Perfect for social media stories and reels.
+                    <Tr>Add movement and cinematic camera drift to an existing 3D still render. Perfect for social media stories and reels.</Tr>
                   </p>
                   <div className="rounded-[8px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-[#F2EDE5]">
                     <img decoding="async"
                       src={media("/assets/Cover photo.png")}
                       onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
-                      alt="AI Motion Clip sample"
+                      alt={tr("AI Motion Clip sample")}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
@@ -653,11 +656,11 @@ export const BrochurePage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="text-[#D96D47] font-bold text-lg font-mono">03</span>
                   <h3 className="font-['Josefin_Sans',sans-serif] text-[22px] sm:text-[26px] font-semibold text-[#1f3734]">
-                    Architectural Animation Video
+                    <Tr>Architectural Animation Video</Tr>
                   </h3>
                 </div>
                 <p className="text-[14px] text-[#5E6461]">
-                  Cinematic 3D animation tours, AI promotional video reels, and masterplan development visualisations.
+                  <Tr>Cinematic 3D animation tours, AI promotional video reels, and masterplan development visualisations.</Tr>
                 </p>
               </div>
 
@@ -668,12 +671,12 @@ export const BrochurePage: React.FC = () => {
                   <div
                     className="relative rounded-[10px] overflow-hidden border border-[#E4DED5] aspect-[16/10] bg-black group cursor-pointer shadow-sm select-none"
                     onClick={() => setIsVideoModalOpen(true)}
-                    title="Click to watch architectural animation video preview"
+                    title={tr("Click to watch architectural animation video preview")}
                   >
                     <img loading="lazy" decoding="async"
                       src={media("/assets/Architectural animation Video_.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/Cover.png'))}
-                      alt="Architectural animation preview poster"
+                      alt={tr("Architectural animation preview poster")}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-black/40 group-hover:bg-black/25 transition-colors flex items-center justify-center">
@@ -682,7 +685,7 @@ export const BrochurePage: React.FC = () => {
                       </div>
                     </div>
                     <span className="absolute bottom-3 left-3 bg-black/75 text-white text-[11px] px-2.5 py-1 rounded font-['Manrope'] font-semibold">
-                      Watch Video Preview (0:45)
+                      <Tr>Watch Video Preview (0:45)</Tr>
                     </span>
                   </div>
                 </div>
@@ -692,36 +695,36 @@ export const BrochurePage: React.FC = () => {
                   <div className="border-b border-[#E4DED5] pb-3">
                     <div className="flex items-baseline justify-between gap-2">
                       <h4 className="font-['Josefin_Sans',sans-serif] text-[17px] font-bold text-[#1f3734]">
-                        Full Visualisation Film (90–120s · 4K)
+                        <Tr>Full Visualisation Film (90–120s · 4K)</Tr>
                       </h4>
                       <span className="text-[15px] font-bold text-[#D96D47]">€800–€2,000</span>
                     </div>
                     <p className="text-[13px] text-[#5E6461] mt-0.5">
-                      Cinematic 3D interior walkthrough &amp; exterior flythrough with surroundings and sound design.
+                      <Tr>Cinematic 3D interior walkthrough &amp; exterior flythrough with surroundings and sound design.</Tr>
                     </p>
                   </div>
 
                   <div className="border-b border-[#E4DED5] pb-3">
                     <div className="flex items-baseline justify-between gap-2">
                       <h4 className="font-['Josefin_Sans',sans-serif] text-[17px] font-bold text-[#1f3734]">
-                        AI Promotional Video (45–60s · 2K / Reels)
+                        <Tr>AI Promotional Video (45–60s · 2K / Reels)</Tr>
                       </h4>
-                      <span className="text-[15px] font-bold text-[#D96D47]">Starting from €150</span>
+                      <span className="text-[15px] font-bold text-[#D96D47]"><Tr>Starting from €150</Tr></span>
                     </div>
                     <p className="text-[13px] text-[#5E6461] mt-0.5">
-                      Short promotional reels highlighting architectural features and atmosphere for social media.
+                      <Tr>Short promotional reels highlighting architectural features and atmosphere for social media.</Tr>
                     </p>
                   </div>
 
                   <div>
                     <div className="flex items-baseline justify-between gap-2">
                       <h4 className="font-['Josefin_Sans',sans-serif] text-[17px] font-bold text-[#1f3734]">
-                        Masterplan &amp; Neighbourhood Animation
+                        <Tr>Masterplan &amp; Neighbourhood Animation</Tr>
                       </h4>
-                      <span className="text-[15px] font-bold text-[#D96D47]">Starting from €3,000</span>
+                      <span className="text-[15px] font-bold text-[#D96D47]"><Tr>Starting from €3,000</Tr></span>
                     </div>
                     <p className="text-[13px] text-[#5E6461] mt-0.5">
-                      Large-scale urban context, landscaping and drone imagery recreations (indicative budget €3,000–€10,000).
+                      <Tr>Large-scale urban context, landscaping and drone imagery recreations (indicative budget €3,000–€10,000).</Tr>
                     </p>
                   </div>
                 </div>
@@ -739,21 +742,21 @@ export const BrochurePage: React.FC = () => {
       <div className="print-only-layout print-only">
         {/* PAGE 1: COVER AND THE STUDIO BEHIND THE VISUALS */}
         <div className="ls-print-page-holder">
-          <article className="ls-a4-page" aria-label="Page 1: Cover and Studio Story">
+          <article className="ls-a4-page" aria-label={tr("Page 1: Cover and Studio Story")}>
             <header className="flex items-center justify-between mb-[7.5mm]">
               <div className="flex items-center gap-[3.5mm]">
                 <img loading="lazy" decoding="async"
                   src={media("/assets/LS media-logo-02.png")}
                   onError={(e) => handleImgError(e, '/logo.svg')}
-                  alt="LS Media"
+                  alt={tr("LS Media")}
                   className="h-[6.5mm] w-auto object-contain"
                 />
                 <div className="font-['Josefin_Sans'] text-[15pt] font-semibold tracking-wide text-[#263C38] leading-none">
-                  LS MEDIA<small className="block text-[5.5pt] font-bold tracking-[0.38em] text-[#476565] mt-[1.5mm]">INNOVATIONS</small>
+                  <Tr>LS MEDIA</Tr><small className="block text-[5.5pt] font-bold tracking-[0.38em] text-[#476565] mt-[1.5mm]"><Tr>INNOVATIONS</Tr></small>
                 </div>
               </div>
               <div className="text-[6.3pt] font-bold uppercase tracking-[0.13em] text-[#7a8782] text-right">
-                Real Estate / Architecture / Property Marketing
+                <Tr>Real Estate / Architecture / Property Marketing</Tr>
               </div>
             </header>
 
@@ -761,10 +764,10 @@ export const BrochurePage: React.FC = () => {
 
             <div className="mt-[4mm] mb-[5.5mm]">
               <h1 className="font-['Josefin_Sans'] text-[42pt] font-semibold leading-[1.04] text-[#263C38] mb-[3mm]">
-                Brochure
+                <Tr>Brochure</Tr>
               </h1>
               <p className="text-[11.5pt] text-[#697772] max-w-[155mm] leading-[1.4] font-medium">
-                Creative Visual Solutions for Real Estate, Architecture &amp; Property Developments.
+                <Tr>Creative Visual Solutions for Real Estate, Architecture &amp; Property Developments.</Tr>
               </p>
             </div>
 
@@ -772,24 +775,24 @@ export const BrochurePage: React.FC = () => {
               className="w-full h-[105mm] object-cover rounded-[2.5mm] shadow-xs"
               src={media("/assets/Cover photo.png")}
               onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
-              alt="Contemporary Mediterranean luxury residence and pool by LS Media"
+              alt={tr("Contemporary Mediterranean luxury residence and pool by LS Media")}
             />
 
             <section className="mt-[8mm] space-y-[3mm]">
               <h2 className="font-['Josefin_Sans'] text-[19.5pt] font-semibold text-[#263C38] leading-tight">
-                The Studio Behind the Visuals
+                <Tr>The Studio Behind the Visuals</Tr>
               </h2>
               <p className="text-[9.05pt] text-[#5d6c67] leading-[1.54]">
-                Our story began in Vietnam in 2019, with a background in interior design and construction. What started
+                <Tr>Our story began in Vietnam in 2019, with a background in interior design and construction. What started
                 as a small, dedicated team grew into a specialized visual production studio serving developers, architects
-                and marketing agencies in Spain, the Netherlands and Belgium.
+                and marketing agencies in Spain, the Netherlands and Belgium.</Tr>
               </p>
               <p className="text-[9.05pt] text-[#5d6c67] leading-[1.54]">
-                In 2025, we established LS Media Innovations SL in Alicante, Spain. Today, our European client direction
-                team and our Vietnam production hub work together under the same ownership.
+                <Tr>In 2025, we established LS Media Innovations SL in Alicante, Spain. Today, our European client direction
+                team and our Vietnam production hub work together under the same ownership.</Tr>
               </p>
               <p className="font-bold text-[#263C38] text-[9pt]">
-                One team. From the first brief to the final image.
+                <Tr>One team. From the first brief to the final image.</Tr>
               </p>
             </section>
 
@@ -797,25 +800,25 @@ export const BrochurePage: React.FC = () => {
               <div className="flex items-center gap-[2mm] border-r border-[#DAD7CF] pr-[2mm]">
                 <span className="text-[#D96D47] text-[16pt]">⌂</span>
                 <span className="text-[6.4pt] font-bold uppercase tracking-wider text-[#263C38] leading-tight">
-                  Interior &amp; exterior<br />visualisation
+                  <Tr>Interior &amp; exterior</Tr><br /><Tr>visualisation</Tr>
                 </span>
               </div>
               <div className="flex items-center gap-[2mm] border-r border-[#DAD7CF] pr-[2mm]">
                 <span className="text-[#D96D47] text-[16pt]">◉</span>
                 <span className="text-[6.4pt] font-bold uppercase tracking-wider text-[#263C38] leading-tight">
-                  Property marketing<br />&amp; editing
+                  <Tr>Property marketing</Tr><br /><Tr>&amp; editing</Tr>
                 </span>
               </div>
               <div className="flex items-center gap-[2mm]">
                 <span className="text-[#D96D47] text-[16pt]">◇</span>
                 <span className="text-[6.4pt] font-bold uppercase tracking-wider text-[#263C38] leading-tight">
-                  Tailored to your<br />project scale
+                  <Tr>Tailored to your</Tr><br /><Tr>project scale</Tr>
                 </span>
               </div>
             </footer>
 
             <div className="mt-auto pt-[2mm] border-t border-[#DAD7CF] flex justify-between text-[#8b9791] text-[6.4pt]">
-              <span>LS Media Innovations · Architectural Visuals Catalogue</span>
+              <span><Tr>LS Media Innovations · Architectural Visuals Catalogue</Tr></span>
               <span>01 / 03</span>
             </div>
           </article>
@@ -823,30 +826,30 @@ export const BrochurePage: React.FC = () => {
 
         {/* PAGE 2: 3D ARCHITECTURAL VISUALISATION */}
         <div className="ls-print-page-holder">
-          <article className="ls-a4-page" aria-label="Page 2: 3D Architectural Visualisation">
+          <article className="ls-a4-page" aria-label={tr("Page 2: 3D Architectural Visualisation")}>
             <header className="flex items-center justify-between mb-[7.5mm]">
               <div className="flex items-center gap-[3.5mm]">
                 <img loading="lazy" decoding="async"
                   src={media("/assets/LS media-logo-02.png")}
                   onError={(e) => handleImgError(e, '/logo.svg')}
-                  alt="LS Media"
+                  alt={tr("LS Media")}
                   className="h-[6.5mm] w-auto object-contain"
                 />
                 <div className="font-['Josefin_Sans'] text-[15pt] font-semibold tracking-wide text-[#263C38] leading-none">
-                  LS MEDIA<small className="block text-[5.5pt] font-bold tracking-[0.38em] text-[#476565] mt-[1.5mm]">INNOVATIONS</small>
+                  <Tr>LS MEDIA</Tr><small className="block text-[5.5pt] font-bold tracking-[0.38em] text-[#476565] mt-[1.5mm]"><Tr>INNOVATIONS</Tr></small>
                 </div>
               </div>
               <div className="text-[6.3pt] font-bold uppercase tracking-[0.13em] text-[#7a8782] text-right">
-                Visualise / Present / Sell
+                <Tr>Visualise / Present / Sell</Tr>
               </div>
             </header>
 
             <section className="border-t-2 border-[#D96D47] pt-[3.8mm] mb-[4mm]">
               <h2 className="font-['Josefin_Sans'] text-[23pt] font-semibold text-[#263C38] leading-tight">
-                3D Architectural Visualisation
+                <Tr>3D Architectural Visualisation</Tr>
               </h2>
               <p className="text-[9.1pt] text-[#697772] mt-[1.5mm]">
-                High-resolution interior and exterior visuals, created to showcase every detail of your property.
+                <Tr>High-resolution interior and exterior visuals, created to showcase every detail of your property.</Tr>
               </p>
             </section>
 
@@ -855,11 +858,11 @@ export const BrochurePage: React.FC = () => {
               <div className="flex items-baseline gap-[3mm] mb-[2mm]">
                 <span className="text-[11pt] font-bold text-[#D96D47]">01</span>
                 <h3 className="font-['Josefin_Sans'] text-[15.5pt] font-semibold text-[#263C38]">
-                  Interior Rendering
+                  <Tr>Interior Rendering</Tr>
                 </h3>
               </div>
               <p className="text-[8.5pt] text-[#697772] mb-[2.5mm]">
-                Interior renders and bespoke styling created from your drawings, photos or curated moodboard.
+                <Tr>Interior renders and bespoke styling created from your drawings, photos or curated moodboard.</Tr>
               </p>
 
               <div className="grid grid-cols-2 gap-[5mm]">
@@ -867,15 +870,15 @@ export const BrochurePage: React.FC = () => {
                   <img loading="lazy" decoding="async"
                     src={media("/assets/Interior design.png")}
                     onError={(e) => handleImgError(e, media('/assets/3D Rendering.jpg'))}
-                    alt="Standard Interior Styles"
+                    alt={tr("Standard Interior Styles")}
                     className="w-full h-[49mm] object-cover rounded-[2mm]"
                   />
                   <div className="flex justify-between items-baseline mt-[2mm]">
-                    <b className="text-[8.3pt] text-[#263C38]">3D Interior Render *</b>
-                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]">€44.95 / image</span>
+                    <b className="text-[8.3pt] text-[#263C38]"><Tr>3D Interior Render *</Tr></b>
+                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]"><Tr>€44.95 / image</Tr></span>
                   </div>
                   <p className="text-[7.7pt] text-[#697772] mt-[1mm] leading-tight">
-                    Choose from our curated style library (Scandinavian, Japandi, Warm Minimalist, Coastal), or share reference images.
+                    <Tr>Choose from our curated style library (Scandinavian, Japandi, Warm Minimalist, Coastal), or share reference images.</Tr>
                   </p>
                 </div>
 
@@ -883,21 +886,21 @@ export const BrochurePage: React.FC = () => {
                   <img loading="lazy" decoding="async"
                     src={media("/assets/3D Rendering.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/Slide 01_03.jpg'))}
-                    alt="3D Interior Render — Custom Styling"
+                    alt={tr("3D Interior Render — Custom Styling")}
                     className="w-full h-[49mm] object-cover rounded-[2mm]"
                   />
                   <div className="flex justify-between items-baseline mt-[2mm]">
-                    <b className="text-[8.3pt] text-[#263C38]">3D Interior Render — Custom Styling *</b>
-                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]">€75 / image</span>
+                    <b className="text-[8.3pt] text-[#263C38]"><Tr>3D Interior Render — Custom Styling *</Tr></b>
+                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]"><Tr>€75 / image</Tr></span>
                   </div>
                   <p className="text-[7.7pt] text-[#697772] mt-[1mm] leading-tight">
-                    High-end interior renders with bespoke furniture selections and luxury styling — Hotel Chic, Mid-Century and Bespoke.
+                    <Tr>High-end interior renders with bespoke furniture selections and luxury styling — Hotel Chic, Mid-Century and Bespoke.</Tr>
                   </p>
                 </div>
               </div>
 
               <div className="mt-[3mm] mb-[4mm] py-[2.5mm] px-[3mm] bg-[#F3EFEA] rounded-[2mm] text-center text-[7.5pt] font-medium text-[#50645e]">
-                <strong className="text-[#D96D47]">*: Volume Discounts:</strong> Up to 10% volume discount for monthly orders starting from 6 renders.
+                <strong className="text-[#D96D47]"><Tr>*: Volume Discounts:</Tr></strong> <Tr>Up to 10% volume discount for monthly orders starting from 6 renders.</Tr>
               </div>
             </section>
 
@@ -906,11 +909,11 @@ export const BrochurePage: React.FC = () => {
               <div className="flex items-baseline gap-[3mm] mb-[2mm]">
                 <span className="text-[11pt] font-bold text-[#D96D47]">02</span>
                 <h3 className="font-['Josefin_Sans'] text-[15.5pt] font-semibold text-[#263C38]">
-                  Exterior Rendering &amp; Spatial Views
+                  <Tr>Exterior Rendering &amp; Spatial Views</Tr>
                 </h3>
               </div>
               <p className="text-[8.5pt] text-[#697772] mb-[2.5mm]">
-                Exterior views of houses, villas, apartment complexes, commercial developments and outdoor living spaces.
+                <Tr>Exterior views of houses, villas, apartment complexes, commercial developments and outdoor living spaces.</Tr>
               </p>
 
               <div className="grid grid-cols-2 gap-[5mm]">
@@ -918,15 +921,15 @@ export const BrochurePage: React.FC = () => {
                   <img loading="lazy" decoding="async"
                     src={media("/assets/Architectural animation Video_.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
-                    alt="3D Exterior Render — Houses & Villas"
+                    alt={tr("3D Exterior Render — Houses & Villas")}
                     className="w-full h-[37mm] object-cover rounded-[2mm]"
                   />
                   <div className="flex justify-between items-baseline mt-[1.8mm]">
-                    <b className="text-[8.3pt] text-[#263C38]">3D Exterior Render — Houses &amp; Villas *</b>
-                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]">€85 / image</span>
+                    <b className="text-[8.3pt] text-[#263C38]"><Tr>3D Exterior Render — Houses &amp; Villas *</Tr></b>
+                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]"><Tr>€85 / image</Tr></span>
                   </div>
                   <p className="text-[7.7pt] text-[#697772] mt-[1mm] leading-tight">
-                    Exterior views of houses and villas, including landscaping and immediate surroundings.
+                    <Tr>Exterior views of houses and villas, including landscaping and immediate surroundings.</Tr>
                   </p>
                 </div>
 
@@ -934,15 +937,15 @@ export const BrochurePage: React.FC = () => {
                   <img loading="lazy" decoding="async"
                     src={media("/assets/landing-hero-cover.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/Cover photo.png'))}
-                    alt="Garden & Terrace Render"
+                    alt={tr("Garden & Terrace Render")}
                     className="w-full h-[37mm] object-cover rounded-[2mm]"
                   />
                   <div className="flex justify-between items-baseline mt-[1.8mm]">
-                    <b className="text-[8.3pt] text-[#263C38]">Garden &amp; Terrace Render</b>
-                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]">€55 / image</span>
+                    <b className="text-[8.3pt] text-[#263C38]"><Tr>Garden &amp; Terrace Render</Tr></b>
+                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]"><Tr>€55 / image</Tr></span>
                   </div>
                   <p className="text-[7.7pt] text-[#697772] mt-[1mm] leading-tight">
-                    Private gardens, terraces, patios, swimming pools, balconies and outdoor entertaining areas.
+                    <Tr>Private gardens, terraces, patios, swimming pools, balconies and outdoor entertaining areas.</Tr>
                   </p>
                 </div>
               </div>
@@ -952,44 +955,44 @@ export const BrochurePage: React.FC = () => {
                 <img loading="lazy" decoding="async"
                   src={media("/assets/Cover.png")}
                   onError={(e) => handleImgError(e, media('/assets/Cover photo.png'))}
-                  alt="3D Exterior Render — Apartment & Commercial Buildings"
+                  alt={tr("3D Exterior Render — Apartment & Commercial Buildings")}
                   className="w-full h-[40mm] object-cover rounded-[2mm]"
                 />
                 <div className="flex justify-between items-baseline mt-[1.8mm]">
-                  <b className="text-[8.3pt] text-[#263C38]">3D Exterior Render — Apartment &amp; Commercial Buildings</b>
-                  <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]">€95 / image</span>
+                  <b className="text-[8.3pt] text-[#263C38]"><Tr>3D Exterior Render — Apartment &amp; Commercial Buildings</Tr></b>
+                  <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]"><Tr>€95 / image</Tr></span>
                 </div>
                 <p className="text-[7.7pt] text-[#697772] mt-[1mm] leading-tight">
-                  Exterior views of apartment complexes, offices and commercial developments. <span className="text-[#D96D47] font-semibold">Price applies to orders of 4 or more visuals of the same building.</span>
+                  <Tr>Exterior views of apartment complexes, offices and commercial developments.</Tr> <span className="text-[#D96D47] font-semibold"><Tr>Price applies to orders of 4 or more visuals of the same building.</Tr></span>
                 </p>
               </div>
 
               {/* Spatial Plans */}
               <div className="mt-[2.5mm] pt-[2mm] border-t border-[#DAD7CF] flex justify-between items-baseline text-[7.8pt]">
                 <div>
-                  <b className="text-[#263C38]">Furnished 3D Floor Plan:</b>{' '}
-                  <span className="text-[#697772]">Top-down or isometric 3D view (standard apartment under 120 m²).</span>
+                  <b className="text-[#263C38]"><Tr>Furnished 3D Floor Plan:</Tr></b>{' '}
+                  <span className="text-[#697772]"><Tr>Top-down or isometric 3D view (standard apartment under 120 m²).</Tr></span>
                 </div>
-                <span className="font-['Josefin_Sans'] font-bold text-[#D96D47]">€60 / floor plan</span>
+                <span className="font-['Josefin_Sans'] font-bold text-[#D96D47]"><Tr>€60 / floor plan</Tr></span>
               </div>
               <div className="mt-[1mm] flex justify-between items-baseline text-[7.8pt]">
                 <div>
-                  <b className="text-[#263C38]">360° Interior Render:</b>{' '}
-                  <span className="text-[#697772]">A 360° view that lets you look around the room.</span>
+                  <b className="text-[#263C38]"><Tr>360° Interior Render:</Tr></b>{' '}
+                  <span className="text-[#697772]"><Tr>A 360° view that lets you look around the room.</Tr></span>
                 </div>
-                <span className="font-['Josefin_Sans'] font-bold text-[#D96D47]">€55 / panorama</span>
+                <span className="font-['Josefin_Sans'] font-bold text-[#D96D47]"><Tr>€55 / panorama</Tr></span>
               </div>
               <div className="mt-[1mm] flex justify-between items-baseline text-[7.8pt]">
                 <div>
-                  <b className="text-[#263C38]">Bird’s-eye Render:</b>{' '}
-                  <span className="text-[#697772]">Aerial overview showing buildings, site layout and context.</span>
+                  <b className="text-[#263C38]"><Tr>Bird’s-eye Render:</Tr></b>{' '}
+                  <span className="text-[#697772]"><Tr>Aerial overview showing buildings, site layout and context.</Tr></span>
                 </div>
-                <span className="font-['Josefin_Sans'] font-bold text-[#D96D47]">Quoted per project</span>
+                <span className="font-['Josefin_Sans'] font-bold text-[#D96D47]"><Tr>Quoted per project</Tr></span>
               </div>
             </section>
 
             <div className="mt-auto pt-[2mm] border-t border-[#DAD7CF] flex justify-between text-[#8b9791] text-[6.4pt]">
-              <span>LS Media Innovations · Architectural Visuals Catalogue</span>
+              <span><Tr>LS Media Innovations · Architectural Visuals Catalogue</Tr></span>
               <span>02 / 03</span>
             </div>
           </article>
@@ -997,30 +1000,30 @@ export const BrochurePage: React.FC = () => {
 
         {/* PAGE 3: SUPPORTING SERVICES */}
         <div className="ls-print-page-holder">
-          <article className="ls-a4-page" aria-label="Page 3: Supporting Services">
+          <article className="ls-a4-page" aria-label={tr("Page 3: Supporting Services")}>
             <header className="flex items-center justify-between mb-[7.5mm]">
               <div className="flex items-center gap-[3.5mm]">
                 <img loading="lazy" decoding="async"
                   src={media("/assets/LS media-logo-02.png")}
                   onError={(e) => handleImgError(e, '/logo.svg')}
-                  alt="LS Media"
+                  alt={tr("LS Media")}
                   className="h-[6.5mm] w-auto object-contain"
                 />
                 <div className="font-['Josefin_Sans'] text-[15pt] font-semibold tracking-wide text-[#263C38] leading-none">
-                  LS MEDIA<small className="block text-[5.5pt] font-bold tracking-[0.38em] text-[#476565] mt-[1.5mm]">INNOVATIONS</small>
+                  <Tr>LS MEDIA</Tr><small className="block text-[5.5pt] font-bold tracking-[0.38em] text-[#476565] mt-[1.5mm]"><Tr>INNOVATIONS</Tr></small>
                 </div>
               </div>
               <div className="text-[6.3pt] font-bold uppercase tracking-[0.13em] text-[#7a8782] text-right">
-                Create / Enhance / Bring to Life
+                <Tr>Create / Enhance / Bring to Life</Tr>
               </div>
             </header>
 
             <section className="border-t-2 border-[#D96D47] pt-[3.8mm] mb-[4mm]">
               <h2 className="font-['Josefin_Sans'] text-[22.5pt] font-semibold text-[#263C38] leading-tight">
-                Supporting Services
+                <Tr>Supporting Services</Tr>
               </h2>
               <p className="text-[9pt] text-[#697772] mt-[1.4mm]">
-                A complete range of visual content to market, present and enhance every property launch.
+                <Tr>A complete range of visual content to market, present and enhance every property launch.</Tr>
               </p>
             </section>
 
@@ -1029,7 +1032,7 @@ export const BrochurePage: React.FC = () => {
               <div className="flex items-baseline gap-[3mm] mb-[2.5mm]">
                 <span className="text-[11pt] font-bold text-[#D96D47]">01</span>
                 <h3 className="font-['Josefin_Sans'] text-[14.8pt] font-semibold text-[#263C38]">
-                  Property Marketing &amp; Editing
+                  <Tr>Property Marketing &amp; Editing</Tr>
                 </h3>
               </div>
               <div className="grid grid-cols-3 gap-[3.5mm]">
@@ -1037,42 +1040,42 @@ export const BrochurePage: React.FC = () => {
                   <img loading="lazy" decoding="async"
                     src={media("/assets/Photo video editing.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/photo-03-after-web.jpg'))}
-                    alt="Photo Editing"
+                    alt={tr("Photo Editing")}
                     className="w-full h-[38mm] object-cover rounded-[2mm]"
                   />
-                  <b className="block text-[8.6pt] text-[#263C38] mt-[1.8mm]">Real Estate &amp; 360° Photo Editing</b>
+                  <b className="block text-[8.6pt] text-[#263C38] mt-[1.8mm]"><Tr>Real Estate &amp; 360° Photo Editing</Tr></b>
                   <p className="text-[7.3pt] text-[#697772] mt-[1.2mm] leading-tight">
-                    Clean, balanced property photos with corrected lighting, window pulls, sky replacement and color grading.
+                    <Tr>Clean, balanced property photos with corrected lighting, window pulls, sky replacement and color grading.</Tr>
                   </p>
-                  <span className="font-['Josefin_Sans'] font-bold text-[8pt] text-[#D96D47] block mt-[1mm]">From €1.60 / photo</span>
+                  <span className="font-['Josefin_Sans'] font-bold text-[8pt] text-[#D96D47] block mt-[1mm]"><Tr>From €1.60 / photo</Tr></span>
                 </div>
 
                 <div>
                   <img loading="lazy" decoding="async"
                     src={media("/assets/Photo video graphy_.png")}
                     onError={(e) => handleImgError(e, media('/assets/Photo video editing.jpg'))}
-                    alt="Video Editing"
+                    alt={tr("Video Editing")}
                     className="w-full h-[38mm] object-cover rounded-[2mm]"
                   />
-                  <b className="block text-[8.6pt] text-[#263C38] mt-[1.8mm]">Property Video &amp; Social Reels</b>
+                  <b className="block text-[8.6pt] text-[#263C38] mt-[1.8mm]"><Tr>Property Video &amp; Social Reels</Tr></b>
                   <p className="text-[7.3pt] text-[#697772] mt-[1.2mm] leading-tight">
-                    Raw footage edited into cinematic 16:9 property films or vertical 9:16 social reels with stabilization and music.
+                    <Tr>Raw footage edited into cinematic 16:9 property films or vertical 9:16 social reels with stabilization and music.</Tr>
                   </p>
-                  <span className="font-['Josefin_Sans'] font-bold text-[8pt] text-[#D96D47] block mt-[1mm]">Project quotation</span>
+                  <span className="font-['Josefin_Sans'] font-bold text-[8pt] text-[#D96D47] block mt-[1mm]"><Tr>Project quotation</Tr></span>
                 </div>
 
                 <div>
                   <img loading="lazy" decoding="async"
                     src={media("/assets/slide 02 after.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/slide-02-after.jpg'))}
-                    alt="Virtual Staging"
+                    alt={tr("Virtual Staging")}
                     className="w-full h-[38mm] object-cover rounded-[2mm]"
                   />
-                  <b className="block text-[8.6pt] text-[#263C38] mt-[1.8mm]">Virtual Staging &amp; Renovation</b>
+                  <b className="block text-[8.6pt] text-[#263C38] mt-[1.8mm]"><Tr>Virtual Staging &amp; Renovation</Tr></b>
                   <p className="text-[7.3pt] text-[#697772] mt-[1.2mm] leading-tight">
-                    Realistic digital furnishing and finishes for empty or outdated properties. Inspires potential buyers.
+                    <Tr>Realistic digital furnishing and finishes for empty or outdated properties. Inspires potential buyers.</Tr>
                   </p>
-                  <span className="font-['Josefin_Sans'] font-bold text-[8pt] text-[#D96D47] block mt-[1mm]">From €39.95 / space</span>
+                  <span className="font-['Josefin_Sans'] font-bold text-[8pt] text-[#D96D47] block mt-[1mm]"><Tr>From €39.95 / space</Tr></span>
                 </div>
               </div>
             </section>
@@ -1082,38 +1085,38 @@ export const BrochurePage: React.FC = () => {
               <div className="flex items-baseline gap-[3mm] mb-[2.5mm]">
                 <span className="text-[11pt] font-bold text-[#D96D47]">02</span>
                 <h3 className="font-['Josefin_Sans'] text-[14.8pt] font-semibold text-[#263C38]">
-                  AI-Generated Renders &amp; Motion
+                  <Tr>AI-Generated Renders &amp; Motion</Tr>
                 </h3>
               </div>
               <div className="grid grid-cols-2 gap-[4mm]">
                 <div>
                   <div className="flex justify-between items-baseline">
-                    <b className="text-[8.3pt] text-[#263C38]">AI Interior Visual</b>
-                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]">€9.95 / image</span>
+                    <b className="text-[8.3pt] text-[#263C38]"><Tr>AI Interior Visual</Tr></b>
+                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]"><Tr>€9.95 / image</Tr></span>
                   </div>
                   <p className="text-[7.6pt] text-[#697772] mt-[0.8mm] leading-tight">
-                    Fast, flexible AI visuals verified by our 3D team for proportions, furniture scale and layout.
+                    <Tr>Fast, flexible AI visuals verified by our 3D team for proportions, furniture scale and layout.</Tr>
                   </p>
                   <img loading="lazy" decoding="async"
                     src={media("/assets/Slide 01_03.jpg")}
                     onError={(e) => handleImgError(e, media('/assets/Interior design.png'))}
-                    alt="AI Interior Visual"
+                    alt={tr("AI Interior Visual")}
                     className="w-full h-[31mm] object-cover rounded-[2mm] mt-[1.8mm]"
                   />
                 </div>
 
                 <div>
                   <div className="flex justify-between items-baseline">
-                    <b className="text-[8.3pt] text-[#263C38]">AI Motion Clip (Add-on)</b>
-                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]">€10 / clip</span>
+                    <b className="text-[8.3pt] text-[#263C38]"><Tr>AI Motion Clip (Add-on)</Tr></b>
+                    <span className="font-['Josefin_Sans'] font-bold text-[8.1pt] text-[#D96D47]"><Tr>€10 / clip</Tr></span>
                   </div>
                   <p className="text-[7.6pt] text-[#697772] mt-[0.8mm] leading-tight">
-                    Add movement and camera drift to an existing 3D still render. Perfect for social media &amp; reels.
+                    <Tr>Add movement and camera drift to an existing 3D still render. Perfect for social media &amp; reels.</Tr>
                   </p>
                   <img loading="lazy" decoding="async"
                     src={media("/assets/Cover photo.png")}
                     onError={(e) => handleImgError(e, media('/assets/landing-hero-cover.jpg'))}
-                    alt="AI Motion Clip"
+                    alt={tr("AI Motion Clip")}
                     className="w-full h-[31mm] object-cover rounded-[2mm] mt-[1.8mm]"
                   />
                 </div>
@@ -1125,7 +1128,7 @@ export const BrochurePage: React.FC = () => {
               <div className="flex items-baseline gap-[3mm] mb-[2mm]">
                 <span className="text-[11pt] font-bold text-[#D96D47]">03</span>
                 <h3 className="font-['Josefin_Sans'] text-[14.8pt] font-semibold text-[#263C38]">
-                  Architectural Animation Video
+                  <Tr>Architectural Animation Video</Tr>
                 </h3>
               </div>
               <div className="grid grid-cols-12 gap-[3mm] items-center">
@@ -1134,7 +1137,7 @@ export const BrochurePage: React.FC = () => {
                     <img loading="lazy" decoding="async"
                       src={media("/assets/Architectural animation Video_.jpg")}
                       onError={(e) => handleImgError(e, media('/assets/Cover.png'))}
-                      alt="Architectural animation video"
+                      alt={tr("Architectural animation video")}
                       className="w-full h-[37mm] object-cover rounded-[2mm]"
                     />
                   </div>
@@ -1142,24 +1145,24 @@ export const BrochurePage: React.FC = () => {
                 <div className="col-span-6 space-y-[1.2mm] text-[7.8pt] text-[#263C38] leading-tight">
                   <div>
                     <strong className="font-['Josefin_Sans'] text-[8.6pt] block text-[#263C38]">
-                      Full Visualisation Film (90–120s · 4K):
+                      <Tr>Full Visualisation Film (90–120s · 4K):</Tr>
                     </strong>{' '}
-                    <span className="text-[#D96D47] font-bold">€800–€2,000 / project</span>
+                    <span className="text-[#D96D47] font-bold"><Tr>€800–€2,000 / project</Tr></span>
                   </div>
                   <div>
                     <strong className="font-['Josefin_Sans'] text-[8.6pt] block text-[#263C38]">
-                      AI Promotional Video (45–60s · 2K / Reels):
+                      <Tr>AI Promotional Video (45–60s · 2K / Reels):</Tr>
                     </strong>{' '}
-                    <span className="text-[#D96D47] font-bold">Starting from €150 / video</span>
+                    <span className="text-[#D96D47] font-bold"><Tr>Starting from €150 / video</Tr></span>
                   </div>
                   <div>
                     <strong className="font-['Josefin_Sans'] text-[8.6pt] block text-[#263C38]">
-                      Masterplan &amp; Neighbourhood Animation:
+                      <Tr>Masterplan &amp; Neighbourhood Animation:</Tr>
                     </strong>{' '}
-                    <span className="text-[#D96D47] font-bold">Starting from €3,000 / project</span>
+                    <span className="text-[#D96D47] font-bold"><Tr>Starting from €3,000 / project</Tr></span>
                   </div>
                   <div className="pt-[1mm] text-[7pt] text-[#697772] border-t border-[#DAD7CF]">
-                    Watch samples online: <strong>youtube.com/@lsmedia</strong> · <strong>www.lsmedia.pro</strong>
+                    <Tr>Watch samples online:</Tr> <strong><Tr>youtube.com/@lsmedia</Tr></strong> · <strong><Tr>www.lsmedia.pro</Tr></strong>
                   </div>
                 </div>
               </div>
@@ -1169,21 +1172,21 @@ export const BrochurePage: React.FC = () => {
             <footer className="mt-auto pt-[4mm] border-t border-[#DAD7CF] grid grid-cols-12 gap-[4mm] items-center">
               <div className="col-span-7">
                 <h3 className="font-['Josefin_Sans'] text-[16.5pt] font-semibold text-[#263C38]">
-                  Let’s Bring Your Next Project to Life.
+                  <Tr>Let’s Bring Your Next Project to Life.</Tr>
                 </h3>
                 <p className="text-[7.9pt] text-[#697772] mt-[0.8mm]">
-                  Tell us about your project and we’ll help choose the right visual package.
+                  <Tr>Tell us about your project and we’ll help choose the right visual package.</Tr>
                 </p>
               </div>
               <address className="col-span-5 text-right text-[7.9pt] not-italic text-[#4f5f59] leading-[1.45]">
-                hello@lsmedia.pro · +34 965 021 234<br />
-                LS Media Innovations SL · Spain / Vietnam<br />
-                <strong>www.lsmedia.pro</strong>
+                <Tr>hello@lsmedia.pro · +34 965 021 234</Tr><br />
+                <Tr>LS Media Innovations SL · Spain / Vietnam</Tr><br />
+                <strong><Tr>www.lsmedia.pro</Tr></strong>
               </address>
             </footer>
 
             <div className="mt-auto pt-[2mm] border-t border-[#DAD7CF] flex justify-between text-[#8b9791] text-[6.4pt]">
-              <span>LS Media Innovations · Architectural Visuals Catalogue</span>
+              <span><Tr>LS Media Innovations · Architectural Visuals Catalogue</Tr></span>
               <span>03 / 03</span>
             </div>
           </article>
@@ -1200,14 +1203,14 @@ export const BrochurePage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <div className="w-2.5 h-2.5 rounded-full bg-[#D96D47]" />
                 <h3 className="font-['Josefin_Sans'] text-[18px] font-bold">
-                  Architectural Animation &amp; Launch Film Preview
+                  <Tr>Architectural Animation &amp; Launch Film Preview</Tr>
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsVideoModalOpen(false)}
                 className="p-1 rounded text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                title="Close video"
+                title={tr("Close video")}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1225,7 +1228,7 @@ export const BrochurePage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 text-white/80 text-[12.5px] pt-1">
-              <span>Full 4K walkthroughs and tailored vertical social edits available for all property launches.</span>
+              <span><Tr>Full 4K walkthroughs and tailored vertical social edits available for all property launches.</Tr></span>
               <div className="flex items-center gap-2">
                 <a
                   href="https://www.youtube.com"
@@ -1233,7 +1236,7 @@ export const BrochurePage: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-white/10 hover:bg-white/20 text-white text-[12px] font-semibold transition-colors"
                 >
-                  <span>Watch on YouTube</span>
+                  <span><Tr>Watch on YouTube</Tr></span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <button
@@ -1247,7 +1250,7 @@ export const BrochurePage: React.FC = () => {
                   }}
                   className="px-3.5 py-1.5 rounded-[6px] bg-[#D96D47] hover:bg-[#C45A36] text-white text-[12px] font-semibold transition-colors cursor-pointer shadow-xs"
                 >
-                  Request Animation Quote
+                  <Tr>Request Animation Quote</Tr>
                 </button>
               </div>
             </div>

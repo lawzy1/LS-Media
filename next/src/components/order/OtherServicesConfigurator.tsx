@@ -1,4 +1,7 @@
 'use client';
+import { useLanguage } from '../../context/LanguageContext';
+import { Tr } from '../ui/Tr';
+import { Pl } from '../ui/Pl';
 import React, { useState, useEffect } from 'react';
 import {
   Compass,
@@ -133,6 +136,7 @@ export const OtherServicesConfigurator: React.FC<OtherServicesConfiguratorProps>
   onCancelEdit,
   defaultServiceId = '360-interior-render',
 }) => {
+  const { tr } = useLanguage();
   const [selectedServiceId, setSelectedServiceId] = useState<string>(defaultServiceId);
   const [quantity, setQuantity] = useState(1);
   const [cloudLink, setCloudLink] = useState('');
@@ -192,23 +196,23 @@ export const OtherServicesConfigurator: React.FC<OtherServicesConfiguratorProps>
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-[#253331] text-white">
-                Specialized Services
+                <Tr>Specialized Services</Tr>
               </span>
               <span className="px-2 py-0.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 rounded-md">
                 {currentService.formattedPrice}
               </span>
             </div>
             <h2 className="font-['Josefin_Sans',sans-serif] text-2xl sm:text-3xl font-semibold text-[#253331]">
-              {currentService.name}
+              <Tr>{currentService.name}</Tr>
             </h2>
             <p className="text-stone-600 text-xs sm:text-sm mt-1 max-w-xl">
-              {currentService.desc}
+              <Tr>{currentService.desc}</Tr>
             </p>
           </div>
 
           <div className="sm:text-right shrink-0 bg-white sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-stone-200">
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#5E6461]">
-              Estimated Subtotal
+              <Tr>Estimated Subtotal</Tr>
             </div>
             <div className="font-['Josefin_Sans',sans-serif] text-2xl sm:text-3xl font-bold text-[#D96D47]">
               {calculatedTotal !== null
@@ -216,7 +220,7 @@ export const OtherServicesConfigurator: React.FC<OtherServicesConfiguratorProps>
                 : 'Quoted per project'}
             </div>
             <div className="text-[11px] text-stone-500 font-medium">
-              {quantity} unit{quantity > 1 ? 's' : ''} &bull;{' '}
+              <Pl n={quantity} one="unit" many="units" /> &bull;{' '}
               {currentService.basePrice !== null
                 ? `€${currentService.basePrice} each`
                 : 'Custom quotation'}
@@ -228,7 +232,7 @@ export const OtherServicesConfigurator: React.FC<OtherServicesConfiguratorProps>
       {/* 1. Service Selection Tabs */}
       <div className="space-y-3">
         <label className="text-xs font-bold uppercase tracking-wider text-[#253331] block">
-          Select Service
+          <Tr>Select Service</Tr>
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
           {ADDITIONAL_SERVICES.map((srv) => {
@@ -253,7 +257,7 @@ export const OtherServicesConfigurator: React.FC<OtherServicesConfiguratorProps>
                     <Icon className="w-4 h-4" />
                   </div>
                   <h4 className="text-xs font-bold text-[#253331] leading-snug line-clamp-2">
-                    {srv.name}
+                    <Tr>{srv.name}</Tr>
                   </h4>
                 </div>
                 <div className="mt-2 text-[11px] font-bold text-[#D96D47]">
@@ -269,10 +273,10 @@ export const OtherServicesConfigurator: React.FC<OtherServicesConfiguratorProps>
       <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <label className="text-xs font-bold uppercase tracking-wider text-[#253331] block">
-            {currentService.fields.quantityLabel}
+            <Tr>{currentService.fields.quantityLabel}</Tr>
           </label>
           <p className="text-xs text-stone-500 mt-0.5">
-            Turnaround: {currentService.turnaround}
+            <Tr>Turnaround:</Tr> <Tr>{currentService.turnaround}</Tr>
           </p>
         </div>
 
@@ -286,7 +290,7 @@ export const OtherServicesConfigurator: React.FC<OtherServicesConfiguratorProps>
               <Minus className="w-3.5 h-3.5" />
             </button>
             <span className="w-8 text-center text-sm font-bold text-[#253331]">
-              {quantity}
+              <Tr>{quantity}</Tr>
             </span>
             <button
               type="button"
@@ -309,12 +313,12 @@ export const OtherServicesConfigurator: React.FC<OtherServicesConfiguratorProps>
       <div className="p-5 rounded-2xl bg-[#F8F7F4] border border-[#EBE7DF] space-y-3">
         <label className="text-xs font-bold uppercase tracking-wider text-[#253331] flex items-center gap-2">
           <LinkIcon className="w-3.5 h-3.5 text-[#D96D47]" />
-          <span>Upload Link & Production Notes</span>
+          <span><Tr>Upload Link & Production Notes</Tr></span>
         </label>
 
         <input
           type="url"
-          placeholder="Paste file share link (Google Drive, WeTransfer, Dropbox, etc.)..."
+          placeholder={tr("Paste file share link (Google Drive, WeTransfer, Dropbox, etc.)...")}
           value={cloudLink}
           onChange={(e) => setCloudLink(e.target.value)}
           className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#D96D47]"
@@ -322,7 +326,7 @@ export const OtherServicesConfigurator: React.FC<OtherServicesConfiguratorProps>
 
         <textarea
           rows={2}
-          placeholder={currentService.fields.notesPlaceholder}
+          placeholder={tr(currentService.fields.notesPlaceholder as string)}
           value={serviceNotes}
           onChange={(e) => setServiceNotes(e.target.value)}
           className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#D96D47] resize-none"
@@ -337,11 +341,11 @@ export const OtherServicesConfigurator: React.FC<OtherServicesConfiguratorProps>
             onClick={onCancelEdit}
             className="text-xs font-bold text-stone-500 hover:text-stone-800 transition-colors cursor-pointer"
           >
-            Cancel Edit
+            <Tr>Cancel Edit</Tr>
           </button>
         ) : (
           <div className="text-xs text-stone-500">
-            * Complete files required before production kickoff
+            <Tr>* Complete files required before production kickoff</Tr>
           </div>
         )}
 
