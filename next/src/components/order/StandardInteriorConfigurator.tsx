@@ -263,14 +263,14 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
 
         {/* Style Thumbnails Grid (When uniform style is selected) */}
         {styleMode === 'uniform' && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-1">
-            {APPROVED_INTERIOR_STYLES.map((style) => {
+          <div className="grid grid-cols-2 sm:grid-cols-6 gap-4 pt-1">
+            {APPROVED_INTERIOR_STYLES.map((style, i) => {
               const isSelected = globalStyleId === style.id;
               return (
                 <div
                   key={style.id}
                   onClick={() => handleGlobalStyleChange(style.id)}
-                  className={`group relative rounded-xl border overflow-hidden transition-all cursor-pointer flex flex-col ${
+                  className={`sm:col-span-2 ${i === 3 ? 'sm:col-start-2' : ''} group relative rounded-xl border overflow-hidden transition-all cursor-pointer flex flex-col ${
                     isSelected
                       ? 'border-[#D96D47] ring-2 ring-[#D96D47]/20 shadow-md bg-[#FAF8F5]'
                       : 'border-stone-200 hover:border-stone-400 bg-white hover:shadow-xs'
@@ -281,7 +281,8 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                     <img loading="lazy" decoding="async"
                       src={style.image}
                       alt={tr(style.name as string)}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
+                      className="w-full h-full object-cover text-transparent transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
@@ -309,10 +310,10 @@ export const StandardInteriorConfigurator: React.FC<StandardInteriorConfigurator
                   {/* Label & Details */}
                   <div className="p-2.5 flex-1 flex flex-col justify-between">
                     <div>
-                      <h4 className="text-xs font-bold text-[#253331] leading-tight">
+                      <h4 className="text-[15px]! font-semibold text-[#253331] leading-tight">
                         <Tr>{style.name}</Tr>
                       </h4>
-                      <p className="text-[11px] text-stone-500 line-clamp-2 mt-1">
+                      <p className="text-xs text-stone-500 line-clamp-2 mt-1">
                         <Tr>{style.tagline}</Tr>
                       </p>
                     </div>

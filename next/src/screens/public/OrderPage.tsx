@@ -139,6 +139,7 @@ export const OrderPage: React.FC = () => {
         subtitle="Select your services, customise your visuals and send your project details — all in one place."
         backgroundImage="/assets/landing-hero-cover.jpg"
         markets="ESTIMATED INSTANT PRICING &bull; EU COMPLIANT"
+        compact
       />
 
       {/* Main Container */}
@@ -168,7 +169,7 @@ export const OrderPage: React.FC = () => {
             <span className="hidden sm:inline"><Tr>1. Configure Visuals</Tr></span>
           </button>
 
-          <div className="flex-1 mx-3 h-0.5 bg-stone-200" />
+          <div className={`flex-1 mx-3 h-0.5 ${activeStep === 'configure' ? 'bg-stone-200' : 'bg-[#D96D47]'}`} />
 
           <button
             type="button"
@@ -183,7 +184,7 @@ export const OrderPage: React.FC = () => {
                 ? 'text-[#D96D47]'
                 : items.length > 0
                 ? 'text-stone-500 hover:text-stone-800'
-                : 'text-stone-300 cursor-not-allowed'
+                : 'text-stone-400 cursor-not-allowed'
             }`}
           >
             <span
@@ -198,11 +199,11 @@ export const OrderPage: React.FC = () => {
             <span className="hidden sm:inline"><Tr>2. Project Details</Tr></span>
           </button>
 
-          <div className="flex-1 mx-3 h-0.5 bg-stone-200" />
+          <div className={`flex-1 mx-3 h-0.5 ${activeStep === 'confirmation' ? 'bg-[#D96D47]' : 'bg-stone-200'}`} />
 
           <div
             className={`flex items-center gap-2 text-xs font-bold ${
-              activeStep === 'confirmation' ? 'text-emerald-700' : 'text-stone-300'
+              activeStep === 'confirmation' ? 'text-emerald-700' : 'text-stone-400'
             }`}
           >
             <span

@@ -21,18 +21,20 @@ interface HowItWorksIllustratedProps {
 }
 
 export const HowItWorksIllustrated: React.FC<HowItWorksIllustratedProps> = () => {
-  const { setCurrentRoute } = useMockStore();
+  const { setCurrentRoute, navigateToContactWithContext } = useMockStore();
 
   const handleNavigateToOrder = () => {
     setCurrentRoute('/order');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const emailSubject = encodeURIComponent('Project Brief & Quote Request — LS Media');
-  const emailBody = encodeURIComponent(
-    'Hi LS Media Team,\n\nI would like to discuss an upcoming property project and request a quote.\n\nProject Name:\nLocation / Country:\nServices Needed (e.g. 3D Interior, Exterior, Floor Plan, Video):\nLink to Files (Google Drive, WeTransfer, Dropbox):\nPreferred Timeline:\n\nThank you!\n'
-  );
-  const emailHref = `mailto:thomas@ls-media.es?subject=${emailSubject}&body=${emailBody}`;
+  // Opens the contact form (sent through /api/inquiries) instead of mailto:, which does nothing without a desktop mail client.
+  const handleEmailTeam = () =>
+    navigateToContactWithContext({
+      recipient: 'thomas',
+      initialMessage:
+        'Project name:\nLocation / country:\nServices needed (e.g. 3D interior, exterior, floor plan, video):\nPreferred timeline:\n',
+    });
 
   return (
     <section id="how-it-works" className="py-20 sm:py-28 bg-[#FAF8F4] border-b border-[#E4DED5] font-sans">
@@ -117,13 +119,14 @@ export const HowItWorksIllustrated: React.FC<HowItWorksIllustratedProps> = () =>
 
             {/* Action CTA */}
             <div className="pt-8">
-              <a
-                href={emailHref}
+              <button
+                type="button"
+                onClick={handleEmailTeam}
                 className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-[10px] bg-[#253331] hover:bg-[#1A2421] text-white text-[15px] font-semibold transition-all cursor-pointer shadow-xs group-hover:shadow-sm"
               >
                 <Send className="w-4 h-4 text-[#D96D47]" />
                 <span><Tr>Email Our Team</Tr></span>
-              </a>
+              </button>
               <p className="text-[11px] text-center text-stone-400 mt-2.5">
                 <Tr>We review CAD, sketches, and reference photos with no obligation.</Tr>
               </p>
