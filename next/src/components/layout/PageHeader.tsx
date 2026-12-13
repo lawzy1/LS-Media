@@ -8,6 +8,7 @@ interface PageHeaderProps {
   backgroundImage?: string;
   markets?: string;
   className?: string;
+  compact?: boolean; // task pages (order flow): smaller title, less padding
 }
 
 export const PageHeader: React.FC<PageHeaderProps> = ({
@@ -16,6 +17,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   backgroundImage,
   markets,
   className = '',
+  compact = false,
 }) => {
   return (
     <header className={`relative w-full ${className}`}>
@@ -33,10 +35,11 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       )}
 
       {/* Main Content Container with Aligned Bottom Divider */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10 pt-10 sm:pt-14 pb-8 sm:pb-10">
+      <div className={`max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10 ${compact ? 'pt-10 sm:pt-12 pb-4 sm:pb-5' : 'pt-10 sm:pt-14 pb-8 sm:pb-10'}`}>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E4DED5]">
           <div className="max-w-3xl space-y-3.5">
-            <h1 className="font-editorial text-[36px] sm:text-[46px] lg:text-[58px] font-semibold tracking-[-0.025em] leading-[1.08] text-[#1f3734]">
+            {/* compact uses ! utilities: the global editorial h1 rule is unlayered and would otherwise win */}
+            <h1 className={`font-editorial ${compact ? 'text-[34px]! sm:text-[42px]! lg:text-[48px]!' : 'text-[36px] sm:text-[46px] lg:text-[58px]'} font-semibold tracking-[-0.025em] leading-[1.08] text-[#1f3734]`}>
               <Tr>{title}</Tr>
             </h1>
             <div className="flex items-center gap-3.5 pt-1">
