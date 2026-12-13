@@ -22,7 +22,16 @@ interface BeforeAfterCarouselProps {
 }
 
 const DEFAULT_SLIDES: BeforeAfterSlide[] = [
-  // slide-01 (photo-01-before/after) removed: the files are missing and it fell back to the slide-03 pair.
+  {
+    id: 'slide-01-retouch',
+    title: 'Exposure Blending & Window View Pull',
+    category: 'High-Volume Retouching',
+    description: 'Balancing bright exterior window exposure with authentic ambient interior light and shadow depth.',
+    beforeImg: [media('/assets/photo-01-before.jpg')],
+    afterImg: [media('/assets/photo-01-after.jpg')],
+    beforeLabel: 'Before',
+    afterLabel: 'After',
+  },
   {
     id: 'slide-02-twilight',
     title: 'Architectural Day-to-Dusk & Lighting Balance',
@@ -71,13 +80,23 @@ const DEFAULT_SLIDES: BeforeAfterSlide[] = [
     title: 'Object Removal & Lawn Greening Enhancement',
     category: 'Declutter & Polish',
     description: 'Removing unsightly items, cords, cars or construction clutter, paired with natural blue sky and lawn greening.',
-    // photo-04-before is missing (only the "after" exists), so use the matching slide-03 pair.
-    beforeImg: [media('/assets/slide-03-before.jpg'), media('/assets/slide 03 before.jpg')],
-    afterImg: [media('/assets/slide-03-after.jpg'), media('/assets/slide 03 after.jpg')],
+    beforeImg: [media('/assets/photo-04-before.jpg')],
+    afterImg: [media('/assets/photo-04-after.jpg'), media('/assets/photo-04-after-web.jpg')],
     beforeLabel: 'Before',
     afterLabel: 'After',
   },
 ];
+
+// Temporary slot for a missing source photo: big number + the exact filename to drop into public/media/assets.
+const Placeholder: React.FC<{ n: number; file: string }> = ({ n, file }) => (
+  <div className="absolute inset-0 bg-[#E4DED5] text-[#253331] border-4 border-dashed border-[#D96D47]/60">
+    {/* centred in its own half so the Before and After slots do not overlap */}
+    <div className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2 ${file.includes('before') ? 'left-1/4' : 'left-3/4'}`}>
+      <span className="text-7xl font-bold leading-none text-[#D96D47]">{n}</span>
+      <span className="text-sm font-mono">{file}</span>
+    </div>
+  </div>
+);
 
 export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
   slides = DEFAULT_SLIDES,
@@ -88,6 +107,8 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const beforeRef = useRef<HTMLImageElement>(null);
+  const afterRef = useRef<HTMLImageElement>(null);
 
   const currentSlide = slides[currentIndex];
 
@@ -100,6 +121,9 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
 
   const [beforeIdx, setBeforeIdx] = useState(0);
   const [afterIdx, setAfterIdx] = useState(0);
+  const [beforeFailed, setBeforeFailed] = useState(false);
+  const [afterFailed, setAfterFailed] = useState(false);
+  const slot = String(currentIndex + 1).padStart(2, '0');
   const [currentBeforeSrc, setCurrentBeforeSrc] = useState(beforeCandidates[0]);
   const [currentAfterSrc, setCurrentAfterSrc] = useState(afterCandidates[0]);
 
@@ -112,6 +136,8 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
       : [currentSlide.afterImg];
     setBeforeIdx(0);
     setAfterIdx(0);
+    setBeforeFailed(false);
+    setAfterFailed(false);
     setCurrentBeforeSrc(bList[0]);
     setCurrentAfterSrc(aList[0]);
   }, [currentSlide]);
@@ -121,6 +147,8 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
       const next = beforeIdx + 1;
       setBeforeIdx(next);
       setCurrentBeforeSrc(beforeCandidates[next]);
+    } else {
+      setBeforeFailed(true);
     }
   };
 
@@ -129,8 +157,17 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
       const next = afterIdx + 1;
       setAfterIdx(next);
       setCurrentAfterSrc(afterCandidates[next]);
+    } else {
+      setAfterFailed(true);
     }
   };
+
+  // A 404 that happens before hydration never fires React's onError, so re-check once mounted and on every src change.
+  useEffect(() => {
+    if (beforeRef.current?.complete && beforeRef.current.naturalWidth === 0) handleBeforeError();
+    if (afterRef.current?.complete && afterRef.current.naturalWidth === 0) handleAfterError();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentBeforeSrc, currentAfterSrc]);
 
   const updatePosition = useCallback((clientX: number) => {
     if (!containerRef.current) return;
@@ -222,28 +259,32 @@ export const BeforeAfterCarousel: React.FC<BeforeAfterCarouselProps> = ({
           className="relative aspect-4/3 sm:aspect-16/10 lg:aspect-21/9 w-full overflow-hidden select-none cursor-ew-resize focus:outline-none focus:ring-2 focus:ring-[#3E6665]"
         >
           {/* After Image (Full background) */}
+          {afterFailed ? <Placeholder n={currentIndex + 1} file={`photo-${slot}-after.jpg`} /> : (
           <img decoding="async"
+            ref={afterRef}
             src={currentAfterSrc}
             alt={`${tr(currentSlide.title)} ${tr("After").toLowerCase()}`}
             onError={handleAfterError}
             referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             loading="lazy"
-          />
+          />)}
 
           {/* Before Image (Clipped overlay) */}
           <div
             className="absolute inset-0 overflow-hidden pointer-events-none"
             style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
           >
+            {beforeFailed ? <Placeholder n={currentIndex + 1} file={`photo-${slot}-before.jpg`} /> : (
             <img decoding="async"
+              ref={beforeRef}
               src={currentBeforeSrc}
               alt={`${tr(currentSlide.title)} ${tr("Before").toLowerCase()}`}
               onError={handleBeforeError}
               referrerPolicy="no-referrer"
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
               loading="lazy"
-            />
+            />)}
 
             {/* Before Badge */}
             <div className="absolute top-4 left-4 px-3 py-1 rounded-[6px] bg-[#253331]/90 text-[#FAF8F4] text-xs font-semibold backdrop-blur-xs shadow-xs border border-white/10">
