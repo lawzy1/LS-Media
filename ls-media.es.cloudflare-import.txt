@@ -1,0 +1,19 @@
+$ORIGIN ls-media.es.
+; Import into Cloudflare (DNS > Records > Import). Copy of the live zone at zonedns.vn (export 2026-12-12) plus SPF and DMARC.
+; Existing records are unchanged. After import, every record must be DNS only (grey cloud).
+@	300	IN	A	199.36.158.100
+mail	3600	IN	CNAME	ghs.googlehosted.com.
+cpofsvbah3bm	300	IN	CNAME	gv-sldqhhd4ywbu73.dv.googlehosted.com.
+@	3600	IN	MX	1	ASPMX.L.GOOGLE.COM.
+@	3600	IN	MX	5	ALT1.ASPMX.L.GOOGLE.COM.
+@	3600	IN	MX	5	ALT2.ASPMX.L.GOOGLE.COM.
+@	3600	IN	MX	10	ALT3.ASPMX.L.GOOGLE.COM.
+@	3600	IN	MX	10	ALT4.ASPMX.L.GOOGLE.COM.
+@	300	IN	TXT	"hosting-site=ls-media-35fdf"
+_acme-challenge	300	IN	TXT	"IazSzAA00KpF_WP7thh0Cq6FOhrvKG3amIdIKTsWXPE"
+@	300	IN	TXT	"google-site-verification=wcXrKi9w7Rz_YP5ulsGbBK1dZ-xqoUJEzj_bgzglfbc"
+@	300	IN	TXT	"google-site-verification=lE1gvrIj6rrsYrfD0PZc00RkElSKY3cdsqGW_pyCZR0"
+google._domainkey	300	IN	TXT	"v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlhJ78xorF6sVTTKZaqzBNHBVsROxFGl03Z+TcKr59IbwYrOUermr3xr2IoeYsiu9+Cet45+G8AESEtfdkRgFzWzK7cu1C3t79Jm42kvPNj5CzANM8FSSvXkW6aAtrrKrC0YkgW4R3xOF" "Ob13uR7wGfBxbpgufjWGHaOcvJwfGZ/370IHggNAG9QuSzkKZ2XanKFjOhS7VPRUJB3yaZ2yZLdUFEqK3zBqnwW2Xtu2tRQir2kHJqd9+Xg9Rp+BZisrAC6Oa3Mh+x/xzeHMuYDbNrkcImVAe3gaOgcdAdc+HDav6OPWbarkuNiD0H414qTrxEeGiFMIBg2aEuZ+7MDp" "QwIDAQAB"
+; New: SPF for Google Workspace (none existed) and DMARC in monitor mode
+@	300	IN	TXT	"v=spf1 include:_spf.google.com ~all"
+_dmarc	300	IN	TXT	"v=DMARC1; p=none;"
