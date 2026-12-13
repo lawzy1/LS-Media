@@ -316,7 +316,7 @@ export const CompanyProfilePage: React.FC = () => {
                 <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-[4px] bg-[#E9653B]/10 text-[#E9653B] text-[11px] font-semibold uppercase tracking-wider">
                   <Tr>01. Overview</Tr>
                 </div>
-                <h1 className="font-['Josefin_Sans',sans-serif] text-[32px] sm:text-[40px] lg:text-[44px] font-semibold text-[#253331] tracking-[-0.025em] leading-[1.15]">
+                <h1 className="font-editorial text-[32px] sm:text-[40px] lg:text-[44px] font-semibold text-[#253331] tracking-[-0.025em] leading-[1.15]">
                   <Tr>LS Media &bull; Company Profile &amp; Portfolio</Tr>
                 </h1>
                 <p className="text-[16px] sm:text-[17px] text-[#5E6461] font-normal leading-[1.65] max-w-2xl">
@@ -369,7 +369,7 @@ export const CompanyProfilePage: React.FC = () => {
                 <span className="text-[12px] font-semibold text-[#E9653B] uppercase tracking-wider block">
                   <Tr>02. About LS Media</Tr>
                 </span>
-                <h2 className="font-['Josefin_Sans',sans-serif] text-[26px] sm:text-[32px] font-semibold text-[#253331] tracking-[-0.02em] mt-1">
+                <h2 className="font-editorial text-[26px] sm:text-[32px] font-semibold text-[#253331] tracking-[-0.02em] mt-1">
                   <Tr>The team behind your property presentations.</Tr>
                 </h2>
               </div>
@@ -426,7 +426,7 @@ export const CompanyProfilePage: React.FC = () => {
                 <span className="text-[12px] font-semibold text-[#E9653B] uppercase tracking-wider block">
                   <Tr>03. Services &amp; Capabilities</Tr>
                 </span>
-                <h2 className="font-['Josefin_Sans',sans-serif] text-[26px] sm:text-[32px] font-semibold text-[#253331] tracking-[-0.02em] mt-1">
+                <h2 className="font-editorial text-[26px] sm:text-[32px] font-semibold text-[#253331] tracking-[-0.02em] mt-1">
                   <Tr>Visuals for every stage of real estate marketing.</Tr>
                 </h2>
                 <p className="text-[15px] text-[#5E6461] mt-1">
@@ -485,7 +485,7 @@ export const CompanyProfilePage: React.FC = () => {
                   <span className="text-[12px] font-semibold text-[#E9653B] uppercase tracking-wider block">
                     <Tr>04. Company Portfolio</Tr>
                   </span>
-                  <h2 className="font-['Josefin_Sans',sans-serif] text-[26px] sm:text-[32px] font-semibold text-[#253331] tracking-[-0.02em] mt-1">
+                  <h2 className="font-editorial text-[26px] sm:text-[32px] font-semibold text-[#253331] tracking-[-0.02em] mt-1">
                     <Tr>Featured property projects &amp; case studies.</Tr>
                   </h2>
                   <p className="text-[15px] text-[#5E6461] mt-1">
@@ -594,7 +594,7 @@ export const CompanyProfilePage: React.FC = () => {
                 <span className="text-[12px] font-semibold text-[#E9653B] uppercase tracking-wider block">
                   <Tr>05. Quality &amp; Craftsmanship</Tr>
                 </span>
-                <h2 className="font-['Josefin_Sans',sans-serif] text-[26px] sm:text-[32px] font-semibold text-[#253331] tracking-[-0.02em] mt-1">
+                <h2 className="font-editorial text-[26px] sm:text-[32px] font-semibold text-[#253331] tracking-[-0.02em] mt-1">
                   <Tr>The details that distinguish real estate presentations.</Tr>
                 </h2>
                 <p className="text-[15px] text-[#5E6461] mt-1">
@@ -707,7 +707,7 @@ export const CompanyProfilePage: React.FC = () => {
                 <span className="text-[12px] font-semibold text-[#E9653B] uppercase tracking-wider block">
                   <Tr>06. Production Process</Tr>
                 </span>
-                <h2 className="font-['Josefin_Sans',sans-serif] text-[26px] sm:text-[32px] font-semibold text-[#253331] tracking-[-0.02em] mt-1">
+                <h2 className="font-editorial text-[26px] sm:text-[32px] font-semibold text-[#253331] tracking-[-0.02em] mt-1">
                   <Tr>How we coordinate and deliver your visual assets.</Tr>
                 </h2>
                 <p className="text-[15px] text-[#5E6461] mt-1">
@@ -742,7 +742,7 @@ export const CompanyProfilePage: React.FC = () => {
                   <span className="text-[12px] font-semibold text-[#E9653B] uppercase tracking-wider block">
                     <Tr>07. Let&apos;s work together</Tr>
                   </span>
-                  <h2 className="font-['Josefin_Sans',sans-serif] text-[26px] sm:text-[32px] font-semibold text-white tracking-[-0.02em]">
+                  <h2 className="font-editorial text-[26px] sm:text-[32px] font-semibold text-white tracking-[-0.02em]">
                     <Tr>Tell us about your next project.</Tr>
                   </h2>
                   <p className="text-[15px] sm:text-[16px] text-[#FAF8F4]/80 max-w-xl font-normal leading-[1.6]">

@@ -84,22 +84,23 @@
     letter-spacing: -0.02em;
   }
 
-  /* H1 — Hero: Josefin Sans 600 */
+  /* Editorial direction: H1/H2 and page titles use the display serif (Instrument Serif, 400, italic for emphasis). */
   h1 {
-    font-family: var(--font-heading);
-    font-size: clamp(38px, 5.2vw, 64px);
-    font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
+    font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 6.2vw, 84px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
+  h1 em, h2 em { font-style: italic; }
 
   /* Unified Architectural Page Titles across all pages */
   .unified-page-title {
-    font-family: 'Josefin Sans', system-ui, -apple-system, sans-serif !important;
-    font-size: clamp(40px, 5.2vw, 66px) !important;
-    font-weight: 600 !important;
-    line-height: 1.08 !important;
-    letter-spacing: -0.025em !important;
+    font-family: var(--font-serif), Georgia, "Times New Roman", serif !important;
+    font-size: clamp(44px, 6vw, 80px) !important;
+    font-weight: 400 !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.02em !important;
     color: #1f3734 !important;
     margin: 0 !important;
   }
@@ -116,22 +117,21 @@
 
   /* Unified Section Titles (H2) across all pages */
   .unified-section-title {
-    font-family: 'Josefin Sans', system-ui, -apple-system, sans-serif !important;
-    font-size: clamp(24px, 2.5vw, 32px) !important;
-    font-weight: 600 !important;
-    line-height: 1.2 !important;
-    letter-spacing: -0.02em !important;
+    font-family: var(--font-serif), Georgia, "Times New Roman", serif !important;
+    font-size: clamp(30px, 3.6vw, 46px) !important;
+    font-weight: 400 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.015em !important;
     color: #1f3734 !important;
     margin: 0 !important;
   }
 
-  /* H2 — Section: Josefin Sans 600, 32–40px desktop */
   h2 {
-    font-family: var(--font-heading);
-    font-size: clamp(25px, 3.2vw, 36px);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4.4vw, 56px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
 
   /* H3 — Card heading: Josefin Sans 500, 22–26px desktop */
@@ -226,12 +226,13 @@
   letter-spacing: -0.02em;
 }
 
+/* Editorial direction: H1/H2 in the display serif. These unlayered rules beat the @layer base ones above. */
 .public-site-wrapper h1,
 .public-site-wrapper .public-home-h1 {
-  font-family: var(--font-heading);
-  font-size: clamp(34px, 5.2vw, 60px);
-  font-weight: 600;
-  line-height: 1.14;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 6.2vw, 84px);
+  font-weight: 400;
+  line-height: 1.02;
   letter-spacing: -0.02em;
 }
 
@@ -245,12 +246,26 @@
 
 .public-site-wrapper h2,
 .public-site-wrapper .public-section-h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(26px, 3.4vw, 40px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
 }
+
+/* Serif display on hard-coded headings (replaces font-['Josefin_Sans'] on h1/h2). Weight is forced to 400: the serif has no bold. */
+.font-editorial {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em;
+}
+
+/* Text on dark editorial surfaces (hero scrim, dark bands): the wrapper's colour rules above are unlayered, so win by specificity. */
+.public-site-wrapper .on-dark h1,
+.public-site-wrapper .on-dark h2 { color: #ffffff; }
+.public-site-wrapper .on-dark p,
+.public-site-wrapper .on-dark li,
+.public-site-wrapper .on-dark li span { color: rgba(255, 255, 255, 0.82); }
 
 .public-site-wrapper h3,
 .public-site-wrapper .public-service-title {

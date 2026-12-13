@@ -82,6 +82,7 @@ export const VirtualTourViewer: React.FC = () => {
             mat.map.dispose();
           }
           mat.map = texture;
+          mat.color.set(0xffffff); // placeholder colour would otherwise tint the panorama near-black
           mat.needsUpdate = true;
         }
         setIsLoadingScene(false);

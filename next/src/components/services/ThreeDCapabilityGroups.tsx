@@ -76,7 +76,7 @@ export const ThreeDCapabilityGroups: React.FC = () => {
               3D Architectural Disciplines
             </span>
           </div>
-          <h2 className="font-['Josefin_Sans',sans-serif] text-[32px] sm:text-[40px] lg:text-[46px] font-semibold text-[#253331] tracking-[-0.025em] leading-[1.15]">
+          <h2 className="font-editorial text-[32px] sm:text-[40px] lg:text-[46px] font-semibold text-[#253331] tracking-[-0.025em] leading-[1.15]">
             Four specialized 3D disciplines. One seamless team.
           </h2>
           <p className="mt-4 text-[16px] sm:text-[17px] text-[#5E6461] leading-[1.65]">

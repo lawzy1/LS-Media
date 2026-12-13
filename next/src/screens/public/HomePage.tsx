@@ -15,6 +15,8 @@ import { QuoteRequestDialog } from '../../components/work/QuoteRequestDialog';
 import { HeroBackgroundVideo } from '../../components/home/HeroBackgroundVideo';
 import { ApproachSlideshow } from '../../components/home/ApproachSlideshow';
 import { FaqSection } from '../../components/home/FaqSection';
+import { BeforeAfterEditorial } from '../../components/home/BeforeAfterEditorial';
+import { Reveal } from '../../components/ui/Reveal';
 import { PORTFOLIO_PROJECTS, PortfolioProject } from '../../data/projectsData';
 import { BROCHURE_CONFIG } from '../../data/brochureData';
 
@@ -67,22 +69,25 @@ export const HomePage: React.FC = () => {
       />
 
       {/* 2. THE LS MEDIA APPROACH (3-SLIDE BROCHURE SLIDESHOW) */}
-      <ApproachSlideshow />
+      <Reveal><ApproachSlideshow /></Reveal>
 
       {/* 3. OUR SERVICES (6 CARDS WITH PREVIEWS & BADGES) */}
-      <OurServicesGrid />
+      <Reveal><OurServicesGrid /></Reveal>
+
+      {/* 3b. BEFORE / AFTER PROOF (dark editorial band) */}
+      <BeforeAfterEditorial />
 
       {/* 4. PROPERTY MATERIALS & SOCIAL REELS (SYNCHRONIZED ADVERTISING SUITE) */}
-      <PropertyMaterialsShowcase onOpenSampleProject={handleOpenSampleProject} />
+      <Reveal><PropertyMaterialsShowcase onOpenSampleProject={handleOpenSampleProject} /></Reveal>
 
       {/* 5. HOW IT WORKS (ILLUSTRATED PROCESS) & SAMPLE PROJECT */}
-      <HowItWorksIllustrated onOpenSampleProject={handleOpenSampleProject} />
+      <Reveal><HowItWorksIllustrated onOpenSampleProject={handleOpenSampleProject} /></Reveal>
 
       {/* 6. CALL-TO-ACTION CARD MATCHING HOMEPAGE CARD STYLES */}
       <section className="py-16 sm:py-20 bg-[#FAF8F4]">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
           <div className="rounded-[12px] border border-[#E4DED5] bg-white p-8 sm:p-12 lg:p-14 text-center max-w-3xl mx-auto shadow-2xs">
-            <h2 className="font-['Josefin_Sans',sans-serif] text-[32px] sm:text-[40px] lg:text-[44px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.15]">
+            <h2 className="text-[#253331]">
               <Tr>Let’s work on your next project</Tr>
             </h2>
 
@@ -107,7 +112,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 7. FREQUENTLY ASKED QUESTIONS (FAQ) ACCORDION */}
-      <FaqSection />
+      <Reveal><FaqSection /></Reveal>
 
       {/* GLOBAL PROJECT BROCHURE MODAL & QUOTE DIALOG */}
       <ProjectBrochureModal

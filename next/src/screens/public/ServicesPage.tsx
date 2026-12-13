@@ -1,6 +1,7 @@
 'use client';
 import { useLanguage } from '../../context/LanguageContext';
 import { Tr } from '../../components/ui/Tr';
+import { media } from '../../lib/media';
 import React, { useState, useRef, useEffect } from 'react';
 import { useMockStore } from '../../data/mockStore';
 import {
@@ -26,6 +27,7 @@ export const ServicesPage: React.FC = () => {
   const { openQuoteModal } = useMockStore();
 
   // State to track which service group is expanded (accordion or independent)
+  const [playAnimation, setPlayAnimation] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
     'photo-video': false,
     '3d-rendering': false,
@@ -126,7 +128,7 @@ export const ServicesPage: React.FC = () => {
           <div className="p-6 sm:p-10 lg:p-12 space-y-8">
             {/* Header / Intro */}
             <div className="max-w-3xl">
-              <h2 className="font-['Josefin_Sans',sans-serif] text-[28px] sm:text-[34px] font-semibold text-[#1f3734] tracking-[-0.02em] leading-[1.2]">
+              <h2 className="font-editorial text-[28px] sm:text-[34px] font-semibold text-[#1f3734] tracking-[-0.02em] leading-[1.2]">
                 <Tr>3D Rendering</Tr>
               </h2>
               <p className="mt-2 text-[16px] sm:text-[17px] text-[#5E6461] font-normal leading-[1.6]">
@@ -276,6 +278,9 @@ export const ServicesPage: React.FC = () => {
 
             {/* Video / Visual Representative Showcase */}
             <div className="relative aspect-[16/9] max-w-5xl rounded-[8px] overflow-hidden bg-[#253331] border border-[#E4DED5] group">
+              {playAnimation ? (
+                <video src={media('/assets/ls-media-hero.mp4')} className="absolute inset-0 w-full h-full object-cover" controls autoPlay playsInline />
+              ) : (<>
               <img decoding="async"
                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85"
                 alt={tr("Architectural Animation Video Preview")}
@@ -291,6 +296,8 @@ export const ServicesPage: React.FC = () => {
                 <span className="font-medium"><Tr>Cinematic 3D Flythrough &amp; Motion Preview</Tr></span>
                 <span className="text-white/80"><Tr>4K Master • 16:9 &amp; 9:16 Social Reel</Tr></span>
               </div>
+              <button type="button" aria-label={tr('Play video')} onClick={() => setPlayAnimation(true)} className="absolute inset-0 cursor-pointer" />
+              </>)}
             </div>
 
             {/* Read More / Read Less Toggle */}

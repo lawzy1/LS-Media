@@ -40,7 +40,7 @@ export const HowItWorksIllustrated: React.FC<HowItWorksIllustratedProps> = () =>
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 gap-4 border-b border-[#E4DED5] pb-6">
           <div className="space-y-1">
-            <h2 className="font-['Josefin_Sans',sans-serif] text-[32px] sm:text-[40px] lg:text-[46px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.12]">
+            <h2 className="font-editorial text-[32px] sm:text-[40px] lg:text-[46px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.12]">
               <Tr>How it works</Tr>
             </h2>
             <p className="text-base sm:text-[17px] text-[#5E6461] font-normal leading-[1.6]">
