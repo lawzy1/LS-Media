@@ -6,6 +6,18 @@ export const DICT_HOME: Record<string, Entry> = {
     "nl": "Laten we samen aan uw volgende project werken",
     "es": "Trabajemos juntos en su próximo proyecto"
   },
+  "See the": {
+    "nl": "Zie het",
+    "es": "Vea la"
+  },
+  "difference": {
+    "nl": "verschil",
+    "es": "diferencia"
+  },
+  "Drag to compare the original photo with the edited result.": {
+    "nl": "Sleep om de originele foto met het bewerkte resultaat te vergelijken.",
+    "es": "Arrastre para comparar la foto original con el resultado editado."
+  },
   "View pricing": {
     "nl": "Prijzen bekijken",
     "es": "Ver tarifas"

@@ -10,7 +10,11 @@ import { PublicLayout } from '@/components/layout/PublicLayout';
 import { CloudflareAnalytics } from '@/components/analytics/CloudflareAnalytics';
 import { QuoteModalHost } from '@/components/pricing/QuoteModalHost';
 import { SITE_URL } from '@/lib/seo';
+import { Instrument_Serif } from 'next/font/google';
 import './globals.css';
+
+// Editorial display serif for headlines. next/font self-hosts it at build time (no runtime request to Google).
+const serif = Instrument_Serif({ weight: '400', style: ['normal', 'italic'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-serif' });
 
 const ORG_JSONLD = JSON.stringify({
   '@context': 'https://schema.org',
@@ -36,7 +40,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={serif.variable}>
       <head>
         {process.env.NEXT_PUBLIC_MEDIA_URL && <link rel="preconnect" href={process.env.NEXT_PUBLIC_MEDIA_URL} />}
         <link rel="preload" href="/fonts/Manrope.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
