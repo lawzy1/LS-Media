@@ -106,64 +106,62 @@ const INITIAL_PROJECT_INFO: ProjectInformation = {
 };
 
 export const OrderCartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [items, setItems] = useState<OrderItem[]>(() => {
-    try {
-      const saved = localStorage.getItem(CART_STORAGE_KEY);
-      if (saved) {
-        return JSON.parse(saved);
-      }
-    } catch (e) {
-      console.warn('Failed to parse saved order cart:', e);
-    }
-    return [];
-  });
+  const [items, setItems] = useState<OrderItem[]>([]);
 
   const [deliveryPreference, setDeliveryPreference] = useState<DeliveryOptionType>('standard');
   const [preferredDate, setPreferredDate] = useState<string>('');
   const [preferredTime, setPreferredTime] = useState<string>('10:00');
 
-  const [projectInfo, setProjectInfo] = useState<ProjectInformation>(() => {
+  const [projectInfo, setProjectInfo] = useState<ProjectInformation>(INITIAL_PROJECT_INFO);
+  const [lastPlacedOrder, setLastPlacedOrder] = useState<PlacedOrder | null>(null);
+
+  // localStorage does not exist while Next prerenders on the server, and reading it in a useState
+  // initializer made server and client markup differ. Load it after mount instead.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
     try {
-      const saved = localStorage.getItem(PROJECT_INFO_STORAGE_KEY);
-      if (saved) {
-        return { ...INITIAL_PROJECT_INFO, ...JSON.parse(saved) };
-      }
+      const cart = localStorage.getItem(CART_STORAGE_KEY);
+      if (cart) setItems(JSON.parse(cart));
+    } catch (e) {
+      console.warn('Failed to parse saved order cart:', e);
+    }
+    try {
+      const info = localStorage.getItem(PROJECT_INFO_STORAGE_KEY);
+      if (info) setProjectInfo({ ...INITIAL_PROJECT_INFO, ...JSON.parse(info) });
     } catch (e) {
       console.warn('Failed to parse saved project info:', e);
     }
-    return INITIAL_PROJECT_INFO;
-  });
-
-  const [lastPlacedOrder, setLastPlacedOrder] = useState<PlacedOrder | null>(() => {
     try {
-      const saved = localStorage.getItem('ls_media_last_placed_order');
-      if (saved) return JSON.parse(saved);
-    } catch (e) {
+      const last = localStorage.getItem('ls_media_last_placed_order');
+      if (last) setLastPlacedOrder(JSON.parse(last));
+    } catch {
       // ignore
     }
-    return null;
-  });
+    setHydrated(true);
+  }, []);
 
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
   const [editingItemId, setEditingItemId] = useState<string | null>(null);
 
   // Sync items to localStorage
   useEffect(() => {
+    if (!hydrated) return; // do not overwrite the saved cart with the empty initial state
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
     } catch (e) {
       console.warn('Failed to save order cart:', e);
     }
-  }, [items]);
+  }, [items, hydrated]);
 
   // Sync project info to localStorage
   useEffect(() => {
+    if (!hydrated) return;
     try {
       localStorage.setItem(PROJECT_INFO_STORAGE_KEY, JSON.stringify(projectInfo));
     } catch (e) {
       console.warn('Failed to save project info:', e);
     }
-  }, [projectInfo]);
+  }, [projectInfo, hydrated]);
 
   // Helper to compute subtotal of an item
   const calculateItemSubtotal = (basePrice: number | null, qty: number): number | null => {
