@@ -184,7 +184,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 font-sans">
+    <form onSubmit={handleSubmit} className="space-y-10 font-sans">
       {/* Product Banner */}
       <div className="p-5 sm:p-6 rounded-2xl bg-[#F8F7F4] border border-[#EBE7DF] relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -286,6 +286,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
         </div>
       )}
 
+      <hr className="border-stone-200" />
       {/* 2. Number of Views */}
       <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -326,6 +327,7 @@ export const ExteriorConfigurator: React.FC<ExteriorConfiguratorProps> = ({
         </div>
       </div>
 
+      <hr className="border-stone-200" />
       {/* 3. Camera Perspectives (Multi-Select) */}
       <div className="space-y-3">
         <label className="text-xs font-bold uppercase tracking-wider text-[#253331] flex items-center gap-2">

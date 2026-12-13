@@ -107,7 +107,7 @@ export const FloorPlanConfigurator: React.FC<FloorPlanConfiguratorProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 font-sans">
+    <form onSubmit={handleSubmit} className="space-y-10 font-sans">
       {/* Product Banner */}
       <div className="p-5 sm:p-6 rounded-2xl bg-[#F8F7F4] border border-[#EBE7DF] relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -242,6 +242,7 @@ export const FloorPlanConfigurator: React.FC<FloorPlanConfiguratorProps> = ({
         </div>
       </div>
 
+      <hr className="border-stone-200" />
       {/* 2. Furnishing Theme */}
       <div className="space-y-3">
         <label className="text-xs font-bold uppercase tracking-wider text-[#253331] block">
