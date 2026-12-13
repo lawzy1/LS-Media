@@ -166,7 +166,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     mainImage: media('/assets/Floorplan.jpg'),
     galleryImages: [
       media('/assets/Floorplan.jpg'),
-      media('/assets/slide 01_03.jpg'),
+      media('/assets/Slide 01_03.jpg'),
     ],
     hasBeforeAfter: false,
     turnaround: '24 hours',
