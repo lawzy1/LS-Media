@@ -22,28 +22,7 @@ interface BeforeAfterCarouselProps {
 }
 
 const DEFAULT_SLIDES: BeforeAfterSlide[] = [
-  {
-    id: 'slide-01-retouch',
-    title: 'Exposure Blending & Window View Pull',
-    category: 'High-Volume Retouching',
-    description: 'Balancing bright exterior window exposure with authentic ambient interior light and shadow depth.',
-    beforeImg: [
-      media('/assets/photo-01-before.jpg'),
-      media('/assets/photo-01-before.jpeg'),
-      media('/assets/photo-01-before.png'),
-      media('/assets/photo-03-before-web.jpg'),
-      media('/assets/photo-03-before.jpg'),
-    ],
-    afterImg: [
-      media('/assets/photo-01-after.jpg'),
-      media('/assets/photo-01-after.jpeg'),
-      media('/assets/photo-01-after.png'),
-      media('/assets/photo-03-after-web.jpg'),
-      media('/assets/photo-03-after.jpg'),
-    ],
-    beforeLabel: 'Before',
-    afterLabel: 'After',
-  },
+  // slide-01 (photo-01-before/after) removed: the files are missing and it fell back to the slide-03 pair.
   {
     id: 'slide-02-twilight',
     title: 'Architectural Day-to-Dusk & Lighting Balance',
@@ -92,21 +71,9 @@ const DEFAULT_SLIDES: BeforeAfterSlide[] = [
     title: 'Object Removal & Lawn Greening Enhancement',
     category: 'Declutter & Polish',
     description: 'Removing unsightly items, cords, cars or construction clutter, paired with natural blue sky and lawn greening.',
-    beforeImg: [
-      media('/assets/photo-04-before.jpg'),
-      media('/assets/photo-04-before.jpeg'),
-      media('/assets/photo-04-before.png'),
-      media('/assets/slide-03-before.jpg'),
-      media('/assets/slide 03 before.jpg'),
-    ],
-    afterImg: [
-      media('/assets/photo-04-after-web.jpg'),
-      media('/assets/photo-04-after.jpg'),
-      media('/assets/photo-04-after.jpeg'),
-      media('/assets/photo-04-after.png'),
-      media('/assets/slide-03-after.jpg'),
-      media('/assets/slide 03 after.jpg'),
-    ],
+    // photo-04-before is missing (only the "after" exists), so use the matching slide-03 pair.
+    beforeImg: [media('/assets/slide-03-before.jpg'), media('/assets/slide 03 before.jpg')],
+    afterImg: [media('/assets/slide-03-after.jpg'), media('/assets/slide 03 after.jpg')],
     beforeLabel: 'Before',
     afterLabel: 'After',
   },
