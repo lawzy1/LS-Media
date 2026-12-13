@@ -126,7 +126,7 @@ export const ServicesPage: React.FC = () => {
           <div className="p-6 sm:p-10 lg:p-12 space-y-8">
             {/* Header / Intro */}
             <div className="max-w-3xl">
-              <h2 className="font-['Josefin_Sans',sans-serif] text-[28px] sm:text-[34px] font-semibold text-[#1f3734] tracking-[-0.02em] leading-[1.2]">
+              <h2 className="font-editorial text-[28px] sm:text-[34px] font-semibold text-[#1f3734] tracking-[-0.02em] leading-[1.2]">
                 <Tr>3D Rendering</Tr>
               </h2>
               <p className="mt-2 text-[16px] sm:text-[17px] text-[#5E6461] font-normal leading-[1.6]">

@@ -118,7 +118,7 @@ export const AboutPage: React.FC = () => {
       <section className="py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-3xl mb-12 sm:mb-16">
-            <h2 className="font-['Josefin_Sans',sans-serif] text-[28px] sm:text-[36px] font-semibold text-[#253331] tracking-[-0.02em]">
+            <h2 className="font-editorial text-[28px] sm:text-[36px] font-semibold text-[#253331] tracking-[-0.02em]">
               <Tr>How we got here.</Tr>
             </h2>
           </div>
@@ -211,7 +211,7 @@ export const AboutPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-16">
           {/* Main Section Header */}
           <div className="max-w-3xl space-y-3">
-            <h2 className="font-['Josefin_Sans',sans-serif] text-[28px] sm:text-[36px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.25]">
+            <h2 className="font-editorial text-[28px] sm:text-[36px] font-semibold text-[#253331] tracking-[-0.02em] leading-[1.25]">
               <Tr>One team. From your brief to the final visuals.</Tr>
             </h2>
           </div>

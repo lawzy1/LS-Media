@@ -61,7 +61,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
         {/* Section Header */}
         <div className="rounded-[10px] bg-white border border-[#E4DED5] p-5 sm:p-6 shadow-2xs">
           <div className="space-y-1.5">
-            <h2 className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
+            <h2 className="font-editorial text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
               <Tr>Interior</Tr>
             </h2>
             <p className="text-[14px] sm:text-[15px] text-[#5E6461] leading-relaxed max-w-2xl font-normal">
@@ -172,7 +172,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
         {/* Section Header */}
         <div className="rounded-[10px] bg-white border border-[#E4DED5] p-5 sm:p-6 shadow-2xs">
           <div className="space-y-1.5">
-            <h2 className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
+            <h2 className="font-editorial text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
               <Tr>Exterior</Tr>
             </h2>
             <p className="text-[14px] sm:text-[15px] text-[#5E6461] leading-relaxed max-w-2xl font-normal">
@@ -384,7 +384,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
         {/* Section Header */}
         <div className="rounded-[10px] bg-white border border-[#E4DED5] p-5 sm:p-6 shadow-2xs">
           <div className="space-y-1.5">
-            <h2 className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
+            <h2 className="font-editorial text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
               <Tr>Architectural Animation Video</Tr>
             </h2>
             <p className="text-[14px] sm:text-[15px] text-[#5E6461] leading-relaxed max-w-2xl font-normal">
@@ -553,7 +553,7 @@ export const CompactPriceList: React.FC<CompactPriceListProps> = ({ onOpenQuote 
         {/* Section Header */}
         <div className="rounded-[10px] bg-white border border-[#E4DED5] p-5 sm:p-6 shadow-2xs">
           <div className="space-y-1.5">
-            <h2 className="font-['Josefin_Sans',sans-serif] text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
+            <h2 className="font-editorial text-[24px] sm:text-[28px] font-bold text-[#253331] tracking-[-0.015em] leading-tight">
               <Tr>Photo &amp; Video Editing</Tr>
             </h2>
             <p className="text-[14px] sm:text-[15px] text-[#5E6461] leading-relaxed max-w-2xl font-normal">

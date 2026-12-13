@@ -172,7 +172,7 @@ export const ContactPage: React.FC = () => {
                 <div className="w-14 h-14 rounded-full bg-[#3E6665]/10 text-[#3E6665] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h2 className="font-['Josefin_Sans',sans-serif] text-[26px] font-semibold text-[#253331]">
+                <h2 className="font-editorial text-[26px] font-semibold text-[#253331]">
                   <Tr>Inquiry registered successfully</Tr>
                 </h2>
                 <p className="text-[15px] text-[#5E6461] max-w-md mx-auto leading-[1.6]">
@@ -512,7 +512,7 @@ export const ContactPage: React.FC = () => {
           {/* Right Direct Contact Info Column */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-[10px] border border-[#E4DED5] p-6 sm:p-8 space-y-6 shadow-2xs">
-              <h2 className="font-['Josefin_Sans',sans-serif] text-[22px] sm:text-[24px] font-semibold text-[#253331]">
+              <h2 className="font-editorial text-[22px] sm:text-[24px] font-semibold text-[#253331]">
                 <Tr>Direct contact channels</Tr>
               </h2>
 

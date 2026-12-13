@@ -253,6 +253,13 @@
   letter-spacing: -0.015em;
 }
 
+/* Serif display on hard-coded headings (replaces font-['Josefin_Sans'] on h1/h2). Weight is forced to 400: the serif has no bold. */
+.font-editorial {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em;
+}
+
 /* Text on dark editorial surfaces (hero scrim, dark bands): the wrapper's colour rules above are unlayered, so win by specificity. */
 .public-site-wrapper .on-dark h1,
 .public-site-wrapper .on-dark h2 { color: #ffffff; }

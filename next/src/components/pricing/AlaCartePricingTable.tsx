@@ -109,7 +109,7 @@ export const AlaCartePricingTable: React.FC = () => {
             <Layers className="w-3.5 h-3.5 text-[#E9653B]" />
             <span>A la carte &bull; Single-item pricing</span>
           </div>
-          <h2 className="font-['Josefin_Sans',sans-serif] text-[28px] sm:text-[34px] font-semibold text-[#193332] tracking-[-0.02em]">
+          <h2 className="font-editorial text-[28px] sm:text-[34px] font-semibold text-[#193332] tracking-[-0.02em]">
             Single-item rates
           </h2>
           <p className="text-[15px] text-[#3E6665] mt-1 max-w-2xl">

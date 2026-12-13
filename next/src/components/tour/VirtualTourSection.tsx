@@ -31,7 +31,7 @@ export const VirtualTourSection: React.FC = () => {
             </div>
 
             {/* Tiêu đề */}
-            <h2 className="font-['Josefin_Sans',sans-serif] text-[34px] sm:text-[44px] lg:text-[50px] font-semibold text-[#253331] tracking-[-0.025em] leading-[1.12]">
+            <h2 className="font-editorial text-[34px] sm:text-[44px] lg:text-[50px] font-semibold text-[#253331] tracking-[-0.025em] leading-[1.12]">
               <Tr>Look around. Move through. Explore.</Tr>
             </h2>
 
