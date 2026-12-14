@@ -54,7 +54,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
           </div>
 
           {markets && (
-            <div className="shrink-0 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] font-['Manrope',sans-serif] text-[#1f3734] flex items-center gap-2 pb-1">
+            <div className={`shrink-0 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] font-['Manrope',sans-serif] text-[#1f3734] flex items-center gap-2 ${backgroundImage ? 'bg-[#FAF8F4]/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full shadow-xs' : 'pb-1'}`}>
               <span className="text-[#D96D47] text-base leading-none select-none">—</span>
               <span><Tr>{markets}</Tr></span>
             </div>

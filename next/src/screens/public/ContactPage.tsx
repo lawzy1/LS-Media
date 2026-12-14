@@ -161,6 +161,7 @@ export const ContactPage: React.FC = () => {
       <PageHeader
         title={tr("Let's Talk About Your Project.")}
         subtitle="Have a question, an idea or a project in mind? Get in touch and let's see how we can help."
+        compact
       />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14 space-y-12">
