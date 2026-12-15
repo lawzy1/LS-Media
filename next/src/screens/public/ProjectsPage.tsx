@@ -272,11 +272,11 @@ export const ProjectsPage: React.FC = () => {
           text-transform: uppercase;
         }
         .portfolio-page .herocopy h1 {
-          font-family: var(--font-serif), Georgia, 'Times New Roman', serif !important;
-          font-size: clamp(44px, 6vw, 80px) !important;
-          font-weight: 400 !important;
-          line-height: 1.04 !important;
-          letter-spacing: -0.02em !important;
+          font-family: 'Josefin Sans', Arial, sans-serif !important;
+          font-size: clamp(36px, 4.8vw, 58px) !important;
+          font-weight: 600 !important;
+          line-height: 1.08 !important;
+          letter-spacing: -0.025em !important;
           margin: 12px 0 0 !important;
           color: #1f3734 !important;
         }
@@ -571,7 +571,7 @@ export const ProjectsPage: React.FC = () => {
           text-transform: uppercase;
         }
         .portfolio-details h2 {
-          font: 400 36px/1.1 var(--font-serif), Georgia, serif;
+          font: 500 28px/1.15 'Josefin Sans', sans-serif;
           margin: 14px 0 10px;
           color: var(--ink);
         }
